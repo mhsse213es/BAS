@@ -120,6 +120,7 @@ func (h *Handler) newDBSimJobs(gate dbsim.ClientModeGate) *dbjobs.Service {
 		Gate:       gate,
 		Audit:      dbsimAuditor{h: h},
 		Sink:       dbsimSink{h: h},
+		Identity:   dbjobs.NewIdentityRecorder(db.DBSimTargetStore{Pool: h.db}),
 		Presence:   dbsimPresence{h: h},
 	}
 }

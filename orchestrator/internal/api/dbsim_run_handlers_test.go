@@ -33,3 +33,19 @@ func TestSubmitScenarioResultRoutesDBSimRunsAwayFromScenarioGrader(t *testing.T)
 		t.Fatalf("status = %d, want 503 (refused, not graded as a scenario)", rec.Code)
 	}
 }
+
+// The identity check starts a job on the target's agent. Without a loaded
+// scenario engine and database it must refuse with 503, never answer 501 and
+// never build a job service.
+func TestRunDBSimIdentityCheckAnswers503WhenNotConfigured(t *testing.T) {
+	h := &Handler{}
+	req := httptest.NewRequest(http.MethodPost, "/api/dbsim-targets/lab-db/identity-check", nil)
+	rec := httptest.NewRecorder()
+	h.RunDBSimIdentityCheck(rec, req)
+	if rec.Code != http.StatusServiceUnavailable {
+		t.Fatalf("status = %d, want 503", rec.Code)
+	}
+	if h.dbsimRunSvc != nil {
+		t.Fatal("a job service was built without an engine or database")
+	}
+}
