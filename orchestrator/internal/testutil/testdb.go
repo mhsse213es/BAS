@@ -3,6 +3,7 @@ package testutil
 import (
 	"context"
 	"fmt"
+	"os"
 	"testing"
 	"time"
 
@@ -305,10 +306,18 @@ func newTestDB(ctx context.Context) (*TestDB, error) {
 		return nil, fmt.Errorf("testutil: EnsureTargetScopeImportSchema: %w", err)
 	}
 
+	// From here the harness owns the container. If it stops under a running test, say why in that test's own output.
+	id := container.GetContainerID()
+	if len(id) > 12 {
+		id = id[:12]
+	}
+	stopWatch := watchContainer(container, id, containerWatchInterval, os.Stderr)
+
 	return &TestDB{
 		Pool:      pool,
 		Container: container,
 		Cleanup: func() {
+			stopWatch() // before Terminate, so our own shutdown is not reported as a failure
 			pool.Close()
 			_ = container.Terminate(context.Background())
 		},

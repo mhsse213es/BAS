@@ -105,6 +105,10 @@ jobs:
       - name: test container diagnostics
         if: failure()
         run: |
+          # The last 200 events are mostly end-of-run cleanup, so first list every abnormal exit from the whole run.
+          echo "== abnormal container exits over the whole run (OOM, or a non-zero exit code) =="
+          grep -E ' oom | die .* exit=[1-9]' "$RUNNER_TEMP/docker-events.log" || echo "none"
+          echo "== last 200 container events =="
           grep -vE ' (exec_|attach|resize|top)' "$RUNNER_TEMP/docker-events.log" | grep -vE ' (create|start) ' | tail -200 || true
           sudo dmesg -T | grep -iE 'oom|killed process|out of memory' || echo "no OOM in kernel log"
           free -m
