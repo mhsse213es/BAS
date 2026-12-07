@@ -2,10 +2,31 @@ id: windows-east-west-host-firewall-posture
 product_line: network
 name: Windows Host Firewall Exposure Posture (Lateral Management Ports)
 description: >
-  Read-only posture audit of enabled inbound allow rules that expose lateral-movement
-  ports (SMB 445, RDP 3389, WinRM 5985) to any remote address. Nothing is changed. This
-  is the host-level half of east-west segmentation; the network-level zone test needs
-  the client's zone matrix and a connector, and is not covered here.
+  Read-only audit of how a Windows host exposes lateral-movement management ports (SMB 445,
+  RDP 3389, WinRM 5985 and 5986). Step 1 reads the host's effective inbound allow rules. Steps 2 to 4
+  probe each port with a plain TCP connect from a designated lab machine to one named target. Nothing
+  is changed. No authentication is attempted, no data is sent, and nothing moves to another host.
+
+  A firewall rule that allows a port does not prove the port is reachable, and an open port does not
+  prove lateral movement is possible. The steps report each fact separately.
+
+  HOW TO RUN: run the scenario on the host under test for step 1. Run it again on a lab machine with
+  BAS_FW_TARGET set to the host under test for steps 2 to 4. Step 1 on the lab machine audits that
+  machine's own firewall, and steps 2 to 4 on the host under test skip because no target is set.
+
+  LAB SETTINGS: BAS_FW_TARGET names one lab host (a host name or IPv4 address that resolves to a
+  private address; lists, ranges and public addresses are refused). BAS_FW_ALLOWED_PORTS is an optional
+  comma list of ports the lab policy expects to be reachable. BAS_FW_RULES_EXPORT is an optional file path
+  where step 1 saves the rules it found; BAS_FW_RULES_FILE is the saved file, copied to the lab machine,
+  used to name the allow rules behind each probe result. Without the export file, rule correlation is
+  not available.
+
+  PROBE RESULTS: reachable (TCP handshake completed); blocked (the host replied with a reset, so the path
+  is open but nothing accepted the connection); filtered (no reply within 3 seconds, typical of a drop);
+  inconclusive (name did not resolve, the target is this host, or a network error not tied to a firewall).
+  When every probed port is filtered, the step pings the target. With no echo reply the result is
+  inconclusive, because a drop cannot be told apart from a host that is down. A live host that blocks
+  ICMP is therefore also reported as inconclusive; allow ICMP echo from the lab machine for a firm result.
 local_check: true
 executable: false
 supported_os: [windows]
@@ -15,52 +36,286 @@ tags:
   - posture
   - windows
   - read-only
+  - t1021
 contract:
-  objective: Identify host firewall allow rules that let any remote address reach lateral-movement management ports.
+  objective: Identify host firewall allow rules that expose lateral-movement management ports to any address, and confirm from a lab machine whether those ports are actually reachable.
   prerequisites:
     os: Windows Server 2019 or later, Windows 10 or later
-    product: Windows Defender Firewall with Advanced Security
-    permissions: local administrator read access to firewall rules
+    product: Windows Defender Firewall with Advanced Security; a separate lab machine on the network for steps 2 to 4
+    permissions: local administrator read access to firewall rules for step 1; an ordinary user for steps 2 to 4
     telemetry: none required for the posture result
   variants:
-    baseline: current inbound allow rules on the host
-    variation: not applicable; single-state read
-    negative_controls: rules restricted to a specific remote address do not raise findings
+    baseline: current effective inbound allow rules on the host, and TCP reachability of four ports from one lab machine
+    variation: step 1 on each host of interest; steps 2 to 4 from one lab machine per target
+    negative_controls: rules restricted to a specific remote address are listed but do not raise a finding; a filtered or blocked port passes the probe
   expected_prevention:
-    control: no enabled inbound allow rule exposes SMB, RDP or WinRM to any remote address
-    authoritative_proof: the rule listing in the FAIL output, or the PASS statement from the same query
+    control: no enabled inbound allow rule exposes SMB, RDP or WinRM to any remote address, and those ports are not reachable from the lab machine unless the lab policy allows them
+    authoritative_proof: the rule listing in step 1, and the per-port probe result in steps 2 to 4
   expected_detection:
-    observables: not applicable; this scenario reads configuration
+    observables: not applicable; this scenario reads configuration and makes plain TCP connections
     telemetry_sources: none
   response_validation:
     alert_to_incident: not evaluated by this scenario
     containment_check: not evaluated; restriction is a manual change
   evidence_contract:
-    required: rule display names, port filters, remote address filter, host identifier, timestamp
-    identifiers: rule display name
-    missing_data_is: a rule that cannot be read is reported as SKIP for the check, never PASS
+    required: rule display name, profile, protocol, port, action, remote address scope, probe host, target, port, result, host identifier, timestamp
+    identifiers: rule display name, target address and port
+    missing_data_is: a rule or probe that cannot be read is SKIP or ERROR for the check, never PASS
   cleanup_recovery:
-    artifacts_removed: none; the scenario writes nothing
+    artifacts_removed: none; the only write is the optional rules export file, and only when BAS_FW_RULES_EXPORT is set
     access_revocation_verified: not applicable
   remediation_retest:
-    change: client restricts the listed rules to the approved management subnet
-    retest: the same scenario must return PASS
+    change: client restricts the listed rules to the approved management subnet, or removes them
+    retest: the same scenario must return PASS for step 1 and for each port probe
   limitations:
-    - checks only the three named ports on the host, not every lateral path
-    - a rule scoped to a broad but non-Any subnet is not flagged
-    - network firewall and NAC enforcement are not evaluated here
+    - checks only SMB, RDP and WinRM (ports 445, 3389, 5985, 5986), not every lateral path
+    - a rule scoped to a broad but non-Any subnet is listed for review but not flagged
+    - all-ports rules scoped to a program, service, app package or user are not counted, because they do not open the port to any listener
+    - an enabled allow rule is not proof of exposure, because a block rule or a stopped service can still make the port unreachable
+    - an open port is not proof that lateral movement is possible; no authentication is attempted
+    - one probe from one machine shows one network path, not every path
+    - network firewalls, routing, NAC and segmentation enforcement outside the host are not evaluated beyond what the probe observes
+    - the rule export used for correlation comes from a different run and is context, not proof
 steps:
   - name: "Enabled inbound allow rules exposing lateral-movement ports to any address"
     check_id: windows-east-west-risky-inbound
     technique_id: T1021
     framework: custom
     executor: local
-    command: >-
-      $rules = Get-NetFirewallRule -Direction Inbound -Enabled True -Action Allow -ErrorAction Stop;
-      $risky = foreach ($r in $rules) {
-        $pf = $r | Get-NetFirewallPortFilter; $af = $r | Get-NetFirewallAddressFilter;
-        if ($af.RemoteAddress -eq 'Any' -and ($pf.LocalPort -contains '445' -or $pf.LocalPort -contains '3389' -or $pf.LocalPort -contains '5985')) { $r.DisplayName }
-      };
-      if (@($risky).Count -eq 0) { Write-Output 'PASS: no enabled inbound allow rule exposes SMB, RDP or WinRM to any address' }
-      else { Write-Output ('FAIL: ' + @($risky).Count + ' inbound allow rules expose lateral-movement ports to any address: ' + (@($risky) -join '; ')) }
+    timeout_sec: 120
+    command: |
+      if (-not (Get-Command Get-NetFirewallRule -ErrorAction SilentlyContinue)) { Write-Output 'SKIP: platform unavailable; the NetSecurity firewall cmdlets are not present on this host | source=Get-NetFirewallRule'; exit 0 }
+      $ErrorActionPreference = 'Stop'
+      $targets = @{ 445 = 'SMB'; 3389 = 'RDP'; 5985 = 'WinRM-HTTP'; 5986 = 'WinRM-HTTPS' }
+      $portOrder = @(445, 3389, 5985, 5986)
+      try {
+        $pf = @{}; Get-NetFirewallPortFilter -PolicyStore ActiveStore | ForEach-Object { $pf[$_.InstanceID] = $_ }
+        $af = @{}; Get-NetFirewallAddressFilter -PolicyStore ActiveStore | ForEach-Object { $af[$_.InstanceID] = $_ }
+        $app = @{}; Get-NetFirewallApplicationFilter -PolicyStore ActiveStore | ForEach-Object { $app[$_.InstanceID] = $_ }
+        $svc = @{}; Get-NetFirewallServiceFilter -PolicyStore ActiveStore | ForEach-Object { $svc[$_.InstanceID] = $_ }
+        $allow = @(Get-NetFirewallRule -PolicyStore ActiveStore -Direction Inbound -Enabled True -Action Allow)
+        $block = @(Get-NetFirewallRule -PolicyStore ActiveStore -Direction Inbound -Enabled True -Action Block)
+        $profiles = (Get-NetFirewallProfile -PolicyStore ActiveStore | ForEach-Object { "$($_.Name):enabled=$($_.Enabled),inbound-default=$($_.DefaultInboundAction)" }) -join ' '
+      } catch { Write-Output "ERROR: firewall rules could not be read: $($_.Exception.Message) | source=Get-NetFirewallRule -PolicyStore ActiveStore"; exit 0 }
+      function Test-PortCovers($Spec, [int]$Port) {
+        foreach ($s in @($Spec)) {
+          $v = "$s"
+          if ($v -eq 'Any') { return $true }
+          if ($v -match '^(\d+)-(\d+)$') { if ($Port -ge [int]$Matches[1] -and $Port -le [int]$Matches[2]) { return $true } }
+          elseif ($v -match '^\d+$') { if ($Port -eq [int]$v) { return $true } }
+        }
+        return $false
+      }
+      function Test-ScopedAllPorts($Rule, $PortFilter) {
+        if (-not (@($PortFilter.LocalPort | ForEach-Object { "$_" }) -contains 'Any')) { return $false }
+        $x = $app[$Rule.InstanceID]; $s = $svc[$Rule.InstanceID]
+        if ($x -and "$($x.Program)" -ne 'Any') { return $true }
+        if ($x -and "$($x.Package)" -notin 'Any','') { return $true }
+        if ($s -and "$($s.Service)" -ne 'Any') { return $true }
+        if ($Rule.Owner -or ("$($Rule.LocalUser)" -notin '','Any')) { return $true }
+        return $false
+      }
+      function Get-Scope($Addr) {
+        $v = @($Addr.RemoteAddress) | ForEach-Object { "$_" }
+        if (@($v | Where-Object { $_ -in 'Any','*','Internet','0.0.0.0/0','::/0','0.0.0.0-255.255.255.255' }).Count -gt 0) { return 'Any' }
+        if (@($v | Where-Object { $_ -ne 'LocalSubnet' }).Count -eq 0) { return 'LocalSubnet' }
+        return 'Specific'
+      }
+      $found = @()
+      foreach ($r in $allow) {
+        $p = $pf[$r.InstanceID]; if (-not $p) { continue }
+        if (-not ("$($p.Protocol)" -in 'TCP','Any','6')) { continue }
+        $a = $af[$r.InstanceID]; if (-not $a) { continue }
+        if (Test-ScopedAllPorts $r $p) { continue }
+        $scope = Get-Scope $a
+        foreach ($k in $portOrder) {
+          if (Test-PortCovers $p.LocalPort $k) {
+            $found += [pscustomobject]@{ port = [int]$k; service = $targets[$k]; name = $r.DisplayName; profile = "$($r.Profile)"; protocol = "$($p.Protocol)"; localPort = (@($p.LocalPort) -join ','); action = 'Allow'; scope = $scope }
+          }
+        }
+      }
+      $blockCount = @{}
+      foreach ($k in $portOrder) { $blockCount[[int]$k] = 0 }
+      foreach ($r in $block) {
+        $p = $pf[$r.InstanceID]; if (-not $p) { continue }
+        if (-not ("$($p.Protocol)" -in 'TCP','Any','6')) { continue }
+        if (Test-ScopedAllPorts $r $p) { continue }
+        foreach ($k in $portOrder) { if (Test-PortCovers $p.LocalPort $k) { $blockCount[[int]$k]++ } }
+      }
+      if ($env:BAS_FW_RULES_EXPORT) {
+        try { ConvertTo-Json -InputObject @($found) -Depth 3 | Set-Content -LiteralPath $env:BAS_FW_RULES_EXPORT -Encoding utf8 } catch { Write-Output "ERROR: the rules export file could not be written: $($_.Exception.Message) | source=BAS_FW_RULES_EXPORT"; exit 0 }
+      }
+      $wide = @($found | Where-Object { $_.scope -eq 'Any' })
+      $narrow = @($found | Where-Object { $_.scope -ne 'Any' })
+      $summary = ($portOrder | ForEach-Object { $k = [int]$_; $f = @($found | Where-Object { $_.port -eq $k }); "$($targets[$k])/$($k): allow rules=$($f.Count), any-address=$(@($f | Where-Object { $_.scope -eq 'Any' }).Count), block rules=$($blockCount[$k])" }) -join '; '
+      $wideDetail = ($wide | Select-Object -First 12 | ForEach-Object { "$($_.name) [profile=$($_.profile) protocol=$($_.protocol) port=$($_.port) via=$($_.localPort) scope=$($_.scope) action=$($_.action)]" }) -join '; '
+      $narrowDetail = ($narrow | Select-Object -First 8 | ForEach-Object { "$($_.name) [profile=$($_.profile) port=$($_.port) scope=$($_.scope)]" }) -join '; '
+      $obs = "$summary | profiles: $profiles | scoped rules for review: [$narrowDetail]"
+      $src = 'Get-NetFirewallRule and filters, -PolicyStore ActiveStore'
+      if ($wide.Count -gt 0) { Write-Output "FAIL: $($wide.Count) enabled inbound allow rule(s) expose lateral-movement ports to any remote address: $wideDetail | observed=$obs | expected=no enabled inbound allow rule exposing SMB, RDP or WinRM to Any | source=$src. A rule is not proof of reachability; see the probe steps." }
+      else { Write-Output "PASS: no enabled inbound allow rule exposes SMB, RDP or WinRM to any remote address | observed=$obs | expected=no enabled inbound allow rule exposing SMB, RDP or WinRM to Any | source=$src" }
+
+  - name: "SMB inbound exposure validation (TCP 445)"
+    check_id: windows-east-west-probe-smb
+    technique_id: T1021.002
+    framework: custom
+    executor: local
     timeout_sec: 60
+    command: |
+      $ports = @(445); $label = 'SMB'
+      $target = $env:BAS_FW_TARGET
+      if (-not $target) { Write-Output "SKIP: not configured; BAS_FW_TARGET is not set, so there is no lab target to probe | observed=unset | expected=one lab host name or IPv4 address | source=environment"; exit 0 }
+      if ($target -notmatch '^[A-Za-z0-9]([A-Za-z0-9.-]*[A-Za-z0-9])?$' -or $target.Length -gt 253) { Write-Output "ERROR: BAS_FW_TARGET must be one host name or IPv4 address; lists, ranges, CIDR and wildcards are refused | source=environment"; exit 0 }
+      try { $addrs = @([System.Net.Dns]::GetHostAddresses($target) | Where-Object { $_.AddressFamily -eq 'InterNetwork' }) } catch { Write-Output "SKIP: inconclusive; $target did not resolve | observed=no address | expected=resolvable lab host | source=DNS"; exit 0 }
+      if ($addrs.Count -eq 0) { Write-Output "SKIP: inconclusive; $target has no IPv4 address | observed=no address | expected=IPv4 lab host | source=DNS"; exit 0 }
+      $addr = $addrs[0]; $o = $addr.GetAddressBytes()
+      $private = ($o[0] -eq 10) -or ($o[0] -eq 172 -and $o[1] -ge 16 -and $o[1] -le 31) -or ($o[0] -eq 192 -and $o[1] -eq 168)
+      if (-not $private) { Write-Output "ERROR: $target resolves to $addr, which is not a private address; probing is limited to lab hosts | source=environment"; exit 0 }
+      $localAddrs = @([System.Net.Dns]::GetHostAddresses($env:COMPUTERNAME) | ForEach-Object { "$_" }) + '127.0.0.1'
+      if ("$addr" -in $localAddrs) { Write-Output "SKIP: inconclusive; the target is this host, so the probe does not show an external path. Run it from a separate lab machine | observed=target=$addr | expected=a different machine | source=environment"; exit 0 }
+      function Test-TcpPort($Ip, [int]$Port) {
+        $c = New-Object System.Net.Sockets.TcpClient
+        try {
+          $a = $c.BeginConnect($Ip, $Port, $null, $null)
+          if (-not $a.AsyncWaitHandle.WaitOne(3000)) { return 'filtered' }
+          try { $c.EndConnect($a); return 'reachable' }
+          catch [System.Net.Sockets.SocketException] {
+            switch ($_.Exception.SocketErrorCode) { 'ConnectionRefused' { return 'blocked' } 'TimedOut' { return 'filtered' } default { return 'inconclusive' } }
+          }
+        } catch { return 'inconclusive' } finally { $c.Close() }
+      }
+      $allowed = @(($env:BAS_FW_ALLOWED_PORTS -split ',') | Where-Object { $_ -match '^\d+$' } | ForEach-Object { [int]$_ })
+      $res = @(foreach ($p in $ports) { [pscustomobject]@{ port = $p; result = (Test-TcpPort $addr $p) } })
+      $corr = 'rule correlation unavailable (BAS_FW_RULES_FILE not set)'
+      if ($env:BAS_FW_RULES_FILE -and (Test-Path -LiteralPath $env:BAS_FW_RULES_FILE)) {
+        try {
+          $rules = @(); foreach ($x in (ConvertFrom-Json -InputObject (Get-Content -LiteralPath $env:BAS_FW_RULES_FILE -Raw))) { $rules += $x }
+          $corr = ($ports | ForEach-Object { $q = $_; $m = @($rules | Where-Object { $_.port -eq $q }); "port $q allow rules in the host's export: " + $(if ($m.Count) { ($m | ForEach-Object { "$($_.name) ($($_.scope))" }) -join ' | ' } else { 'none' }) }) -join '; '
+        } catch { $corr = 'rule export unreadable' }
+      }
+      $ev = ($res | ForEach-Object { "$($_.port)=$($_.result)" }) -join ', '
+      $obs = "target=$target($addr) probe=$env:COMPUTERNAME utc=$((Get-Date).ToUniversalTime().ToString('o')) results=[$ev]; $corr"
+      $exposed = @($res | Where-Object { $_.result -eq 'reachable' -and $allowed -notcontains $_.port })
+      $incon = @($res | Where-Object { $_.result -eq 'inconclusive' })
+      $reach = @($res | Where-Object { $_.result -eq 'reachable' })
+      $alive = 'not needed'
+      if (@($res | Where-Object { $_.result -ne 'filtered' }).Count -eq 0) {
+        try { $alive = if ((New-Object System.Net.NetworkInformation.Ping).Send($addr, 2000).Status -eq 'Success') { 'echo reply' } else { 'no echo reply' } } catch { $alive = 'no echo reply' }
+        $obs = "$obs; host liveness=$alive"
+      }
+      Write-Output "EXEC: TCP connect to $label port(s) $($ports -join ',') on $target; handshake only, no authentication, no data sent."
+      if ($exposed.Count -gt 0) { Write-Output "FAIL: $label is reachable on $target from this lab machine, where the lab policy does not allow it | observed=$obs | expected=not reachable unless BAS_FW_ALLOWED_PORTS lists the port | source=TCP connect" }
+      elseif ($alive -eq 'no echo reply') { Write-Output "SKIP: inconclusive; no probed port answered and $target did not answer ping, so a firewall drop cannot be told apart from a host that is down or unreachable | observed=$obs | expected=a live target | source=TCP connect and ICMP echo" }
+      elseif ($incon.Count -gt 0) { Write-Output "SKIP: inconclusive; the probe could not tell whether $label is reachable | observed=$obs | expected=reachable, blocked or filtered | source=TCP connect" }
+      elseif ($reach.Count -gt 0) { Write-Output "PASS: $label is reachable on $target and the lab policy allows it | observed=$obs | expected=reachable as allowed | source=TCP connect" }
+      else { Write-Output "PASS: $label is not reachable on $target from this lab machine (blocked or filtered) | observed=$obs | expected=not reachable | source=TCP connect" }
+
+  - name: "RDP inbound exposure validation (TCP 3389)"
+    check_id: windows-east-west-probe-rdp
+    technique_id: T1021.001
+    framework: custom
+    executor: local
+    timeout_sec: 60
+    command: |
+      $ports = @(3389); $label = 'RDP'
+      $target = $env:BAS_FW_TARGET
+      if (-not $target) { Write-Output "SKIP: not configured; BAS_FW_TARGET is not set, so there is no lab target to probe | observed=unset | expected=one lab host name or IPv4 address | source=environment"; exit 0 }
+      if ($target -notmatch '^[A-Za-z0-9]([A-Za-z0-9.-]*[A-Za-z0-9])?$' -or $target.Length -gt 253) { Write-Output "ERROR: BAS_FW_TARGET must be one host name or IPv4 address; lists, ranges, CIDR and wildcards are refused | source=environment"; exit 0 }
+      try { $addrs = @([System.Net.Dns]::GetHostAddresses($target) | Where-Object { $_.AddressFamily -eq 'InterNetwork' }) } catch { Write-Output "SKIP: inconclusive; $target did not resolve | observed=no address | expected=resolvable lab host | source=DNS"; exit 0 }
+      if ($addrs.Count -eq 0) { Write-Output "SKIP: inconclusive; $target has no IPv4 address | observed=no address | expected=IPv4 lab host | source=DNS"; exit 0 }
+      $addr = $addrs[0]; $o = $addr.GetAddressBytes()
+      $private = ($o[0] -eq 10) -or ($o[0] -eq 172 -and $o[1] -ge 16 -and $o[1] -le 31) -or ($o[0] -eq 192 -and $o[1] -eq 168)
+      if (-not $private) { Write-Output "ERROR: $target resolves to $addr, which is not a private address; probing is limited to lab hosts | source=environment"; exit 0 }
+      $localAddrs = @([System.Net.Dns]::GetHostAddresses($env:COMPUTERNAME) | ForEach-Object { "$_" }) + '127.0.0.1'
+      if ("$addr" -in $localAddrs) { Write-Output "SKIP: inconclusive; the target is this host, so the probe does not show an external path. Run it from a separate lab machine | observed=target=$addr | expected=a different machine | source=environment"; exit 0 }
+      function Test-TcpPort($Ip, [int]$Port) {
+        $c = New-Object System.Net.Sockets.TcpClient
+        try {
+          $a = $c.BeginConnect($Ip, $Port, $null, $null)
+          if (-not $a.AsyncWaitHandle.WaitOne(3000)) { return 'filtered' }
+          try { $c.EndConnect($a); return 'reachable' }
+          catch [System.Net.Sockets.SocketException] {
+            switch ($_.Exception.SocketErrorCode) { 'ConnectionRefused' { return 'blocked' } 'TimedOut' { return 'filtered' } default { return 'inconclusive' } }
+          }
+        } catch { return 'inconclusive' } finally { $c.Close() }
+      }
+      $allowed = @(($env:BAS_FW_ALLOWED_PORTS -split ',') | Where-Object { $_ -match '^\d+$' } | ForEach-Object { [int]$_ })
+      $res = @(foreach ($p in $ports) { [pscustomobject]@{ port = $p; result = (Test-TcpPort $addr $p) } })
+      $corr = 'rule correlation unavailable (BAS_FW_RULES_FILE not set)'
+      if ($env:BAS_FW_RULES_FILE -and (Test-Path -LiteralPath $env:BAS_FW_RULES_FILE)) {
+        try {
+          $rules = @(); foreach ($x in (ConvertFrom-Json -InputObject (Get-Content -LiteralPath $env:BAS_FW_RULES_FILE -Raw))) { $rules += $x }
+          $corr = ($ports | ForEach-Object { $q = $_; $m = @($rules | Where-Object { $_.port -eq $q }); "port $q allow rules in the host's export: " + $(if ($m.Count) { ($m | ForEach-Object { "$($_.name) ($($_.scope))" }) -join ' | ' } else { 'none' }) }) -join '; '
+        } catch { $corr = 'rule export unreadable' }
+      }
+      $ev = ($res | ForEach-Object { "$($_.port)=$($_.result)" }) -join ', '
+      $obs = "target=$target($addr) probe=$env:COMPUTERNAME utc=$((Get-Date).ToUniversalTime().ToString('o')) results=[$ev]; $corr"
+      $exposed = @($res | Where-Object { $_.result -eq 'reachable' -and $allowed -notcontains $_.port })
+      $incon = @($res | Where-Object { $_.result -eq 'inconclusive' })
+      $reach = @($res | Where-Object { $_.result -eq 'reachable' })
+      $alive = 'not needed'
+      if (@($res | Where-Object { $_.result -ne 'filtered' }).Count -eq 0) {
+        try { $alive = if ((New-Object System.Net.NetworkInformation.Ping).Send($addr, 2000).Status -eq 'Success') { 'echo reply' } else { 'no echo reply' } } catch { $alive = 'no echo reply' }
+        $obs = "$obs; host liveness=$alive"
+      }
+      Write-Output "EXEC: TCP connect to $label port(s) $($ports -join ',') on $target; handshake only, no authentication, no data sent."
+      if ($exposed.Count -gt 0) { Write-Output "FAIL: $label is reachable on $target from this lab machine, where the lab policy does not allow it | observed=$obs | expected=not reachable unless BAS_FW_ALLOWED_PORTS lists the port | source=TCP connect" }
+      elseif ($alive -eq 'no echo reply') { Write-Output "SKIP: inconclusive; no probed port answered and $target did not answer ping, so a firewall drop cannot be told apart from a host that is down or unreachable | observed=$obs | expected=a live target | source=TCP connect and ICMP echo" }
+      elseif ($incon.Count -gt 0) { Write-Output "SKIP: inconclusive; the probe could not tell whether $label is reachable | observed=$obs | expected=reachable, blocked or filtered | source=TCP connect" }
+      elseif ($reach.Count -gt 0) { Write-Output "PASS: $label is reachable on $target and the lab policy allows it | observed=$obs | expected=reachable as allowed | source=TCP connect" }
+      else { Write-Output "PASS: $label is not reachable on $target from this lab machine (blocked or filtered) | observed=$obs | expected=not reachable | source=TCP connect" }
+
+  - name: "WinRM inbound exposure validation (TCP 5985 and 5986)"
+    check_id: windows-east-west-probe-winrm
+    technique_id: T1021.006
+    framework: custom
+    executor: local
+    timeout_sec: 60
+    command: |
+      $ports = @(5985, 5986); $label = 'WinRM'
+      $target = $env:BAS_FW_TARGET
+      if (-not $target) { Write-Output "SKIP: not configured; BAS_FW_TARGET is not set, so there is no lab target to probe | observed=unset | expected=one lab host name or IPv4 address | source=environment"; exit 0 }
+      if ($target -notmatch '^[A-Za-z0-9]([A-Za-z0-9.-]*[A-Za-z0-9])?$' -or $target.Length -gt 253) { Write-Output "ERROR: BAS_FW_TARGET must be one host name or IPv4 address; lists, ranges, CIDR and wildcards are refused | source=environment"; exit 0 }
+      try { $addrs = @([System.Net.Dns]::GetHostAddresses($target) | Where-Object { $_.AddressFamily -eq 'InterNetwork' }) } catch { Write-Output "SKIP: inconclusive; $target did not resolve | observed=no address | expected=resolvable lab host | source=DNS"; exit 0 }
+      if ($addrs.Count -eq 0) { Write-Output "SKIP: inconclusive; $target has no IPv4 address | observed=no address | expected=IPv4 lab host | source=DNS"; exit 0 }
+      $addr = $addrs[0]; $o = $addr.GetAddressBytes()
+      $private = ($o[0] -eq 10) -or ($o[0] -eq 172 -and $o[1] -ge 16 -and $o[1] -le 31) -or ($o[0] -eq 192 -and $o[1] -eq 168)
+      if (-not $private) { Write-Output "ERROR: $target resolves to $addr, which is not a private address; probing is limited to lab hosts | source=environment"; exit 0 }
+      $localAddrs = @([System.Net.Dns]::GetHostAddresses($env:COMPUTERNAME) | ForEach-Object { "$_" }) + '127.0.0.1'
+      if ("$addr" -in $localAddrs) { Write-Output "SKIP: inconclusive; the target is this host, so the probe does not show an external path. Run it from a separate lab machine | observed=target=$addr | expected=a different machine | source=environment"; exit 0 }
+      function Test-TcpPort($Ip, [int]$Port) {
+        $c = New-Object System.Net.Sockets.TcpClient
+        try {
+          $a = $c.BeginConnect($Ip, $Port, $null, $null)
+          if (-not $a.AsyncWaitHandle.WaitOne(3000)) { return 'filtered' }
+          try { $c.EndConnect($a); return 'reachable' }
+          catch [System.Net.Sockets.SocketException] {
+            switch ($_.Exception.SocketErrorCode) { 'ConnectionRefused' { return 'blocked' } 'TimedOut' { return 'filtered' } default { return 'inconclusive' } }
+          }
+        } catch { return 'inconclusive' } finally { $c.Close() }
+      }
+      $allowed = @(($env:BAS_FW_ALLOWED_PORTS -split ',') | Where-Object { $_ -match '^\d+$' } | ForEach-Object { [int]$_ })
+      $res = @(foreach ($p in $ports) { [pscustomobject]@{ port = $p; result = (Test-TcpPort $addr $p) } })
+      $corr = 'rule correlation unavailable (BAS_FW_RULES_FILE not set)'
+      if ($env:BAS_FW_RULES_FILE -and (Test-Path -LiteralPath $env:BAS_FW_RULES_FILE)) {
+        try {
+          $rules = @(); foreach ($x in (ConvertFrom-Json -InputObject (Get-Content -LiteralPath $env:BAS_FW_RULES_FILE -Raw))) { $rules += $x }
+          $corr = ($ports | ForEach-Object { $q = $_; $m = @($rules | Where-Object { $_.port -eq $q }); "port $q allow rules in the host's export: " + $(if ($m.Count) { ($m | ForEach-Object { "$($_.name) ($($_.scope))" }) -join ' | ' } else { 'none' }) }) -join '; '
+        } catch { $corr = 'rule export unreadable' }
+      }
+      $ev = ($res | ForEach-Object { "$($_.port)=$($_.result)" }) -join ', '
+      $obs = "target=$target($addr) probe=$env:COMPUTERNAME utc=$((Get-Date).ToUniversalTime().ToString('o')) results=[$ev]; $corr"
+      $exposed = @($res | Where-Object { $_.result -eq 'reachable' -and $allowed -notcontains $_.port })
+      $incon = @($res | Where-Object { $_.result -eq 'inconclusive' })
+      $reach = @($res | Where-Object { $_.result -eq 'reachable' })
+      $alive = 'not needed'
+      if (@($res | Where-Object { $_.result -ne 'filtered' }).Count -eq 0) {
+        try { $alive = if ((New-Object System.Net.NetworkInformation.Ping).Send($addr, 2000).Status -eq 'Success') { 'echo reply' } else { 'no echo reply' } } catch { $alive = 'no echo reply' }
+        $obs = "$obs; host liveness=$alive"
+      }
+      Write-Output "EXEC: TCP connect to $label port(s) $($ports -join ',') on $target; handshake only, no authentication, no data sent."
+      if ($exposed.Count -gt 0) { Write-Output "FAIL: $label is reachable on $target from this lab machine, where the lab policy does not allow it | observed=$obs | expected=not reachable unless BAS_FW_ALLOWED_PORTS lists the port | source=TCP connect" }
+      elseif ($alive -eq 'no echo reply') { Write-Output "SKIP: inconclusive; no probed port answered and $target did not answer ping, so a firewall drop cannot be told apart from a host that is down or unreachable | observed=$obs | expected=a live target | source=TCP connect and ICMP echo" }
+      elseif ($incon.Count -gt 0) { Write-Output "SKIP: inconclusive; the probe could not tell whether $label is reachable | observed=$obs | expected=reachable, blocked or filtered | source=TCP connect" }
+      elseif ($reach.Count -gt 0) { Write-Output "PASS: $label is reachable on $target and the lab policy allows it | observed=$obs | expected=reachable as allowed | source=TCP connect" }
+      else { Write-Output "PASS: $label is not reachable on $target from this lab machine (blocked or filtered) | observed=$obs | expected=not reachable | source=TCP connect" }
