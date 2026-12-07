@@ -1,0 +1,81 @@
+/* Database Security (dbsim) page: summary + client mode, start-a-run steps, live run banner, targets and results tables,
+   report drawer. Forms reuse the Integrations dialog classes (int-*). */
+
+#tab-dbsim .dbs-w-auto { width: auto; }
+.dbs-small { font-size: 12px; }
+.dbs-note { margin: 10px 0 0; font-size: 12px; }
+.dbs-code { white-space: nowrap; display: inline-block; padding: 1px 6px; border-radius: 6px; background: var(--accent-dim); color: var(--info-text, var(--accent)); font: 600 11px/1.6 var(--mono, ui-monospace, monospace); }
+
+/* summary + client mode */
+.rk-grid.dbs-top { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); margin-bottom: 14px; }
+.rk-grid.dbs-top > .rk-card { margin-bottom: 0; }
+.dbs-metrics { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+.dbs-metric-h { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin-bottom: 8px; font-size: 12.5px; color: var(--muted); }
+.dbs-metric-h b { font-size: 22px; font-weight: 700; color: var(--text); font-variant-numeric: tabular-nums; }
+.dbs-metric .rk-bar i { display: block; height: 100%; border-radius: inherit; background: var(--accent); }
+.dbs-metric .rk-bar i.tone-ok { background: var(--success); }
+.dbs-metric-s { margin-top: 6px; font-size: 12px; }
+.dbs-mode { display: flex; align-items: center; gap: 12px; padding: 12px; border: 1px solid var(--border); border-radius: 10px; background: var(--elevated); }
+.dbs-mode > div { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; font-size: 12.5px; }
+.dbs-mode b { font-size: 14px; }
+.dbs-mode-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--muted); flex: 0 0 auto; }
+.dbs-mode.is-on { border-color: var(--warning-border); background: var(--warning-dim); }
+.dbs-mode.is-on .dbs-mode-dot { background: var(--warning); box-shadow: 0 0 0 4px color-mix(in srgb, var(--warning) 25%, transparent); }
+
+/* start a run */
+.dbs-step { padding: 14px 0; border-top: 1px solid var(--border); }
+.dbs-step:first-of-type { border-top: 0; padding-top: 2px; }
+.dbs-step-h { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+.dbs-step-h .grow { flex: 1; }
+.dbs-n { width: 22px; height: 22px; border-radius: 50%; display: inline-grid; place-items: center; background: var(--accent-dim); color: var(--info-text, var(--accent)); font-size: 12px; font-weight: 700; }
+.dbs-select { min-width: 320px; max-width: 100%; padding: .5rem .65rem; font-size: 13px; }
+.dbs-facts { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin-top: 10px; font-size: 12.5px; }
+.dbs-tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 8px; }
+.dbs-tile { display: flex; align-items: center; gap: 10px; padding: 9px 12px; border: 1px solid var(--border); border-radius: 10px; background: var(--elevated); cursor: pointer; font-size: 13px; }
+.dbs-tile:hover { border-color: var(--accent-border, var(--accent)); }
+.dbs-tile.on { border-color: var(--accent); background: var(--accent-dim); }
+.dbs-tile input { margin: 0; flex: 0 0 auto; }
+.dbs-tile-n { min-width: 0; }
+#dbsim-labconf-wrap[hidden] { display: none; }
+.dbs-confirm { display: flex; flex-direction: column; gap: 8px; font-size: 12.5px; max-width: 520px; }
+.dbs-confirm input { padding: .5rem .65rem; font: 13px var(--mono, ui-monospace, monospace); }
+.dbs-start-foot { display: flex; align-items: center; justify-content: flex-end; gap: 14px; padding-top: 14px; border-top: 1px solid var(--border); }
+
+/* live run banner */
+.dbs-run { display: flex; align-items: center; gap: 12px; margin: 14px 0; padding: 12px 16px; border: 1px solid var(--border); border-left: 3px solid var(--accent); border-radius: var(--radius-lg); background: var(--surface); }
+.dbs-run.tone-ok { border-left-color: var(--success); }
+.dbs-run.tone-bad { border-left-color: var(--danger); }
+.dbs-run.tone-warn { border-left-color: var(--warning); }
+.dbs-run-t { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; font-size: 12.5px; }
+.dbs-run-t b { font-size: 14px; }
+.dbs-spin { width: 16px; height: 16px; border-radius: 50%; border: 2px solid var(--border); border-top-color: var(--accent); animation: dbs-spin .8s linear infinite; flex: 0 0 auto; }
+@keyframes dbs-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .dbs-spin { animation: none; } }
+
+/* tables */
+.dbs-tbl > .rk-hd { padding: 14px 16px 12px; margin-bottom: 0; }
+.dbs-tbl > .rk-empty, .dbs-tbl > .rk-failed { margin: 0 16px 16px; }
+.dbs-tbl .tbl-wrap { overflow-x: auto; border: 0; border-radius: 0; box-shadow: none; background: transparent; }
+.dbs-tbl th { background: var(--elevated); text-transform: uppercase; letter-spacing: .06em; font-size: 10.5px; }
+.dbs-tbl td { font-size: 13px; vertical-align: middle; }
+.dbs-where { font-size: 12px; overflow-wrap: anywhere; }
+.dbs-reason { margin-top: 4px; max-width: 260px; font-size: 11.5px; color: var(--danger-text, var(--danger)); }
+.dbs-acts { text-align: right; white-space: nowrap; }
+.dbs-acts .btn + .btn { margin-left: 6px; }
+.dbs-del { color: var(--danger-text, var(--danger)); }
+
+/* report drawer */
+.drawer.dbs-report-drawer { width: min(980px, 96vw); }
+.dbs-report-drawer .drawer-header { display: flex; align-items: center; gap: 12px; }
+.dbs-rh { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.dbs-rh span { font-size: 12px; }
+.dbs-report-body { padding: 0; display: flex; }
+#dbsim-report-frame { flex: 1; width: 100%; min-height: calc(100vh - 80px); border: 0; background: #fff; }
+
+@media (max-width: 900px) {
+  .rk-grid.dbs-top { grid-template-columns: 1fr; }
+  .dbs-metrics { grid-template-columns: 1fr; gap: 14px; }
+  .dbs-select { min-width: 0; width: 100%; }
+  .dbs-run { flex-wrap: wrap; }
+  .dbs-tbl table { min-width: 760px; }
+}

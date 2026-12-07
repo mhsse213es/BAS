@@ -35,6 +35,7 @@
 @import "./agt-rich.css" layer(app);
 @import "./int-rich.css" layer(app);
 @import "./set-rich.css" layer(app);
+@import "./dbsim-rich.css" layer(app);
 @import "./rich-g4.css" layer(app);
 @import "./aleef-rich.css" layer(app);
 @import "./seg-rich.css" layer(app);
