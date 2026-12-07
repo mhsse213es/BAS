@@ -23,7 +23,7 @@ var RING_COLOR = { ok: 'var(--success)', bad: 'var(--danger)', warn: 'var(--warn
 export function ring(pct, t) {
   var v = Math.max(0, Math.min(100, Number(pct) || 0));
   return '<span class="ring-n"><svg viewBox="0 0 60 60" width="60" height="60" class="progress-ring" aria-hidden="true"><circle cx="30" cy="30" r="24" fill="none" class="track" stroke-width="6"/>' +
-    '<circle cx="30" cy="30" r="24" fill="none" stroke="' + (RING_COLOR[t] || RING_COLOR.accent) + '" stroke-width="6" stroke-linecap="round" stroke-dasharray="' + (v / 100 * 150.8).toFixed(1) + ' 150.8" transform="rotate(-90 30 30)"/></svg><b>' + Math.round(v) + '%</b></span>';
+    '<circle cx="30" cy="30" r="24" fill="none" class="glow-arc" stroke="' + (RING_COLOR[t] || RING_COLOR.accent) + '" color="' + (RING_COLOR[t] || RING_COLOR.accent) + '" stroke-width="6" stroke-linecap="round" stroke-dasharray="' + (v / 100 * 150.8).toFixed(1) + ' 150.8" transform="rotate(-90 30 30)"/></svg><b>' + Math.round(v) + '%</b></span>';
 }
 export function ringTile(label, pct, sub, t) {
   return '<div class="rk-kpi res-t res-ring">' + ring(pct, t) + '<div><div class="rk-kpi-lbl">' + x(label) + '</div><div class="rk-kpi-sub">' + x(sub) + '</div></div></div>';

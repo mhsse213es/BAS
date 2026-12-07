@@ -850,10 +850,10 @@ export function gaugeSVG(value, size, stroke) {
   var r = (size - stroke) / 2, cx = size / 2, cy = size / 2, C = 2 * Math.PI * r;
   var arc = C * 0.75, len = Math.max(0, Math.min(100, value)) / 100 * arc;
   var col = value >= 75 ? 'var(--teal)' : value >= 50 ? 'var(--warning)' : 'var(--danger)';
-  return '<svg width="' + size + '" height="' + size + '" viewBox="0 0 ' + size + ' ' + size + '">' +
+  return '<svg width="' + size + '" height="' + size + '" viewBox="0 0 ' + size + ' ' + size + '" class="glow-svg">' +
     '<circle cx="' + cx + '" cy="' + cy + '" r="' + r + '" fill="none" stroke="var(--elevated)" stroke-width="' + stroke +
       '" stroke-dasharray="' + arc + ' ' + C + '" stroke-linecap="round" transform="rotate(135 ' + cx + ' ' + cy + ')"/>' +
-    '<circle cx="' + cx + '" cy="' + cy + '" r="' + r + '" fill="none" stroke="' + col + '" stroke-width="' + stroke +
+    '<circle cx="' + cx + '" cy="' + cy + '" r="' + r + '" fill="none" class="glow-arc" stroke="' + col + '" color="' + col + '" stroke-width="' + stroke +
       '" stroke-dasharray="' + len + ' ' + C + '" stroke-linecap="round" transform="rotate(135 ' + cx + ' ' + cy + ')" style="transition:stroke-dasharray .8s cubic-bezier(.2,.8,.2,1)"/></svg>';
 }
 
