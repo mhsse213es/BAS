@@ -9,6 +9,18 @@ import { schedAgentCompatible } from './scheduled.js';
 import { ROLE, showTab } from './shell.js';
 import { setDisplay } from '../core/inline-style.js';
 
+// The Scenarios page search box (#sc-search) applies to every category view, not only the agent scenarios: an empty
+// query matches everything; otherwise every word must appear somewhere in the item's text.
+export function scenarioQuery() { var q = document.getElementById('sc-search'); return q ? q.value.trim().toLowerCase() : ''; }
+export function matchesScenarioQuery(parts, q) {
+  if (!q) return true;
+  var hay = parts.filter(function(p) { return p != null; }).join(' ').toLowerCase();
+  return q.split(/\s+/).every(function(w) { return hay.indexOf(w) !== -1; });
+}
+function noMatch(what, q) {
+  return '<div class="rk-empty"><b>No ' + x(what) + ' match “' + x(q) + '”</b><div>Clear the search or try another word.</div></div>';
+}
+
 // ── Threat Actor Library (Caldera emu adversary profiles) ──────────────────────
 
 // ── Adversary Templates ───────────────────────────────────────────────────────
@@ -35,9 +47,10 @@ export function setTmplFilter(dim, val) {
 
 export function renderTemplateGrid() {
   if (state.scenarioView !== 'templates') return; // #sc-tile-grid is shared across categories — only paint when this one is active
-  var cat = _tmplFilter.cat;
+  var cat = _tmplFilter.cat, sq = scenarioQuery();
   var filtered = _templates.filter(function(t) {
-    return cat === 'all' || t.category === cat;
+    return (cat === 'all' || t.category === cat) &&
+      matchesScenarioQuery([t.name, t.shortName, t.description, t.category, (t.tactics || []).join(' '), (t.keyTechniques || []).join(' '), (t.artTechniques || []).join(' ')], sq);
   });
   var riskLabel = { critical: 'Critical', high: 'High', medium: 'Medium' };
   var riskTone = { critical: 'none', high: 'pending', medium: 'ok' };
@@ -67,7 +80,7 @@ export function renderTemplateGrid() {
   if (grid) {
     grid.innerHTML = html
       ? '<div class="sc-fade sc-grid">' + html + '</div>'
-      : '<div class="empty">No templates in this category.</div>';
+      : (sq ? noMatch('templates', sq) : '<div class="rk-empty"><b>No templates in this category</b></div>');
   }
   var titleEl = document.getElementById('sc-backbar-title');
   if (titleEl) titleEl.textContent = 'Adversary Templates (' + filtered.length + ')';
@@ -429,8 +442,11 @@ function paintAdversaryCollapse() {
   var hdr = document.getElementById('adversary-hdr');
   var body = document.getElementById('adversary-body');
   var btn = document.getElementById('adv-collapse-btn');
-  if (hdr) hdr.classList.toggle('collapsed', _adversaryCollapsed);
-  if (body) setDisplay(body, _adversaryCollapsed ? 'none' : '');
+  // The library is its own category view, so it is never shown collapsed (a collapse saved by an older build would
+  // otherwise open the view empty).
+  _adversaryCollapsed = false;
+  if (hdr) hdr.classList.remove('collapsed');
+  if (body) setDisplay(body, '');
   if (btn) {
     btn.textContent = _adversaryCollapsed ? 'Expand' : 'Collapse';
     btn.setAttribute('aria-expanded', _adversaryCollapsed ? 'false' : 'true');
@@ -466,12 +482,11 @@ export function renderAdversaryLibrary() {
   var cnt = document.getElementById('adversary-cnt');
   if (!grid || !section) return;
 
-  var q = (document.getElementById('adv-search') || {value:''}).value.trim().toLowerCase();
+  // Both the library's own box and the page search narrow the list.
+  var q = (document.getElementById('adv-search') || {value:''}).value.trim().toLowerCase(), sq = scenarioQuery();
   var filtered = _adversaries.filter(function(a) {
-    if (!q) return true;
-    return (a.name || '').toLowerCase().indexOf(q) !== -1 ||
-           (a.description || '').toLowerCase().indexOf(q) !== -1 ||
-           (a.tactics || []).some(function(t) { return t.toLowerCase().indexOf(q) !== -1; });
+    var parts = [a.name, a.description, (a.tactics || []).join(' ')];
+    return matchesScenarioQuery(parts, q) && matchesScenarioQuery(parts, sq);
   });
 
   syncAdversaryVisibility();
@@ -479,7 +494,7 @@ export function renderAdversaryLibrary() {
   if (cnt) cnt.textContent = _adversaries.length;
 
   if (!filtered.length) {
-    grid.innerHTML = '<div style="color:var(--muted);font-size:0.82rem;padding:0.5rem 0">No threat actors match your search.</div>';
+    grid.innerHTML = noMatch('threat actors', [q, sq].filter(Boolean).join(' '));
     return;
   }
 

@@ -5,7 +5,7 @@ import { failureOf, failureHtml } from '../core/load-state.js';
 import { x } from '../core/escape.js';
 import { debCommand } from './deb-command.js';
 import { ago, fmtDate, showToast } from '../core/util.js';
-import { _templates, _adversaries, renderTemplateGrid, syncAdversaryVisibility } from './adversaries.js';
+import { _templates, _adversaries, renderTemplateGrid, syncAdversaryVisibility, renderAdversaryLibrary, scenarioQuery, matchesScenarioQuery } from './adversaries.js';
 import { _agtDetailId, downloadAuditPack, downloadBoardScorecard, downloadFullReportCSV, downloadFullReportJSON, downloadFullReportPDF, downloadNavigatorLayer, loadAgtAttackPath, openAgentDetail, openFullReport, safeScan } from './agent-drawer.js';
 import { openAllowReinstallModal, openReinstateAgentModal, openRemoveAgentModal, openRevokeAgentModal, openStopAgentModal, openUninstallAgentModal } from './agent-actions.js';
 import { loadAuditLogs, loadBackups, loadLicenseInfo } from './audit-logs.js';
@@ -1901,7 +1901,7 @@ function paintScenarios() {
   tools.innerHTML = scnToolbarHtml(special);
 
   if (view === 'phishing') { renderPhishingLibrary(true); return; }
-  if (view === 'actors') { grid.innerHTML = ''; return; }
+  if (view === 'actors') { grid.innerHTML = ''; renderAdversaryLibrary(); return; }
   if (view === 'templates') {
     setDisplay(document.getElementById('sc-tmpl-filters'), 'flex');
     renderTemplateGrid();
@@ -2036,9 +2036,11 @@ function renderPhishingLibrary(fresh) {
   var grid = document.getElementById('sc-tile-grid');
   if (!grid) return;
   bindPhishingGrid();
-  var tiles = [];
+  var tiles = [], sq = scenarioQuery(), anyPhishing = false;
   _libraryEntries.forEach(function(entry, index) {
     if (!entry || entry.type !== LIBRARY_TYPE_PHISHING) return;
+    anyPhishing = true;
+    if (!matchesScenarioQuery([entry.name, entry.id, entry.status, entry.reason], sq)) return;
     tiles.push(phishingLibraryTileHTML(entry, index));
   });
   var open = _libraryEntries[_phishingFormIndex];
@@ -2047,7 +2049,7 @@ function renderPhishingLibrary(fresh) {
   _phFadeShown = true;
   grid.innerHTML = (tiles.length
     ? '<div class="' + (fade ? 'sc-fade' : '') + '"><div class="sc-grid">' + tiles.join('') + '</div>' + form + '</div>'
-    : kitEmpty('file', 'No phishing scenarios are catalogued')) +
+    : anyPhishing && sq ? kitEmpty('search', 'No phishing scenarios match “' + sq + '”', 'Clear the search or try another word.') : kitEmpty('file', 'No phishing scenarios are catalogued')) +
     '<section class="rk-card ph-runs" id="phishing-run-results"></section>';
   paintPhishingRuns();
   if (Date.now() - _phRuns.at > 10000) loadPhishingRuns();
