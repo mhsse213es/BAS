@@ -5114,7 +5114,52 @@
   {
     "scenario": "collection-network-share-exfil.yaml",
     "index": 2,
+    "technique_id": "T1083",
+    "action_key": "",
+    "framework": "custom",
+    "class": "non_destructive",
+    "status": "not_required_non_destructive"
+  },
+  {
+    "scenario": "collection-network-share-exfil.yaml",
+    "index": 3,
+    "technique_id": "T1039",
+    "action_key": "",
+    "framework": "custom",
+    "class": "destructive",
+    "status": "self_cleaning_declared"
+  },
+  {
+    "scenario": "collection-network-share-exfil.yaml",
+    "index": 4,
+    "technique_id": "T1074.001",
+    "action_key": "",
+    "framework": "custom",
+    "class": "non_destructive",
+    "status": "not_required_non_destructive"
+  },
+  {
+    "scenario": "collection-network-share-exfil.yaml",
+    "index": 5,
+    "technique_id": "T1560.001",
+    "action_key": "",
+    "framework": "custom",
+    "class": "non_destructive",
+    "status": "not_required_non_destructive"
+  },
+  {
+    "scenario": "collection-network-share-exfil.yaml",
+    "index": 6,
     "technique_id": "T1048",
+    "action_key": "",
+    "framework": "custom",
+    "class": "non_destructive",
+    "status": "not_required_non_destructive"
+  },
+  {
+    "scenario": "collection-network-share-exfil.yaml",
+    "index": 7,
+    "technique_id": "T1048.002",
     "action_key": "",
     "framework": "custom",
     "class": "non_destructive",

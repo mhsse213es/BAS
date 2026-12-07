@@ -82,4 +82,6 @@ The numbering follows the attacker chain, so the staging, archive and exfiltrati
 
 ## 7. Status
 
-Step 1 (decision 8): stages 1-3 repaired. Stage 1 and 2 no longer report FAIL for existing shares; stage 3 is resolver-only, mapped to T1048, and never a verdict from DNS. 18 Pester tests. The five new stages follow in a separate commit.
+Step 1 (decision 8): stages 1-3 repaired. Stage 1 and 2 no longer report FAIL for existing shares; stage 3 is resolver-only, mapped to T1048, and never a verdict from DNS. 18 Pester tests. Step 2: stages 3-6 and 8 added (targeted discovery T1083, permission boundary T1039, staging T1074.001, archive T1560.001, controlled exfiltration T1048.002 to the platform sink); the resolver probe is now stage 7. Each collection stage stages its own private copy, so stages do not depend on run order. 32 Pester tests, including real access-denied directories, cleanup after a forced failure, and a loopback sink returning 200, 403 and a refused connection.
+
+Not verified here: a domain file server with real SMB ACLs and 5145/4663 auditing, real EDR/DLP/proxy events, and a live sink round trip through verifysync. These need the lab.

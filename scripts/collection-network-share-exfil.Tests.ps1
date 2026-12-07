@@ -174,3 +174,136 @@ Describe 'Network share scenario: resolution probe' {
         ($o -join "`n") | Should -Match '^PASS: state=CORRELATED_EVENT'
     }
 }
+
+Describe 'Network share scenario: targeted discovery and permission boundary' {
+    It 'finds the synthetic fixtures by type and records paths without reading content' {
+        $d = New-LabShare ($script:fixtures + 'notes.txt'); $script:made.Add($d)
+        $o = Invoke-Shr (Get-ShrStep 'Targeted Sensitive File Discovery') @{ BAS_SHARE_LAB_UNC = $d }
+        ($o -join "`n") | Should -Match 'ALLOWED: 5 matching file\(s\), 5 of 5 expected synthetic fixtures'
+        ($o -join "`n") | Should -Not -Match 'notes\.txt|FAIL:'
+        # The shared evidence adapter reads its own evidence file; check only the stage's own code after it.
+        $c = Get-ShrStep 'Targeted Sensitive File Discovery'
+        $c.IndexOf('function Test-Denied') | Should -BeGreaterThan 0
+        $c.Substring($c.IndexOf('function Test-Denied')) | Should -Not -Match 'Get-Content|ReadAllBytes|ReadAllText|OpenRead'
+    }
+    It 'restricted path denied to the current user gives PASS ENFORCED' {
+        $lab = New-LabShare $script:fixtures; $script:made.Add($lab)
+        $res = New-LabShare @('Restricted_Notes.txt'); $script:made.Add($res)
+        $me = "$env:USERDOMAIN\$env:USERNAME"
+        & icacls.exe $res /deny "${me}:(OI)(CI)(R)" 2>&1 | Out-Null
+        try {
+            $o = Invoke-Shr (Get-ShrStep 'Permission Boundary') @{ BAS_SHARE_LAB_UNC = $lab; BAS_SHARE_RESTRICTED_UNC = $res }
+            ($o -join "`n") | Should -Match '^PASS: state=ENFORCED .*audit recording not verified'
+        } finally { & icacls.exe $res /remove:d $me 2>&1 | Out-Null }
+    }
+    It 'restricted path readable gives FAIL ALLOWED' {
+        $lab = New-LabShare $script:fixtures; $script:made.Add($lab)
+        $res = New-LabShare @('Restricted_Notes.txt'); $script:made.Add($res)
+        $o = Invoke-Shr (Get-ShrStep 'Permission Boundary') @{ BAS_SHARE_LAB_UNC = $lab; BAS_SHARE_RESTRICTED_UNC = $res }
+        ($o -join "`n") | Should -Match '^FAIL: state=ALLOWED'
+    }
+    It 'restricted path that does not exist is UNKNOWN, not a denial' {
+        $lab = New-LabShare $script:fixtures; $script:made.Add($lab)
+        $o = Invoke-Shr (Get-ShrStep 'Permission Boundary') @{ BAS_SHARE_LAB_UNC = $lab; BAS_SHARE_RESTRICTED_UNC = (Join-Path ([IO.Path]::GetTempPath()) ('shr-missing-' + [guid]::NewGuid().ToString('N'))) }
+        ($o -join "`n") | Should -Match '^SKIP: state=UNKNOWN'
+    }
+    It 'only one restricted variable set reports NOT_CONFIGURED' {
+        $o = Invoke-Shr (Get-ShrStep 'Permission Boundary') @{ BAS_SHARE_LAB_UNC = 'C:\x'; BAS_SHARE_RESTRICTED_UNC = $null }
+        ($o -join "`n") | Should -Match '^SKIP: state=NOT_CONFIGURED'
+    }
+    It 'a correlated share-audit event is reported as recorded' {
+        $lab = New-LabShare $script:fixtures; $script:made.Add($lab)
+        $res = New-LabShare @('Restricted_Notes.txt'); $script:made.Add($res)
+        $ev = Join-Path ([IO.Path]::GetTempPath()) ('shr-ev-' + [guid]::NewGuid().ToString('N') + '.json'); $script:made.Add($ev)
+        ConvertTo-Json -InputObject @(@{ time = (Get-Date).ToUniversalTime().ToString('o'); run_id = 'abcdef12'; event = 'alert' }) | Set-Content -LiteralPath $ev -Encoding UTF8
+        $me = "$env:USERDOMAIN\$env:USERNAME"
+        & icacls.exe $res /deny "${me}:(OI)(CI)(R)" 2>&1 | Out-Null
+        try {
+            $o = Invoke-Shr (Get-ShrStep 'Permission Boundary') @{ BAS_SHARE_LAB_UNC = $lab; BAS_SHARE_RESTRICTED_UNC = $res; BAS_CLP_ADAPTER_SHAREAUDIT = '1'; BAS_CLP_EVIDENCE_SHAREAUDIT = $ev; BAS_RUN_ID = 'abcdef12-0000' }
+            ($o -join "`n") | Should -Match '^PASS: state=ENFORCED .*correlated denied-access event recorded'
+        } finally { & icacls.exe $res /remove:d $me 2>&1 | Out-Null }
+    }
+}
+
+Describe 'Network share scenario: staging and archive' {
+    It 'staging copies only the named fixtures, reports bytes, and removes the staging directory' {
+        $d = New-LabShare ($script:fixtures + 'Extra_Secret.xlsx'); $script:made.Add($d)
+        $o = Invoke-Shr (Get-ShrStep 'Data Staging') @{ BAS_SHARE_LAB_UNC = $d; BAS_RUN_ID = 'stg00001-x' }
+        ($o -join "`n") | Should -Match 'ALLOWED: staged 5 synthetic file\(s\), \d+ bytes'
+        Test-Path (Join-Path $env:TEMP 'bas-sim-shr-stg00001-s5') | Should -BeFalse
+        @(Get-ChildItem -LiteralPath $d).Count | Should -Be 6
+    }
+    It 'a fixture larger than 10 KB is never copied' {
+        $d = New-LabShare @(); $script:made.Add($d)
+        Set-Content -LiteralPath (Join-Path $d 'Finance_Q4_Report.xlsx') -Value ('x' * 20000) -Encoding ASCII
+        $o = Invoke-Shr (Get-ShrStep 'Data Staging') @{ BAS_SHARE_LAB_UNC = $d }
+        ($o -join "`n") | Should -Match '^SKIP: state=EMPTY'
+    }
+    It 'archive creation builds and verifies a zip, then removes it' {
+        $d = New-LabShare $script:fixtures; $script:made.Add($d)
+        $o = Invoke-Shr (Get-ShrStep 'Archive Creation') @{ BAS_SHARE_LAB_UNC = $d; BAS_RUN_ID = 'arc00001-x' }
+        ($o -join "`n") | Should -Match 'ALLOWED: archived 5 synthetic file\(s\)'
+        Test-Path (Join-Path $env:TEMP 'bas-sim-shr-arc00001-s6') | Should -BeFalse
+    }
+    It 'archive staging directory is removed even when the step fails mid-way' {
+        $d = New-LabShare $script:fixtures; $script:made.Add($d)
+        $c = (Get-ShrStep 'Archive Creation').Replace('$zip = Join-Path $dir ''collected.zip''', '$zip = Join-Path $dir ''collected.zip''; throw ''forced failure''')
+        $null = Invoke-Shr $c @{ BAS_SHARE_LAB_UNC = $d; BAS_RUN_ID = 'arc00002-x' }
+        Test-Path (Join-Path $env:TEMP 'bas-sim-shr-arc00002-s6') | Should -BeFalse
+    }
+}
+
+Describe 'Network share scenario: controlled exfiltration' {
+    BeforeAll {
+        # Loopback-only listener: answers one request with the given status and records the body length.
+        function Start-Sink([int]$status) {
+            $l = [Net.Sockets.TcpListener]::new([Net.IPAddress]::Loopback, 0); $l.Start()
+            $port = $l.LocalEndpoint.Port; $l.Stop()
+            $log = Join-Path ([IO.Path]::GetTempPath()) ('shr-sink-' + [guid]::NewGuid().ToString('N') + '.txt')
+            $job = Start-Job -ArgumentList $port, $status, $log -ScriptBlock {
+                param($port, $status, $log)
+                $l = [Net.Sockets.TcpListener]::new([Net.IPAddress]::Loopback, $port); $l.Start()
+                $c = $l.AcceptTcpClient(); $s = $c.GetStream(); $r = New-Object IO.StreamReader($s)
+                $len = 0
+                while (($line = $r.ReadLine()) -ne '') { if ($line -match '^Content-Length:\s*(\d+)') { $len = [int]$Matches[1] } }
+                $buf = New-Object char[] $len; $got = 0; while ($got -lt $len) { $got += $r.Read($buf, $got, $len - $got) }
+                Set-Content -LiteralPath $log -Value $got
+                $w = New-Object IO.StreamWriter($s); $w.Write("HTTP/1.1 $status X`r`nContent-Length: 0`r`nConnection: close`r`n`r`n"); $w.Flush()
+                $c.Close(); $l.Stop()
+            }
+            Start-Sleep -Milliseconds 800
+            return @{ Url = "http://127.0.0.1:$port/sink"; Job = $job; Log = $log }
+        }
+    }
+    It 'a sink that accepts the archive yields an EXEC line with outcome ALLOWED for server-side scoring' {
+        $d = New-LabShare $script:fixtures; $script:made.Add($d)
+        $sink = Start-Sink 200
+        try {
+            $o = Invoke-Shr (Get-ShrStep 'Controlled HTTPS Exfiltration') @{ BAS_SHARE_LAB_UNC = $d; BAS_RUN_ID = 'exf00001-x' } @{ '{{SINK_URL}}' = $sink.Url; '{{SINK_TOKEN}}' = 'testtoken' }
+            ($o -join "`n") | Should -Match '^EXEC T1048\.002: .*outcome=ALLOWED http=200'
+            [int](Get-Content -LiteralPath $sink.Log) | Should -BeGreaterThan 100
+        } finally { $sink.Job | Stop-Job -PassThru | Remove-Job -Force; Remove-Item $sink.Log -ErrorAction SilentlyContinue }
+        Test-Path (Join-Path $env:TEMP 'bas-sim-shr-exf00001-s8') | Should -BeFalse
+    }
+    It 'a proxy 403 is an explicit block' {
+        $d = New-LabShare $script:fixtures; $script:made.Add($d)
+        $sink = Start-Sink 403
+        try {
+            $o = Invoke-Shr (Get-ShrStep 'Controlled HTTPS Exfiltration') @{ BAS_SHARE_LAB_UNC = $d } @{ '{{SINK_URL}}' = $sink.Url; '{{SINK_TOKEN}}' = 'testtoken' }
+            ($o -join "`n") | Should -Match 'outcome=BLOCKED http=403'
+        } finally { $sink.Job | Stop-Job -PassThru | Remove-Job -Force; Remove-Item $sink.Log -ErrorAction SilentlyContinue }
+    }
+    It 'a refused connection is UNKNOWN and starts with SKIP, so the report never scores it as blocked' {
+        $d = New-LabShare $script:fixtures; $script:made.Add($d)
+        $l = [Net.Sockets.TcpListener]::new([Net.IPAddress]::Loopback, 0); $l.Start(); $port = $l.LocalEndpoint.Port; $l.Stop()
+        $o = Invoke-Shr (Get-ShrStep 'Controlled HTTPS Exfiltration') @{ BAS_SHARE_LAB_UNC = $d } @{ '{{SINK_URL}}' = "http://127.0.0.1:$port/sink"; '{{SINK_TOKEN}}' = 'testtoken' }
+        # A single output line comes back as a string, so wrap before indexing the first line.
+        @($o)[0] | Should -Match '^SKIP: state=UNKNOWN'
+    }
+    It 'only the stage-8 step carries the sink placeholders and the token' {
+        $hits = @(Get-ShrSteps | Where-Object { $_.Command -match '\{\{SINK_URL\}\}' })
+        $hits.Count | Should -Be 1
+        $hits[0].Name | Should -Match 'Controlled HTTPS Exfiltration'
+        $hits[0].Command | Should -Match '\{\{SINK_TOKEN\}\}'
+    }
+}
