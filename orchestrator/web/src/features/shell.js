@@ -68,7 +68,7 @@ export function toggleSidebarCollapsed() {
   try { localStorage.setItem('bas_sidebar_collapsed', collapsed ? '1' : '0'); } catch (e) {}
   document.getElementById('sidebar-collapse-btn').title = collapsed ? 'Expand sidebar' : 'Collapse sidebar';
 }
-var TAB_TITLES = { dashboard:'Dashboard', agents:'Agents', scenarios:'Scenarios', 'api-inventory':'API Inventory', segmentation:'Segmentation', runs:'Live Runs', 'k8s-scenarios':'Kubernetes Scenarios', 'cloud-scenarios':'Cloud Scenarios', aleef:'Aleef API discovery', 'scheduled-assessments':'Scheduled Assessments', initiatives:'Initiatives', campaigns:'Campaigns', coverage:'MITRE ATT&CK Coverage', findings:'Findings', remediation:'Remediation', reports:'Reports & Analytics', verification:'Verification', users:'Users', compliance:'Compliance', settings:'Settings', variants:'Variants', em:'Endpoint Mastery', 'ad-coverage':'AD Coverage', email:'Email', exposure:'Exposure Explorer', recommendations:'Recommendations', exercises:'Exercises', 'attack-coverage':'Technique Coverage', 'threat-priority':'Threat Prioritization', iocs:'IOC Registry', profile:'My Profile', 'sla-report':'SLA Compliance', 'factory-health':'Factory Health', attackpath:'Attack Paths', integrations:'Integrations' };
+var TAB_TITLES = { dashboard:'Dashboard', agents:'Agents', scenarios:'Scenarios', 'api-inventory':'API Inventory', segmentation:'Segmentation', runs:'Live Runs', 'k8s-scenarios':'Kubernetes Scenarios', 'cloud-scenarios':'Cloud Scenarios', aleef:'Aleef API discovery', 'scheduled-assessments':'Scheduled Assessments', initiatives:'Initiatives', campaigns:'Campaigns', coverage:'MITRE ATT&CK Coverage', findings:'Findings', remediation:'Remediation', reports:'Reports & Analytics', verification:'Verification', users:'Users', compliance:'Compliance', settings:'Settings', variants:'Variants', em:'Endpoint Mastery', 'ad-coverage':'AD Coverage', email:'Email', dbsim:'Database Security', exposure:'Exposure Explorer', recommendations:'Recommendations', exercises:'Exercises', 'attack-coverage':'Technique Coverage', 'threat-priority':'Threat Prioritization', iocs:'IOC Registry', profile:'My Profile', 'sla-report':'SLA Compliance', 'factory-health':'Factory Health', attackpath:'Attack Paths', integrations:'Integrations' };
 export var STRIPE_COLORS = ['#2f81f7','#da3633','#d29922','#e0609e','#8957e5','#2fd8c3'];
 
 var TOKEN    = ''; // kept in memory only — never persisted to localStorage
@@ -517,6 +517,20 @@ export function doLogoutFromMenu() { closeUserMenu(); doLogout(); }
 // activateTab toggles which tab view + nav item is visible, without running any
 // data loaders — so callers like openCampaignDetail can switch to a tab and then
 // render their own sub-view without the tab's loader resetting it.
+var _heroWatch = null;
+function watchHeroTitle(titleEl, heroTitle) {
+  if (_heroWatch) { _heroWatch.disconnect(); _heroWatch = null; }
+  if (!titleEl) return;
+  titleEl.classList.remove('is-tucked');
+  if (!heroTitle || typeof IntersectionObserver === 'undefined') return;
+  titleEl.classList.add('is-tucked');
+  _heroWatch = new IntersectionObserver(function(entries) {
+    var e = entries[entries.length - 1];
+    titleEl.classList.toggle('is-tucked', e.isIntersecting);
+  }, { threshold: 0 });
+  _heroWatch.observe(heroTitle);
+}
+
 export function activateTab(name) {
   var appEl = document.getElementById('app');
   if (appEl) appEl.classList.remove('sidebar-open');
@@ -529,7 +543,10 @@ export function activateTab(name) {
   if (name !== 'aleef') stopAleefPolling(); // clean up the run poll timer on any tab switch
   var titleEl = document.getElementById('header-page-title');
   if (titleEl) titleEl.textContent = TAB_TITLES[name] || name;
-  renderBreadcrumb(name, TAB_TITLES[name] || name);
+  // The page title is on screen once, not three times: the breadcrumb stops at the page's section, and on a page with a
+  // page header the top-bar title only appears once that header (which shows the title large) has scrolled away.
+  renderBreadcrumb(name, TAB_TITLES[name] || name, { hero: true });
+  watchHeroTitle(titleEl, document.querySelector('#tab-' + name + ' .page-hero h1'));
   initNavExtras();
   navTabActivated(name);
 }

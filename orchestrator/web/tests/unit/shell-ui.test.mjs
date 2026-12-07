@@ -89,3 +89,11 @@ test('mountHero fills its placeholder with the banner and ignores a missing plac
   assert.equal(document.querySelector('#hero-demo h1').textContent, 'Demo page');
   assert.doesNotThrow(() => mountHero('hero-nope', { title: 'x' }));
 });
+
+test('breadcrumbFor with hero leaves out the current page, which is shown elsewhere', () => {
+  const full = breadcrumbFor('dbsim', 'Database Security');
+  const short = breadcrumbFor('dbsim', 'Database Security', { hero: true });
+  assert.equal(full.length, short.length + 1);
+  assert.ok(full[full.length - 1].current);
+  assert.ok(!short.some((c) => c.current));
+});

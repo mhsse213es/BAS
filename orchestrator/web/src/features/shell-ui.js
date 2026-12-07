@@ -9,7 +9,7 @@ import { on } from '../core/actions.js';
 var TAB_GROUP = {
   dashboard: 'Operations', scenarios: 'Operations', runs: 'Operations', 'k8s-scenarios': 'Operations', 'cloud-scenarios': 'Operations',
   'scheduled-assessments': 'Operations', initiatives: 'Operations', campaigns: 'Operations',
-  'api-inventory': 'Operations', segmentation: 'Operations', 'factory-health': 'Operations', coverage: 'Operations', variants: 'Operations', 'ad-coverage': 'Operations',
+  'api-inventory': 'Operations', segmentation: 'Operations', 'factory-health': 'Operations', coverage: 'Operations', variants: 'Operations', 'ad-coverage': 'Operations', dbsim: 'Operations',
   email: 'Operations', em: 'Operations',
   findings: 'Visibility', iocs: 'Visibility', remediation: 'Visibility', reports: 'Visibility',
   verification: 'Visibility', attackpath: 'Visibility', exposure: 'Visibility', recommendations: 'Visibility',
@@ -23,14 +23,15 @@ var TAB_GROUP = {
 var TAB_PARENT = { compliance: 'reports', 'sla-report': 'reports' };
 var PARENT_LABEL = { reports: 'Reports & Analytics' };
 
-// breadcrumbFor returns the trail for a tab: [group, (parent page,) current page].
-export function breadcrumbFor(tab, title) {
+// breadcrumbFor returns the trail for a tab: [group, (parent page,) current page]. opts.hero: the title is already shown
+// (page header or top bar), so the trail stops at the section above it instead of repeating the title.
+export function breadcrumbFor(tab, title, opts) {
   var trail = [];
   var group = TAB_GROUP[tab];
   if (group) trail.push({ label: group });
   var parent = TAB_PARENT[tab];
   if (parent) trail.push({ label: PARENT_LABEL[parent], tab: parent });
-  trail.push({ label: title, current: true });
+  if (!(opts && opts.hero)) trail.push({ label: title, current: true });
   return trail;
 }
 
@@ -41,10 +42,10 @@ export function formatClock(d) {
 
 // renderBreadcrumb paints the trail and the "Updated hh:mm:ss" stamp (the time this page was
 // opened -- the only refresh time the console really knows).
-export function renderBreadcrumb(tab, title) {
+export function renderBreadcrumb(tab, title, opts) {
   var trail = document.getElementById('crumb-trail');
   if (trail) {
-    trail.innerHTML = breadcrumbFor(tab, title).map(function(c, i) {
+    trail.innerHTML = breadcrumbFor(tab, title, opts).map(function(c, i) {
       var sep = i ? '<span class="crumb-sep" aria-hidden="true">&rsaquo;</span>' : '';
       if (c.current) return sep + '<span class="crumb-cur" aria-current="page">' + x(c.label) + '</span>';
       if (c.tab) {

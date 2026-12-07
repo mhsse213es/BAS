@@ -452,7 +452,9 @@ header {
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
 }
-.header-page-title { font-size: 0.875rem; font-weight: 600; letter-spacing: -0.01em; }
+.header-page-title { font-size: 0.875rem; font-weight: 600; letter-spacing: -0.01em; transition: opacity .18s ease; }
+/* hidden (not removed: it keeps its place in the bar) while the page header showing the same title is on screen */
+.header-page-title.is-tucked { opacity: 0; visibility: hidden; }
 .header-spacer { flex: 1; }
 .header-right { display: flex; align-items: center; gap: 0.5rem; }
 
