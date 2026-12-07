@@ -14,6 +14,13 @@ export const TONE_NEUTRAL = 'neutral';
 
 const BEHAVIOR_SUFFIX = 'Behavioral observation, not a control verdict.';
 
+// withSuffix joins a server reason and the behaviour suffix as two sentences, adding the full stop a reason often lacks.
+function withSuffix(reason) {
+  const r = String(reason || '').trim();
+  if (!r) return BEHAVIOR_SUFFIX;
+  return (/[.!?]$/.test(r) ? r : r + '.') + ' ' + BEHAVIOR_SUFFIX;
+}
+
 function parseResult(raw) {
   if (raw == null || raw === '') return null;
   if (typeof raw === 'object') return raw;
@@ -45,14 +52,14 @@ function userInteractionRow(result) {
   if (d.Verdict === 'not_applicable') {
     return {
       label: 'Observed user behavior',
-      text: `${d.Reason || ''} ${BEHAVIOR_SUFFIX}`.trim(),
+      text: withSuffix(d.Reason),
       tone: TONE_BEHAVIOR,
     };
   }
   if (d.Verdict === 'inconclusive') {
     return {
       label: 'Behavior: inconclusive, not graded',
-      text: `${d.Reason || 'no behavioral telemetry'} ${BEHAVIOR_SUFFIX}`.trim(),
+      text: withSuffix(d.Reason || 'No behavioral telemetry'),
       tone: TONE_INCONCLUSIVE,
     };
   }

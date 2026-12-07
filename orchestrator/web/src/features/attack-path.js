@@ -26,7 +26,7 @@ import { catsHtml as scnCatsHtml, toolbarHtml as scnToolbarHtml, gridHtml as scn
 import { loadARTContentStatus, loadConnectorStatus, loadTAXIIConnectors, loadThreatIntelConfig } from './threat-intel.js';
 import { displayOf, setCssText, setDisplay } from '../core/inline-style.js';
 import { agentInsightsHtml, agentOperationalHtml, migrationPanelHtml } from './agents-insights.js';
-import { kpi, card, chip, empty as kitEmpty, icon as kitIcon } from '../core/kit.js';
+import { kpi, card, chip, pill as kitPill, empty as kitEmpty, icon as kitIcon } from '../core/kit.js';
 import { paintAgentTable, statusCellHtml, resetAgtFilters, agtOsFilter, setAgtOs } from './agt-view.js';
 import { osOptions as agtOsOptions, fleetCount as agtFleetCount, trayMenuEntries, fleetTrayLabel, fleetTrayConfirm } from './agt-model.js';
 import { renderExecAll, renderRangeSeg } from './dash-exec.js';
@@ -1928,6 +1928,7 @@ function loadIntelSkipped() {
 }
 
 export function renderScenarios() {
+  _phRuns.at = 0; // Refresh reloads the phishing runs too
   if (!document.getElementById('sc-tile-grid')) return;
   loadScenarioLibrary();
   loadIntelSkipped();
@@ -2019,11 +2020,10 @@ function phishingLibraryTileHTML(entry, index) {
     ? 'Unavailable: ' + String(entry.reason || 'not configured').split('_').join(' ')
     : (LIBRARY_STATUS_LABEL[entry.status] || 'Not runnable');
   // Experimental stays visible in every state, not only when runnable.
-  var tag = entry.experimental && entry.status !== 'experimental' ? ' · Experimental' : '';
   var pill = entry.status === 'available' ? 'ok' : entry.status === 'experimental' ? 'pending' : 'none';
   return '<div class="sc-card src-builtin' + (runnable ? '' : ' unavail') + '" data-entry-index="' + index + '">' +
     '<div class="sc-tags"><span class="sc-tag blue">Phishing</span>' + (entry.experimental ? '<span class="sc-tag amber">Experimental</span>' : '') + '</div>' +
-    '<h3>' + x(entry.name) + '</h3><p>' + x(entry.id) + ' · ' + x(label) + x(tag) + '</p>' +
+    '<h3>' + x(entry.name) + '</h3><p class="mono">' + x(entry.id) + '</p>' +
     '<div class="sc-actions"><span class="sc-avail ' + pill + '">&#9679; ' + x(label) + '</span>' +
     '<button type="button" class="btn btn-primary btn-sm" data-entry-index="' + index + '"' + (runnable ? '' : ' disabled') + '>Run</button></div>' +
     '</div>';
@@ -2043,35 +2043,56 @@ function renderPhishingLibrary(fresh) {
   });
   var open = _libraryEntries[_phishingFormIndex];
   var form = open && libraryEntryRoute(open).kind === LIBRARY_TYPE_PHISHING ? phishingFormHTML(open) : '';
-  grid.innerHTML = tiles.length
-    ? '<div class="' + (fresh ? 'sc-fade' : '') + '"><div class="sc-grid">' + tiles.join('') + '</div>' + form + '</div>'
-    : '<p class="empty">No phishing scenarios are catalogued.</p>';
-  if (fresh) renderPhishingRunResults(grid);
+  var fade = fresh && _phFadeShown !== true;
+  _phFadeShown = true;
+  grid.innerHTML = (tiles.length
+    ? '<div class="' + (fade ? 'sc-fade' : '') + '"><div class="sc-grid">' + tiles.join('') + '</div>' + form + '</div>'
+    : kitEmpty('file', 'No phishing scenarios are catalogued')) +
+    '<section class="rk-card ph-runs" id="phishing-run-results"></section>';
+  paintPhishingRuns();
+  if (Date.now() - _phRuns.at > 10000) loadPhishingRuns();
 }
+var _phFadeShown = false;
 
-// Recent phishing runs, below the library. Each run is described by
-// phishing-run-view.js, so PH-ID-001 behavior and Inconclusive results are worded there.
-function renderPhishingRunResults(grid) {
+// Recent phishing runs, inside the Phishing view (never beside the shared grid, which outlives the view). Each run is
+// described by phishing-run-view.js, so PH-ID-001 behaviour and Inconclusive results are worded there. Runs are
+// fetched when the view opens or on Refresh, not on every repaint; a reply that lands after the view closed is kept for
+// next time but not drawn.
+var _phRuns = { list: null, fail: null, at: 0 };
+var PH_STATUS_TONE = { completed: 'ok', running: 'info', pending: 'info', failed: 'bad' };
+var PH_ROW_TONE = { pass: 'ok', fail: 'bad', inconclusive: 'warn', behavior: 'info', neutral: 'muted' };
+export function loadPhishingRuns() {
+  _phRuns.at = Date.now();
+  return apicall('/api/phishing-runs').then(function(runs) {
+    var f = failureOf(runs) || (Array.isArray(runs) ? null : { kind: 'error' });
+    _phRuns = { list: f ? null : runs, fail: f, at: Date.now() };
+  }, function() { _phRuns = { list: null, fail: { kind: 'error' }, at: Date.now() }; })
+    .then(paintPhishingRuns);
+}
+function phishingNameOf(id) {
+  var e = _libraryEntries.filter(function(en) { return en && en.id === id; })[0];
+  return e ? e.name : id;
+}
+function paintPhishingRuns() {
+  if (state.scenarioView !== 'phishing') return;
   var box = document.getElementById('phishing-run-results');
-  if (!box) {
-    box = document.createElement('div');
-    box.id = 'phishing-run-results';
-    grid.parentNode.insertBefore(box, grid.nextSibling);
-  }
-  apicall('/api/phishing-runs').then(function(runs) {
-    var rows = (runs || []).map(function(run) {
-      var view = describePhishingRun(run);
-      var cells = view.rows.map(function(r) {
-        return '<li class="phish-row phish-' + x(r.tone) + '"><strong>' + x(r.label) + ':</strong> ' + x(r.text) + '</li>';
-      }).join('');
-      var note = view.note ? '<p class="phish-note">' + x(view.note) + '</p>' : '';
-      return '<div class="phish-run"><h4>' + x(view.scenarioId) + ' <span class="phish-status">' + x(view.status) + '</span></h4>' +
-        note + (cells ? '<ul>' + cells + '</ul>' : '') + '</div>';
-    });
-    box.innerHTML = rows.length ? '<h3>Recent phishing runs</h3>' + rows.join('') : '';
-  }).catch(function() {
-    box.innerHTML = '<p class="empty">Recent phishing runs could not be loaded.</p>';
-  });
+  if (!box) return;
+  var head = '<div class="rk-hd"><h2>Recent phishing runs</h2><div class="rk-hd-actions"><button type="button" class="btn btn-outline btn-sm"' + on('click', 'loadPhishingRuns') + '>Refresh</button></div></div>';
+  if (_phRuns.fail) { box.innerHTML = head + failureHtml('phishing runs', _phRuns.fail, 'loadPhishingRuns'); return; }
+  if (!_phRuns.list) { box.innerHTML = head + '<div class="ph-loading muted">Loading…</div>'; return; }
+  if (!_phRuns.list.length) { box.innerHTML = head + kitEmpty('file', 'No phishing runs yet', 'Runs appear here once a phishing scenario above has been run.'); return; }
+  box.innerHTML = head + '<div class="ph-run-list">' + _phRuns.list.map(function(run) {
+    var v = describePhishingRun(run);
+    var when = run.startedAt ? ago(run.startedAt) : '';
+    var rows = v.rows.map(function(r) {
+      return '<div class="ph-dim tone-' + (PH_ROW_TONE[r.tone] || 'muted') + '"><span class="ph-dot"></span><b>' + x(r.label) + '</b><span>' + x(r.text) + '</span></div>';
+    }).join('');
+    return '<div class="ph-run">' +
+      '<div class="ph-run-h"><div class="ph-run-t"><b>' + x(phishingNameOf(v.scenarioId)) + '</b><span class="mono muted">' + x(v.scenarioId) + '</span></div>' +
+      kitPill(v.status, PH_STATUS_TONE[v.status] || 'muted') + (when ? '<span class="muted ph-when">' + x(when) + '</span>' : '') + '</div>' +
+      (v.note ? '<p class="ph-note' + (v.status === 'failed' ? ' is-bad' : '') + '">' + x(v.note) + '</p>' : '') +
+      (rows ? '<div class="ph-dims">' + rows + '</div>' : '') + '</div>';
+  }).join('') + '</div>';
 }
 
 // Index of the phishing entry whose parameter form is open, or null.
