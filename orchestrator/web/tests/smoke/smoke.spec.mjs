@@ -28,6 +28,8 @@ async function inlineLeft(page) {
 const ACTION_CLICKS = {
   agents: `button[data-on-click="setAgentsView"][data-args='["systemtree"]']`,
   campaigns: '#campaign-toolbar button[data-on-click="setCampaignTab"]',
+  // The connectors list sits in a card that starts collapsed ("Manage"); open it so the fixture is on screen.
+  verification: '#dc-toggle',
 };
 
 // Every inline handler in the live DOM whose called function is not on window.
@@ -255,6 +257,12 @@ test('detection gaps: mark a rule deployed, then re-test it', async ({ page }) =
   expect(posted[0]).toContain('/deployments {"techniqueId":"T1059.001","ruleId":"AUDRULE-000001","backend":"splunk"}');
 
   await page.click('[data-on-click="gapRetest"]');
+  // A re-test runs on the agent, so it asks first: one in-page confirmation naming what will run, then one per
+  // warning a live or lab run needs (none here: posture). Nothing is posted until every step is confirmed.
+  const confirmBtn = page.locator('#confirm-diff-submit-btn');
+  await expect(page.locator('#confirm-diff-body')).toContainText('scenario scn-1 on agent a1');
+  expect(posted).toHaveLength(1);
+  for (let i = 0; i < 5 && await confirmBtn.isVisible(); i++) await confirmBtn.click();
   await expect.poll(() => posted.length).toBe(3);
   expect(posted[1]).toContain('/api/scenarios/scn-1/run');
   expect(posted[1]).toContain('"agentId":"a1"');

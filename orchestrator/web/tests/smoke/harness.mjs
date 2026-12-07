@@ -16,7 +16,9 @@ export async function boot(page, origin = '') {
   page.on('pageerror', (e) => errors.push(normalize(`pageerror: ${e.message}`)));
   page.on('console', (m) => { if (m.type() === 'error') errors.push(normalize(`console: ${m.text()}`)); });
   await page.addInitScript(() => {
-    localStorage.setItem('bas_role', 'admin');
+    // Init scripts also run in opaque-origin documents (e.g. the one Chromium makes for a blob download), where
+    // storage throws; the app never runs there, so only the app's own documents get the role.
+    try { localStorage.setItem('bas_role', 'admin'); } catch (_) { /* opaque origin: no storage, no app */ }
     window.__xss = undefined;
     // Every CSP violation is an error (G1d). Without a policy header this
     // never fires.

@@ -79,7 +79,7 @@ function paintHero() {
 function metric(label, a, b, tone, none) {
   var p = M.pct(a, b);
   return '<div class="dbs-metric"><div class="dbs-metric-h"><span>' + x(label) + '</span><b>' + (p == null ? '—' : p + '%') + '</b></div>' +
-    '<div class="rk-bar"><i class="tone-' + tone + '" style="width:' + (p || 0) + '%"></i></div>' +
+    '<div class="rk-bar"><i class="tone-' + tone + '" data-w="' + (p || 0) + '"></i></div>' +
     '<div class="muted dbs-metric-s">' + (p == null ? x(none) : x(a + ' of ' + b + ' assessable')) + '</div></div>';
 }
 function paintSummary() {
