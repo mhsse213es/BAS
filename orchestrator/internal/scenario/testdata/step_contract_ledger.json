@@ -5114,7 +5114,7 @@
   {
     "scenario": "collection-network-share-exfil.yaml",
     "index": 2,
-    "technique_id": "T1048.003",
+    "technique_id": "T1048",
     "action_key": "",
     "framework": "custom",
     "class": "non_destructive",
