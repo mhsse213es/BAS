@@ -430,7 +430,13 @@ func (g *Guard) preflight(r *http.Request) error {
 	if err := g.e.InWindow(g.now()); err != nil {
 		return err
 	}
-	return g.classify(r)
+	if err := g.classify(r); err != nil {
+		return err
+	}
+	if g.requiresBeneficiary(r) {
+		return g.checkBeneficiary(r)
+	}
+	return nil
 }
 
 // gate returns the error that stops a non-cleanup request.

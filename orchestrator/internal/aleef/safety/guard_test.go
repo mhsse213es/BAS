@@ -224,7 +224,7 @@ func TestGuardMoneyAllowedOnlyWhenEngagementPermits(t *testing.T) {
 	}, GuardOptions{})
 	var calls int32
 	rt := g.Transport(okTransport(&calls))
-	r, err := rt.RoundTrip(get(t, context.Background(), "POST", uatOrigin+"/api/pay"))
+	r, err := rt.RoundTrip(moneyReq(t, "POST", uatOrigin+"/api/pay", `{"beneficiary_id":"SIM"}`))
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -779,7 +779,7 @@ func TestGuardEnforcesEngagementRouteMissingFromTheDocument(t *testing.T) {
 		e.SimulatedRail, e.SimulatorBeneficiaries = true, []string{"SIM"}
 		e.Operations = []string{"GET /api/x/special", "GET /api/x/{}"}
 	})
-	if r, err := g2.Transport(okTransport(&calls)).RoundTrip(get(t, context.Background(), "GET", uatOrigin+"/api/x/special")); err != nil {
+	if r, err := g2.Transport(okTransport(&calls)).RoundTrip(moneyReq(t, "GET", uatOrigin+"/api/x/special", `{"beneficiary_id":"SIM"}`)); err != nil {
 		t.Fatalf("declared money route refused: %v", err)
 	} else {
 		r.Body.Close()
