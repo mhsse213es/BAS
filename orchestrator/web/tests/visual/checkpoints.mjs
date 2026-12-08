@@ -70,9 +70,7 @@ export const CHECKPOINTS = [
   // regardless of tab/click fixes -- confirmed via two real visual.sh runs
   // that each hung 30min retrying an invisible element before this was
   // traced to openCampaignLaunch's own guard clause. See UNREACHABLE_SITES.
-  { name: "endpoint-mastery.js:162 sweep individual-target wrap", tab: 'em', steps: [
-    { click: '[data-on-click="openEMSweepModal"]:visible >> nth=0' },
-  ] },
+  // endpoint-mastery.js sweep modal: the page was removed from the markup. See UNREACHABLE_SITES.
 
   // -- compliance.js: openChangePassword's button lives under the 'profile'
   // tab (#tab-profile), a separate top-level tab from 'settings' despite the
@@ -241,6 +239,7 @@ export const UNREACHABLE_SITES = {
   'features/reports.js:2672': "viewRunResults is only wired onto a run row when verdictCounts(r).total is truthy (runRowHtml:266); the smoke fixture's run has no `results` array and a bare numeric `score` (not `score.totalTechniques`), so verdictCounts always returns total:0 and the row renders the openRunPanelAction button instead",
   'features/reports.js:2673': "same gap as :2672 -- the overlay these lines open never gets a trigger",
   'features/reports.js:2674': "same gap as :2672 -- the overlay these lines open never gets a trigger",
+  'features/endpoint-mastery.js:161': "the Endpoint Mastery page (#tab-em) and its sweep button are no longer in index.html, and showTab('em') has no menu entry, so openEMSweepModal has no trigger in either build",
   'features/reports.js:1537': "openBuilderCalderaPicker's filters reveal only runs inside doOpen(catalog) when catalog.length is truthy; no /api/caldera/abilities fixture exists anywhere in this harness, so state.calderaCatalog is always empty and execution always dead-ends at the 'Caldera catalog is empty or Caldera is offline' toast instead",
 };
 // g1-v rules (src/core/css-var-rules.js) not rendered by any checkpoint:
