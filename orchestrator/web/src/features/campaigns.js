@@ -16,6 +16,7 @@ import { orgReadinessTrends } from './dash-model.js';
 import { kpi, grid, bar, pill, seg, empty, icon } from '../core/kit.js';
 import { setHeroStat } from './shell-ui.js';
 import * as M from './cmp-model.js';
+import { refreshNavBadges } from './nav-extras.js';
 
 
 // ── Campaigns ────────────────────────────────────────────────────────────────
@@ -47,6 +48,7 @@ export function loadCampaigns() {
     var fail = failureOf(list) || (list && !Array.isArray(list) ? { kind: 'error' } : null);
     if (fail) { campaignsUnavailable(fail); return; }
     state._campaigns = list || [];
+    refreshNavBadges(); // the running count shows now, not on the next 5-second badge poll
     renderCampaignHero();
     renderCampaignToolbar();
     renderCampaignRows();

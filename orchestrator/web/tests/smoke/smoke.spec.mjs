@@ -397,3 +397,12 @@ test('factory health: KPI tiles and source reliability render, no-data stays NO 
   await expect(rows.nth(1).locator('td.num').nth(1)).toHaveText('—'); // an idle source is a dash, not 0%
   if (process.env.FH_SHOT) await page.screenshot({ path: process.env.FH_SHOT, fullPage: true }); // opt-in, for eyeballing
 });
+
+// The Campaigns nav badge counts running campaigns; it must show as soon as the list loads, not on the next 5-second
+// badge poll (which made the badge appear in one screenshot and not the next).
+test('campaigns nav badge appears when the campaigns list loads', async ({ page }) => {
+  await boot(page);
+  await openTab(page, 'campaigns');
+  await expect(page.locator('#cmp-rows, #campaigns-list, .cmp-card').first()).toBeVisible();
+  await expect(page.locator('.sidebar-nav .nav-item[data-tab="campaigns"] .nav-badge')).toHaveText('1', { timeout: 2000 });
+});
