@@ -26,6 +26,13 @@ export async function settle(page) {
 
 export async function snapshotStyles(page, props) {
   return page.evaluate(({ props, sep }) => {
+    // Freeze animations again at the moment of reading, the same way settle() does: a page that re-renders on a
+    // timer (the dashboard's live dot) starts fresh animations after settle(), and reading one mid-cycle makes the
+    // same build differ from itself (opacity 0.945 vs 1).
+    for (const a of document.getAnimations()) {
+      const t = a.effect && a.effect.getComputedTiming();
+      if (t && t.iterations === Infinity) { a.pause(); a.currentTime = 0; } else { a.finish(); }
+    }
     // Expand shorthands to the longhands the browser actually computes.
     const longhands = new Set();
     for (const p of props) {
@@ -61,11 +68,14 @@ export async function screenshot(page, masks = []) {
   return page.screenshot({ fullPage: true, animations: 'disabled', caret: 'hide', mask: masks.map((m) => page.locator(m)) });
 }
 
+const STEP_MS = 30_000;
+
 export async function runSteps(page, steps) {
   for (const s of steps) {
-    if (s.click) await page.click(s.click);
-    else if (s.fill) await page.fill(s.fill[0], s.fill[1]);
-    else if (s.select) await page.selectOption(s.select[0], s.select[1]);
+    // A per-step limit: a selector that matches only a hidden element otherwise waits out the whole 30-minute test.
+    if (s.click) await page.click(s.click, { timeout: STEP_MS });
+    else if (s.fill) await page.fill(s.fill[0], s.fill[1], { timeout: STEP_MS });
+    else if (s.select) await page.selectOption(s.select[0], s.select[1], { timeout: STEP_MS });
     else throw new Error(`unknown checkpoint step ${JSON.stringify(s)}`);
     await settle(page);
   }
