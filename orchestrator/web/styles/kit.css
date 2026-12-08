@@ -101,6 +101,12 @@
 .chart-svg circle.hit { cursor: pointer; transition: stroke-width .15s; }
 .chart-svg circle.hit:hover { stroke-width: 26; }
 .chart-svg .track { stroke: var(--border); }
+/* Every ring, donut and gauge glows in its own colour, like the Executive posture gauge: the coloured arc carries a
+   color attribute equal to its stroke, so one rule covers single-value rings and multi-segment donuts alike. */
+.glow-arc { filter: drop-shadow(0 0 6px currentColor); }
+.progress-ring .glow-arc { filter: drop-shadow(0 0 4px currentColor); }
+.progress-ring, .glow-svg { overflow: visible; }
+@media print { .glow-arc { filter: none; } }
 .chart-svg .donut-v { fill: var(--text); font-family: var(--font-display); font-size: 26px; font-weight: 700; }
 .chart-svg .donut-l { fill: var(--muted); font-size: 11px; }
 .spark { display: block; width: 100%; }

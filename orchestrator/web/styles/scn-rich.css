@@ -305,3 +305,28 @@
 .ov-checks { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
 .ov-checks li { display: flex; align-items: flex-start; gap: 10px; font-size: 13px; line-height: 1.5; color: var(--muted-hi); }
 .ov-checks svg { flex: none; width: 15px; height: 15px; margin-top: 2px; color: var(--success); }
+
+/* Recent phishing runs: a card inside the Phishing view, one block per run with a row per graded dimension. */
+.ph-runs { margin-top: 16px; }
+.ph-runs > .rk-hd { margin-bottom: 6px; }
+.ph-loading { padding: 12px 0; font-size: 13px; }
+.ph-run-list { display: flex; flex-direction: column; }
+.ph-run { padding: 14px 0; border-top: 1px solid var(--border); }
+.ph-run:first-child { border-top: 0; padding-top: 6px; }
+.ph-run-h { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.ph-run-t { flex: 1; min-width: 0; display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+.ph-run-t b { font-size: 14px; font-weight: 600; }
+.ph-run-t .mono { font-size: 11.5px; }
+.ph-when { font-size: 12px; white-space: nowrap; }
+.ph-note { margin: 8px 0 0; font-size: 12.5px; color: var(--muted); }
+.ph-note.is-bad { color: var(--danger-text, var(--danger)); }
+.ph-dims { display: grid; gap: 6px; margin-top: 10px; }
+.ph-dim { display: grid; grid-template-columns: 10px 160px minmax(0, 1fr); align-items: baseline; gap: 10px; padding: 7px 10px; border: 1px solid var(--border); border-radius: 8px; background: var(--elevated); font-size: 12.5px; }
+.ph-dim b { font-weight: 600; }
+.ph-dim span:last-child { color: var(--muted); overflow-wrap: anywhere; }
+.ph-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--muted); align-self: center; }
+.ph-dim.tone-ok .ph-dot { background: var(--success); }
+.ph-dim.tone-bad .ph-dot { background: var(--danger); }
+.ph-dim.tone-warn .ph-dot { background: var(--warning); }
+.ph-dim.tone-info .ph-dot { background: var(--accent); }
+@media (max-width: 640px) { .ph-dim { grid-template-columns: 10px minmax(0, 1fr); } .ph-dim span:last-child { grid-column: 2; } }

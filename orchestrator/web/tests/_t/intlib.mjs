@@ -38,7 +38,7 @@ export async function boot(opts = {}) {
   const base = seed(); const state = Object.assign({ fail: {}, status: {}, calls: [], dialogs: [], delay: {} }, base, opts.data || {});
   const errs = []; page.on('pageerror', (e) => errs.push(e.message.slice(0, 160)));
   page.on('dialog', async (d) => { state.dialogs.push(d.type() + ': ' + d.message().slice(0, 80)); await d.accept(); });
-  await page.addInitScript((t) => { localStorage.setItem('bas_role', t[0]); localStorage.setItem('audspect_theme', t[1]); }, [opts.role || 'admin', opts.theme || 'dark']);
+  await page.addInitScript((t) => { try { localStorage.setItem('bas_role', t[0]); localStorage.setItem('audspect_theme', t[1]); } catch (e) { return; } }, [opts.role || 'admin', opts.theme || 'dark']);
   const json = (r, body, status = 200) => r.fulfill({ status, contentType: 'application/json', body: JSON.stringify(body) });
   let seq = 100;
   const MINE = ['/api/ticketing/', '/api/actions/configs', '/api/taxii/'];

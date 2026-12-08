@@ -30,7 +30,7 @@ function ring(pct, size, stroke, color, big, small) {
   var r = (size - stroke) / 2, c = size / 2, C = 2 * Math.PI * r, len = Math.max(0, Math.min(100, pct)) / 100 * C;
   return '<svg viewBox="0 0 ' + size + ' ' + size + '" width="' + size + '" height="' + size + '" class="chart-svg dp-ring">' +
     '<circle cx="' + c + '" cy="' + c + '" r="' + r + '" fill="none" class="track" stroke-width="' + stroke + '"/>' +
-    '<circle cx="' + c + '" cy="' + c + '" r="' + r + '" fill="none" stroke="' + color + '" stroke-width="' + stroke + '" stroke-linecap="round" stroke-dasharray="' + len + ' ' + C + '" transform="rotate(-90 ' + c + ' ' + c + ')"/>' +
+    '<circle cx="' + c + '" cy="' + c + '" r="' + r + '" fill="none" class="glow-arc" stroke="' + color + '" color="' + color + '" stroke-width="' + stroke + '" stroke-linecap="round" stroke-dasharray="' + len + ' ' + C + '" transform="rotate(-90 ' + c + ' ' + c + ')"/>' +
     (big != null ? '<text x="' + c + '" y="' + (small ? c : c + 5) + '" text-anchor="middle" class="donut-v dp-ring-v">' + x(big) + '</text>' : '') +
     (small ? '<text x="' + c + '" y="' + (c + 16) + '" text-anchor="middle" class="donut-l">' + x(small) + '</text>' : '') + '</svg>';
 }

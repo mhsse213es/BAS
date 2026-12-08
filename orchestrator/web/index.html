@@ -1198,32 +1198,30 @@
             </div>
             <div id="sc-tile-grid"></div>
             <div id="sc-foot" class="scn-showing"></div>
+            <!-- Threat Actor Library (Caldera emu adversary profiles): its own category view, in the main column -->
+            <div id="adversary-section" class="is-hidden g1-s-cc6c1079">
+              <div class="g1-display-flex g1-s-e70cd6fe">
+                <h3 class="sc-src-hdr g1-s-0550e239" id="adversary-hdr">
+                  <svg class="g1-s-8dc4f9f0" viewBox="0 0 24 24" fill="none"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" stroke-width="2"/><circle cx="9" cy="7" r="4" stroke-width="2"/><path d="M23 21v-2a4 4 0 0 0-3-3.87" stroke-width="2"/><path d="M16 3.13a4 4 0 0 1 0 7.75" stroke-width="2"/></svg>
+                  Threat Actor Library
+                  <span id="adversary-cnt" class="cnt g1-s-b29c8ccd">0</span>
+                </h3>
+                <div class="g1-display-flex g1-s-35646f83">
+                  <input type="search" id="adv-search" placeholder="Search actor…" data-on-input="renderAdversaryLibrary" data-on-click="stopEvent"
+                         class="g1-s-f2296c7a">
+                  <button class="btn btn-outline btn-sm" data-on-click="loadAdversariesStop">Refresh</button>
+                </div>
+              </div>
+              <div id="adversary-body">
+                <div class="g1-s-932e5b99">
+                  Adversary emulation profiles from the MITRE CTID library — each is a sequenced kill-chain of ATT&amp;CK-mapped abilities. Click a card to see the ability chain; <strong>Run</strong> dispatches the full emulation to an agent.
+                </div>
+                <div id="adv-grid" class="sc-grid"></div>
+              </div>
+            </div>
           </div>
         </div>
 
-        <!-- Threat Actor Library (Caldera emu adversary profiles) -->
-        <div id="adversary-section" class="is-hidden g1-s-cc6c1079">
-          <div class="g1-display-flex g1-s-e70cd6fe">
-            <h3 class="sc-src-hdr g1-s-0550e239" id="adversary-hdr" data-on-click="toggleAdversarySection">
-              <span class="chev g1-s-34c7a996">&#9660;</span>
-              <svg class="g1-s-8dc4f9f0" viewBox="0 0 24 24" fill="none"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" stroke-width="2"/><circle cx="9" cy="7" r="4" stroke-width="2"/><path d="M23 21v-2a4 4 0 0 0-3-3.87" stroke-width="2"/><path d="M16 3.13a4 4 0 0 1 0 7.75" stroke-width="2"/></svg>
-              Threat Actor Library
-              <span id="adversary-cnt" class="cnt g1-s-b29c8ccd">0</span>
-            </h3>
-            <div class="g1-display-flex g1-s-35646f83">
-              <input type="search" id="adv-search" placeholder="Search actor…" data-on-input="renderAdversaryLibrary" data-on-click="stopEvent"
-                     class="g1-s-f2296c7a">
-              <button class="btn btn-outline btn-sm" data-on-click="loadAdversariesStop">Refresh</button>
-              <button type="button" class="btn btn-outline btn-sm" id="adv-collapse-btn" aria-expanded="false" aria-controls="adversary-body" data-on-click="toggleAdversarySection">Expand</button>
-            </div>
-          </div>
-          <div id="adversary-body">
-            <div class="g1-s-932e5b99">
-              Adversary emulation profiles from the MITRE CTID library — each is a sequenced kill-chain of ATT&amp;CK-mapped abilities. Click a card to see the ability chain; <strong>Run</strong> dispatches the full emulation to an agent.
-            </div>
-            <div id="adv-grid" class="sc-grid"></div>
-          </div>
-        </div>
       </div>
 
       <!-- Template run modal -->

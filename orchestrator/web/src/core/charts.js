@@ -116,7 +116,7 @@ function drawDonut(cfg, W) {
   let out = '<svg width="' + size + '" height="' + size + '" viewBox="0 0 ' + size + ' ' + size + '" class="chart-svg donut"><circle cx="' + size / 2 + '" cy="' + size / 2 + '" r="' + r + '" fill="none" class="track" stroke-width="' + sw + '"/>';
   segs.forEach((s) => {
     const len = total ? (s.value / total) * C : 0;
-    out += '<circle cx="' + size / 2 + '" cy="' + size / 2 + '" r="' + r + '" fill="none" stroke="' + s.color + '" stroke-width="' + sw + '" stroke-dasharray="' + Math.max(len - 2, 0) + ' ' + C + '" stroke-dashoffset="' + (-off) + '" transform="rotate(-90 ' + size / 2 + ' ' + size / 2 + ')" class="hit" data-tip="' + esc(s.label + ': ' + s.value + ' (' + (total ? Math.round(s.value / total * 100) : 0) + '%)') + '"/>';
+    out += '<circle cx="' + size / 2 + '" cy="' + size / 2 + '" r="' + r + '" fill="none" stroke="' + s.color + '" color="' + s.color + '" stroke-width="' + sw + '" stroke-dasharray="' + Math.max(len - 2, 0) + ' ' + C + '" stroke-dashoffset="' + (-off) + '" transform="rotate(-90 ' + size / 2 + ' ' + size / 2 + ')" class="hit glow-arc" data-tip="' + esc(s.label + ': ' + s.value + ' (' + (total ? Math.round(s.value / total * 100) : 0) + '%)') + '"/>';
     off += len;
   });
   const center = cfg.center != null ? cfg.center : total;

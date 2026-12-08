@@ -97,3 +97,11 @@ test('a non-experimental result gets no best-effort label', () => {
   const view = describePhishingRun(run);
   assert.equal(view.rows.some((r) => r.label === 'Best-effort heuristic'), false);
 });
+
+test('the behaviour reason and the suffix read as two sentences', async () => {
+  const { describePhishingRun } = await import('../../src/features/phishing-run-view.js');
+  const v = describePhishingRun({ scenarioId: 'PH-ID-001', status: 'completed', result: { UserInteraction: { Verdict: 'not_applicable', Reason: 'User clicked the link' } } });
+  assert.equal(v.rows[0].text, 'User clicked the link. Behavioral observation, not a control verdict.');
+  const w = describePhishingRun({ scenarioId: 'PH-ID-001', status: 'completed', result: { UserInteraction: { Verdict: 'not_applicable', Reason: 'Reported it.' } } });
+  assert.equal(w.rows[0].text, 'Reported it. Behavioral observation, not a control verdict.');
+});

@@ -5,7 +5,7 @@ import { loadSegmentation, segRun, segSelect } from './features/segmentation.js'
 import { apiInvSelect, apiInvImport, apiInvLoadFile, apiInvFilter, apiInvVersion, apiInvDrift, apiInvExample, apiInvPlanBinding, apiInvRefresh, apiInvSaveBinding, apiInvDeleteBinding, apiInvExampleWrite, apiInvRunBound, apiInvJob, apiInvJobsRefresh, apiInvWriteOp, apiInvWriteSync, apiInvWriteApply, apiInvWriteClear, apiInvWriteEdit, apiInvWriteRemove, apiInvSaveSchedule, apiInvSchedMode, apiInvAllJobsRefresh, apiInvAllJobsFilter, apiInvAllJobsMore, apiInvAllJob, apiInvRemoveSchedule, apiInvExampleChecks, apiInvJobsFilter, apiInvJobsMore } from './features/api-inventory.js';
 import { loadThreatPriorityActors, onThreatPrioritySearch, clearTpTableQuery, setTpPer, tpPage, tpSortBy, toggleTpCols, tpColToggle, tpSelectRow, tpSelectAll, clearTpSelection, tpRowKeydown, exportTpCsv, exportTpSelected, closeThreatPriorityDetail, closeThreatPriorityDetailOnBackdrop, tpGo } from './features/tp-view.js';
 import { toggleExpCols, setExpPer, expPage, expSortBy, expColToggle, expSelectRow, expSelectAll, clearExpSelection, expRowKeydown, exportExpCsv, exportExpSelected, clearExpTableQuery, expGo } from './features/exp-view.js';
-import { setRecLimit } from './features/attack-path.js';
+import { setRecLimit, loadPhishingRuns } from './features/attack-path.js';
 import { setCoverageActor, covSearch, covSetResult, covClearFilters, setTcvPer, tcvPage, tcvSortBy, toggleTcvCols, tcvColToggle, tcvSelectRow, tcvSelectAll, clearTcvSelection, exportTcvCsv, exportTcvSelected, openTcvTechnique, tcvSeeResults, tcvRowKeydown, loadCoverageActors } from './features/tcv-view.js';
 import { setRecTier, toggleRecNever, recTableQuery, clearRecTableQuery, setRecPer, recPage, recDetails, recRowKeydown, recSortBy, toggleRecCols, recColToggle, recSelectRow, recSelectAll, clearRecSelection, exportRecCsv, exportRecSelected } from './features/recommendations.js';
 import { setTblQuery, setTblClear, setTblPer, setTblPage, setTblSort, setTblCols, setTblColToggle, setTblSelectRow, setTblSelectAll, setTblClearSel, setTblExport, setTblExportSel } from './features/set-view.js';
@@ -270,6 +270,7 @@ export const ACTIONS = {
   copyRaw,
   copyRecommendedScenario,
   setRecLimit,
+  loadPhishingRuns,
   recTableQuery,
   clearRecTableQuery,
   setRecPer,
