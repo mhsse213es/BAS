@@ -96,7 +96,9 @@ jobs:
             > "$RUNNER_TEMP/docker-events.log" 2>&1 &
 
       - name: go test (race + coverage)
-        run: go test ./... -race -timeout 30m -coverprofile=coverage.out
+        # internal/api alone runs past 30 minutes under -race with coverage on a hosted runner (the run that hit
+        # the old limit was mid-test, 2s into TestResetPassword_SetsMustChangePw, not hung). 60m still stops a hang.
+        run: go test ./... -race -timeout 60m -coverprofile=coverage.out
 
       - name: coverage gate (no sizeable package at 0%)
         working-directory: .
