@@ -602,39 +602,9 @@ func (st *aleefState) pruneLocked() {
 // config. It sends no request. On refusal it returns the HTTP status and message.
 func (h *Handler) buildAleefConfig(ctx context.Context, req aleefRunReq) (campaign.Config, int, string) {
 	var zero campaign.Config
-	rec, err := h.aleef.store.GetEngagement(ctx, req.EngagementID)
-	if errors.Is(err, pgx.ErrNoRows) {
-		return zero, http.StatusBadRequest, "engagement not found"
-	}
-	if err != nil {
-		log.Printf("[aleef] load engagement: %v", err)
-		return zero, http.StatusInternalServerError, "could not load engagement"
-	}
-	var se storedEngagement
-	if err := json.Unmarshal(rec.Body, &se); err != nil || len(se.Engagement) == 0 {
-		return zero, http.StatusBadRequest, "engagement record is unreadable"
-	}
-	eng, err := safety.Parse(se.Engagement)
-	if err != nil {
-		return zero, http.StatusBadRequest, "engagement is not valid: " + err.Error()
-	}
-	eng.ID = rec.ID
-	if err := eng.InWindow(time.Now()); err != nil {
-		return zero, http.StatusConflict, "engagement is outside its approved window"
-	}
-	var scope *targetscope.TargetScopeImport
-	if se.TargetScopeID != "" {
-		scope, err = db.GetTargetScopeImport(ctx, h.db, se.TargetScopeID)
-		if err != nil {
-			return zero, http.StatusBadRequest, "engagement target scope not found"
-		}
-	}
-	u, err := url.Parse(req.BaseURL)
-	if err != nil || u.Host == "" || u.User != nil || (u.Scheme != "http" && u.Scheme != "https") {
-		return zero, http.StatusBadRequest, "base_url must be an http(s) URL without credentials"
-	}
-	if err := eng.Authorize(u.Scheme+"://"+u.Host, scope, time.Now()); err != nil {
-		return zero, http.StatusBadRequest, "base_url is not authorised by the engagement: " + err.Error()
+	eng, scope, status, msg := h.loadAleefEngagement(ctx, req.EngagementID, req.BaseURL)
+	if msg != "" {
+		return zero, status, msg
 	}
 
 	// input shape and size limits
@@ -1012,4 +982,45 @@ func (h *Handler) SetAleefPriorKnowledge(w http.ResponseWriter, r *http.Request)
 	}
 	h.auditLog(r, "aleef.finding.prior_knowledge", id, map[string]any{"value": body.Value}, "ok")
 	respond(w, map[string]any{"finding_id": id, "prior_knowledge": body.Value, "novelty_label": aleefNovelty(body.Value)})
+}
+
+// loadAleefEngagement loads a stored engagement, checks its window and target scope, and authorises the base
+// URL against it. Shared by campaign runs and the velocity probe, so the rules cannot drift between them.
+func (h *Handler) loadAleefEngagement(ctx context.Context, engagementID, baseURL string) (safety.Engagement, *targetscope.TargetScopeImport, int, string) {
+	rec, err := h.aleef.store.GetEngagement(ctx, engagementID)
+	if errors.Is(err, pgx.ErrNoRows) {
+		return safety.Engagement{}, nil, http.StatusBadRequest, "engagement not found"
+	}
+	if err != nil {
+		log.Printf("[aleef] load engagement: %v", err)
+		return safety.Engagement{}, nil, http.StatusInternalServerError, "could not load engagement"
+	}
+	var se storedEngagement
+	if err := json.Unmarshal(rec.Body, &se); err != nil || len(se.Engagement) == 0 {
+		return safety.Engagement{}, nil, http.StatusBadRequest, "engagement record is unreadable"
+	}
+	eng, err := safety.Parse(se.Engagement)
+	if err != nil {
+		return safety.Engagement{}, nil, http.StatusBadRequest, "engagement is not valid: " + err.Error()
+	}
+	eng.ID = rec.ID
+	if err := eng.InWindow(time.Now()); err != nil {
+		return safety.Engagement{}, nil, http.StatusConflict, "engagement is outside its approved window"
+	}
+	var scope *targetscope.TargetScopeImport
+	if se.TargetScopeID != "" {
+		scope, err = db.GetTargetScopeImport(ctx, h.db, se.TargetScopeID)
+		if err != nil {
+			return safety.Engagement{}, nil, http.StatusBadRequest, "engagement target scope not found"
+		}
+	}
+	u, err := url.Parse(baseURL)
+	if err != nil || u.Host == "" || u.User != nil || (u.Scheme != "http" && u.Scheme != "https") {
+		return safety.Engagement{}, nil, http.StatusBadRequest, "base_url must be an http(s) URL without credentials"
+	}
+	if err := eng.Authorize(u.Scheme+"://"+u.Host, scope, time.Now()); err != nil {
+		return safety.Engagement{}, nil, http.StatusBadRequest, "base_url is not authorised by the engagement: " + err.Error()
+	}
+
+	return eng, scope, 0, ""
 }
