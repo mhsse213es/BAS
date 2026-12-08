@@ -98,3 +98,13 @@ generates the expected EDR event." That check has not happened yet. Nor has:
 | Cloud 3 | T1556.007 | ERROR without tenant / read-only Graph call with tenant | | |
 | Cloud 4 | T1114 | ERROR without tenant/mailbox / Graph search with both | | |
 | Cloud 5 | T1087.004 | Local condition check only, no network call | | |
+
+## Label reconciliation (2026-12-08)
+
+Three scenarios carried overlapping "Phase 7" names. Decision: keep all three as separate scenarios (different depth and branch), and rename the labels only. Ids are unchanged, so no scenario is added, removed or re-mapped.
+
+- apt29-kill-chain: "APT29 Kill Chain - Cozy Bear Tradecraft (core)"
+- apt29-kill-chain-phase7: "APT29 Kill Chain - Extended Windows Tradecraft (extended, 30 stages)"
+- apt29-cloud-identity: "APT29 Kill Chain - Cloud Identity Branch"
+
+All three re-signed; signer verify-all ok=294 fail=0. Scenario tests pass. No code or test referenced the old names. Technique overlap between the core and extended chains is still present by design.

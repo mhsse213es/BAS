@@ -1,6 +1,6 @@
 id: apt29-kill-chain
 product_line: killchain
-name: "APT29 Kill Chain - Cozy Bear Tradecraft (Phase 7)"
+name: "APT29 Kill Chain - Cozy Bear Tradecraft (core)"
 description: >
   Six-stage, telemetry-safe emulation of documented APT29 (Cozy Bear / NOBELIUM / Midnight Blizzard)
   post-compromise tradecraft on Windows. Attribution basis: MITRE ATT&CK group G0016, CISA AA21-148A

@@ -1,6 +1,6 @@
 id: apt29-cloud-identity
 product_line: killchain
-name: APT29 Kill Chain — Cloud Identity Branch (Phase 7)
+name: APT29 Kill Chain - Cloud Identity Branch
 description: >
   Five M365/Azure identity stages extending the APT29 Kill Chain (Phase 7) into
   documented cloud-identity tradecraft: service principal credential addition, OAuth
