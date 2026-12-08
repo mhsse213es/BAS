@@ -311,9 +311,11 @@ for (const [tab, route, action, word] of [
   });
 }
 
-// Threat Actor Library: cards match the scenario cards, and an explicit button collapses/expands it.
-test('threat actor library: sc-card style and a Collapse button', async ({ page }) => {
+// Threat Actor Library: cards match the scenario cards, and opening it shows the library in place (there is no
+// collapse button any more; a collapsed state saved by an older build must not hide it).
+test('threat actor library: sc-card style, opens in place', async ({ page }) => {
   await boot(page);
+  await page.addInitScript(() => { try { localStorage.setItem('adversary_library_collapsed', '1'); } catch (_) { /* opaque origin */ } });
   await page.route('**/api/caldera/adversaries', (r) => r.fulfill({ status: 200, contentType: 'application/json',
     body: JSON.stringify([{ id: 'a1', name: 'APT29', description: 'A group.', tactics: ['collection', 'discovery'], abilityCount: 79 }]) }));
   // With no scenarios loaded the page shows "No scenarios loaded" and no category list, so one is supplied.
@@ -328,13 +330,8 @@ test('threat actor library: sc-card style and a Collapse button', async ({ page 
   await page.locator('#sc-cats').getByText('Threat Actor Library').click();
   await expect(page.locator('#adversary-section')).toBeVisible();
   await expect(page.locator('#adv-grid .sc-card')).toHaveCount(1);
-  await expect(page.locator('#adv-collapse-btn')).toHaveText('Expand');
-  await expect(page.locator('#adversary-body')).toBeHidden();
-  await page.click('#adv-collapse-btn');
   await expect(page.locator('#adversary-body')).toBeVisible();
-  await expect(page.locator('#adv-collapse-btn')).toHaveText('Collapse');
-  await page.click('#adv-collapse-btn');
-  await expect(page.locator('#adversary-body')).toBeHidden();
+  await expect(page.locator('#adv-collapse-btn')).toHaveCount(0);
 });
 
 // Threat-Intel category: intel scenarios stay out of All Scenarios, and skipped actors are explained.
