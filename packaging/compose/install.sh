@@ -2335,6 +2335,16 @@ _diagnose_orchestrator_failure() {
   state=$(docker inspect --format '{{.State.Status}}' audspect-orchestrator 2>/dev/null || echo "missing")
   echo "  Container state : ${state}"
 
+  # Named failure: the orchestrator cannot resolve the database host "postgres" (the
+  # bas-internal alias was lost). docker-compose.yml pins it; a stack not redeployed from
+  # that file, or a recreated database container, needs the alias reattached.
+  if docker logs audspect-orchestrator 2>&1 | grep -q "lookup postgres"; then
+    echo "  Cause           : the orchestrator cannot resolve the database host 'postgres'."
+    echo "  Fix (no data loss):"
+    echo "    docker network connect --alias postgres ${COMPOSE_PROJECT}_bas-internal audspect-postgres"
+    echo "    docker restart audspect-orchestrator"
+  fi
+
   if [[ "$state" == "created" ]]; then
     echo "  - Container never started (stuck in 'created') -- its network"
     echo "    setup likely failed. Removing it so the next attempt gets a"

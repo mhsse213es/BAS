@@ -1,6 +1,6 @@
 ﻿id: apt29-kill-chain-phase7
 product_line: killchain
-name: APT29 Kill Chain Phase 7 — Extended Windows Tradecraft (30 stages)
+name: APT29 Kill Chain - Extended Windows Tradecraft (extended, 30 stages)
 description: >
   NOTE: this is a parallel, independently-built 30-stage expansion of APT29 Windows
   tradecraft, distinct from the separately-maintained apt29-kill-chain scenario and

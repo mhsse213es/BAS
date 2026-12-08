@@ -25,8 +25,12 @@ services:
     volumes:
       - audspect-postgres-data:/var/lib/postgresql/data
       - ./dbtls:/etc/audspect/dbtls:ro
+    # The orchestrator connects to host "postgres" (DATABASE_URL) and the TLS certificate names DNS:postgres.
+    # Pin that alias here so a redeploy never drops it; without it the orchestrator exits on startup.
     networks:
-      - bas-internal
+      bas-internal:
+        aliases:
+          - postgres
     restart: unless-stopped
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-bas_user} -d ${POSTGRES_DB:-bas_platform}"]
