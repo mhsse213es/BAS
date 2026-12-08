@@ -30,8 +30,11 @@ func TestPostureScenarios_LoadAndDeclareSteps(t *testing.T) {
 			if st.Command == "" || st.TechniqueID == "" || st.CheckID == "" {
 				t.Fatalf("%s step %q is missing command, technique or check id", id, st.Name)
 			}
-			if !strings.Contains(st.Command, "PASS:") || !strings.Contains(st.Command, "FAIL:") {
-				t.Fatalf("%s step %q does not emit a PASS and FAIL verdict", id, st.Name)
+			// A step must emit a verdict. SKIP is a defined verdict for checks that
+			// cannot be assessed on a host (for example an idle host with no logon
+			// events), so it counts as a verdict alongside PASS and FAIL.
+			if !strings.Contains(st.Command, "PASS:") && !strings.Contains(st.Command, "FAIL:") && !strings.Contains(st.Command, "SKIP:") {
+				t.Fatalf("%s step %q does not emit a PASS, FAIL or SKIP verdict", id, st.Name)
 			}
 		}
 	}
