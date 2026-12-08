@@ -23,10 +23,12 @@ var t0 = time.Date(2026, 12, 8, 10, 0, 0, 0, time.UTC)
 type fakeTransport struct {
 	statuses []int
 	calls    int32
+	auth     []string
 }
 
 func (f *fakeTransport) RoundTrip(r *http.Request) (*http.Response, error) {
 	n := atomic.AddInt32(&f.calls, 1)
+	f.auth = append(f.auth, r.Header.Get("Authorization"))
 	code := 200
 	if int(n) <= len(f.statuses) {
 		code = f.statuses[n-1]
@@ -199,5 +201,20 @@ func TestGuardRefusalStopsTheProbe(t *testing.T) {
 	}
 	if rep.StoppedReason == "" || rep.Tripped || rep.Attempts != 0 {
 		t.Fatalf("guard refusal not reported as a stop: %+v", rep)
+	}
+}
+
+func TestProbeSendsDeclaredAuthorization(t *testing.T) {
+	c, ft := probeCfg(t, nil, func(c *Config) { c.BurstCount = 2; c.Authorization = "Bearer test-token" })
+	if _, err := Run(context.Background(), c); err != nil {
+		t.Fatal(err)
+	}
+	if len(ft.auth) != 3 {
+		t.Fatalf("requests = %d, want 3", len(ft.auth))
+	}
+	for i, a := range ft.auth {
+		if a != "Bearer test-token" {
+			t.Fatalf("request %d sent Authorization %q", i, a)
+		}
 	}
 }

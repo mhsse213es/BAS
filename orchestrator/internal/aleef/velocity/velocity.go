@@ -41,7 +41,10 @@ type Config struct {
 	Doer  model.Doer
 
 	BaseURL string // the sandbox base URL, for example "https://uat.bank.example:8443"
-	Path    string // the payment-create path, for example "/v2/payments"
+	// Authorization is the full header value sent with each payment (for example "Bearer <token>"). The route
+	// resolves it from an engagement-declared secret reference; it is never logged or returned.
+	Authorization string
+	Path          string // the payment-create path, for example "/v2/payments"
 
 	Account       string   // synthetic account id, must be in Synthetic
 	Synthetic     []string // the declared synthetic accounts; required and non-empty
@@ -199,6 +202,9 @@ func (c Config) send(ctx context.Context, body []byte) (int, error) {
 		return 0, errors.New("request could not be built")
 	}
 	req.Header.Set("Content-Type", "application/json")
+	if c.Authorization != "" {
+		req.Header.Set("Authorization", c.Authorization)
+	}
 	resp, err := c.Doer.Do(req)
 	if err != nil {
 		return 0, err

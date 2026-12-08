@@ -5,6 +5,7 @@ import (
 	"log"
 	"net/http"
 	"net/url"
+	"slices"
 	"strings"
 	"time"
 
@@ -37,6 +38,9 @@ type velocityProbeReq struct {
 	BurstAmount  int64   `json:"burst_amount"`
 	BurstCount   int     `json:"burst_count"`
 	Rate         float64 `json:"rate"`
+	// TokenRef names the secret reference that holds the bearer token for the sandbox. It must be declared in the
+	// engagement (token_refs); the request cannot name any other reference.
+	TokenRef string `json:"token_ref"`
 }
 
 // StartAleefVelocityProbe runs the probe synchronously and answers with the report. Its sender is
@@ -74,6 +78,18 @@ func (h *Handler) StartAleefVelocityProbe(w http.ResponseWriter, r *http.Request
 		return
 	}
 
+	if req.TokenRef == "" || !slices.Contains(eng.TokenRefs, req.TokenRef) {
+		h.auditLog(r, "aleef.velocity.probe", req.EngagementID, map[string]any{"reason": "token reference not permitted"}, "refused")
+		jsonError(w, aleefTokenRefRefused, http.StatusBadRequest)
+		return
+	}
+	token, err := h.aleef.secrets.Resolve(req.TokenRef)
+	if err != nil || token == "" {
+		h.auditLog(r, "aleef.velocity.probe", req.EngagementID, map[string]any{"reason": "token reference not resolvable"}, "refused")
+		jsonError(w, aleefTokenRefRefused, http.StatusBadRequest)
+		return
+	}
+
 	// The probe's only operation is the declared payment route, classed as money. The guard refuses anything else.
 	m := model.Model{Operations: []model.Operation{{ID: "velocityProbePayment", Method: http.MethodPost, Path: path, Class: model.ClassMoney}}}
 	guard, err := safety.NewGuard(eng, scope, m, safety.GuardOptions{})
@@ -102,6 +118,7 @@ func (h *Handler) StartAleefVelocityProbe(w http.ResponseWriter, r *http.Request
 		BurstAmount:   req.BurstAmount,
 		BurstCount:    req.BurstCount,
 		Rate:          req.Rate,
+		Authorization: "Bearer " + token,
 	}
 	ctx, cancel := context.WithTimeout(r.Context(), velocityProbeTimeout)
 	defer cancel()
