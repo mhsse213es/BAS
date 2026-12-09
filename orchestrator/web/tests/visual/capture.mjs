@@ -24,15 +24,29 @@ export async function settle(page) {
   });
 }
 
-export async function snapshotStyles(page, props) {
-  return page.evaluate(({ props, sep }) => {
-    // Freeze animations again at the moment of reading, the same way settle() does: a page that re-renders on a
-    // timer (the dashboard's live dot) starts fresh animations after settle(), and reading one mid-cycle makes the
-    // same build differ from itself (opacity 0.945 vs 1).
-    for (const a of document.getAnimations()) {
-      const t = a.effect && a.effect.getComputedTiming();
-      if (t && t.iterations === Infinity) { a.pause(); a.currentTime = 0; } else { a.finish(); }
+// quiet takes out what changes with timing rather than with how the page renders, so two identical builds read the same:
+// - every animation and transition is switched off by a constructed stylesheet (not blocked by the page's CSP, and it
+//   stays off if a timer re-renders something that blinks; pausing or cancelling running animations did not hold);
+// - the toast (clears itself after 3.8s) and the sidebar count badges (repainted by a 5s poll and by page loads) are
+//   hidden. A mask cannot cover an element that exists in only one of the two builds, so they are hidden in both.
+export async function quiet(page) {
+  await page.evaluate(() => {
+    if (!window.__basQuiet) {
+      window.__basQuiet = true;
+      const sheet = new CSSStyleSheet();
+      sheet.replaceSync('*, *::before, *::after { animation: none !important; transition: none !important; }');
+      document.adoptedStyleSheets = [...document.adoptedStyleSheets, sheet];
     }
+    for (const a of document.getAnimations()) a.cancel();
+    const toast = document.getElementById('toast');
+    if (toast) toast.className = '';
+    for (const b of document.querySelectorAll('.nav-badge, .dot-live')) b.style.visibility = 'hidden';
+  });
+}
+
+export async function snapshotStyles(page, props) {
+  await quiet(page);
+  return page.evaluate(({ props, sep }) => {
     // Expand shorthands to the longhands the browser actually computes.
     const longhands = new Set();
     for (const p of props) {
@@ -65,18 +79,7 @@ export async function elementPath(page, selector) {
 }
 
 export async function screenshot(page, masks = []) {
-  // Cancel animations outright: pausing a blink at time 0 still left its edge pixels one colour step apart between
-  // two identical builds, and a cancelled animation renders its plain style.
-  await page.evaluate(() => {
-    for (const a of document.getAnimations()) a.cancel();
-    // Two things that come and go with timing, not with how the page renders: the toast (clears itself after 3.8s) and
-    // the sidebar count badges (repainted by a 5s poll and by page loads). A mask cannot cover an element that exists in
-    // only one of the two builds, so they are hidden in both.
-    const toast = document.getElementById('toast');
-    if (toast) toast.className = '';
-    // The dashboard's blinking live dot is the same kind of thing: its edge and glow pixels vary with the blink phase.
-    for (const b of document.querySelectorAll('.nav-badge, .dot-live')) b.style.visibility = 'hidden';
-  });
+  await quiet(page);
   return page.screenshot({ fullPage: true, animations: 'disabled', caret: 'hide', mask: masks.map((m) => page.locator(m)) });
 }
 
