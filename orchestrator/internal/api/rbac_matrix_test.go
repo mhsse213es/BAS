@@ -451,6 +451,7 @@ var routeMatrix = []routeCase{
 	{http.MethodDelete, "/api/apibas/targets/{id}/schedule", tierPermission, auth.CanManageAPIBASTargets},
 	{http.MethodPost, "/api/aleef/engagements", tierPermission, auth.CanAuthorizeAleef},
 	{http.MethodPost, "/api/aleef/runs", tierPermission, auth.CanRunAleef},
+	{http.MethodPost, "/api/aleef/velocity-probes", tierPermission, auth.CanRunAleef},
 	{http.MethodGet, "/api/aleef/runs/{id}", tierPermission, auth.CanViewAleef},
 	{http.MethodPost, "/api/aleef/runs/{id}/stop", tierPermission, auth.CanRunAleef},
 	{http.MethodGet, "/api/aleef/findings", tierPermission, auth.CanViewAleef},
