@@ -65,6 +65,9 @@ export async function elementPath(page, selector) {
 }
 
 export async function screenshot(page, masks = []) {
+  // Cancel animations outright: pausing a blink at time 0 still left its edge pixels one colour step apart between
+  // two identical builds, and a cancelled animation renders its plain style.
+  await page.evaluate(() => { for (const a of document.getAnimations()) a.cancel(); });
   return page.screenshot({ fullPage: true, animations: 'disabled', caret: 'hide', mask: masks.map((m) => page.locator(m)) });
 }
 

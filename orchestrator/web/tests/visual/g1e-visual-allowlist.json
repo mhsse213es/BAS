@@ -18,5 +18,20 @@
     "checkpoint": "checkpoint:attack-path.js:1632 agent-download panel",
     "mask": "#mac-cmd",
     "reason": "same window.location.origin/port issue as #cfg-server-url, rendered inside the macOS CLI install command"
+  },
+  {
+    "checkpoint": "checkpoint:attack-path.js:1632 agent-download panel",
+    "mask": "#linux-cli-cmd",
+    "reason": "same window.location.origin/port issue as #cfg-server-url, rendered inside the Linux CLI install command"
+  },
+  {
+    "checkpoint": "checkpoint:attack-path.js:1632 agent-download panel",
+    "mask": "#linux-deb-cmd",
+    "reason": "same window.location.origin/port issue as #cfg-server-url, rendered inside the .deb install command"
+  },
+  {
+    "checkpoint": "checkpoint:attack-path.js:781,944 collect dispatch + job-update panel",
+    "mask": "#toast",
+    "reason": "the empty-target-list error toast clears itself after 3.8s (showToast), so whether it is in the screenshot depends on how long the page took to settle, not on how it renders"
   }
 ]

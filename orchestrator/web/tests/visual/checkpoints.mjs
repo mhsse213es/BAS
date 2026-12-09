@@ -244,4 +244,13 @@ export const UNREACHABLE_SITES = {
 };
 // g1-v rules (src/core/css-var-rules.js) not rendered by any checkpoint:
 // { 'g1-v-0a1b2c3d': 'reason' }.
-export const UNREACHABLE_RULES = {};
+export const UNREACHABLE_RULES = {
+  'g1-v-161b49bb': "no source or markup references this class any more: the restyle that replaced its inline style left the generated rule behind, so no page can render it",
+  'g1-v-1978c967': "no source or markup references this class any more: the restyle that replaced its inline style left the generated rule behind, so no page can render it",
+  'g1-v-764cd56d': "no source or markup references this class any more: the restyle that replaced its inline style left the generated rule behind, so no page can render it",
+  'g1-v-882d6893': "no source or markup references this class any more: the restyle that replaced its inline style left the generated rule behind, so no page can render it",
+  'g1-v-9b890877': "no source or markup references this class any more: the restyle that replaced its inline style left the generated rule behind, so no page can render it",
+  'g1-v-9ffd39ba': "no source or markup references this class any more: the restyle that replaced its inline style left the generated rule behind, so no page can render it",
+  'g1-v-bd5c5d10': "no source or markup references this class any more: the restyle that replaced its inline style left the generated rule behind, so no page can render it",
+  'g1-v-c3984016': "no source or markup references this class any more: the restyle that replaced its inline style left the generated rule behind, so no page can render it",
+};
