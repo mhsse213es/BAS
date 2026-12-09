@@ -137,10 +137,10 @@ func (h *Handler) GetRunResponseTiming(w http.ResponseWriter, r *http.Request) {
 		}
 	}
 
-	sla := responsetiming.DefaultSLA()
+	sla, slaConfigured := h.effectiveResponseTimingSLA(ctx)
 	slaJSON := map[string]int64{"detectionMs": sla.Detection.Milliseconds(), "responseMs": sla.Response.Milliseconds(), "containmentMs": sla.Containment.Milliseconds()}
 	if len(events) == 0 {
-		jsonOK(w, map[string]any{"runId": runID, "sla": slaJSON, "stages": notMeasuredStages("no evidence recorded for this run")})
+		jsonOK(w, map[string]any{"runId": runID, "sla": slaJSON, "slaConfigured": slaConfigured, "stages": notMeasuredStages("no evidence recorded for this run")})
 		return
 	}
 	rep, err := responsetiming.Measure(events, sla)
@@ -181,7 +181,7 @@ func (h *Handler) GetRunResponseTiming(w http.ResponseWriter, r *http.Request) {
 		}
 		stages = append(stages, out)
 	}
-	jsonOK(w, map[string]any{"runId": runID, "sla": slaJSON, "stages": stages})
+	jsonOK(w, map[string]any{"runId": runID, "sla": slaJSON, "slaConfigured": slaConfigured, "stages": stages})
 }
 
 func notMeasuredStages(reason string) []responseTimingStageJSON {
