@@ -74,7 +74,8 @@ export async function screenshot(page, masks = []) {
     // only one of the two builds, so they are hidden in both.
     const toast = document.getElementById('toast');
     if (toast) toast.className = '';
-    for (const b of document.querySelectorAll('.nav-badge')) b.style.visibility = 'hidden';
+    // The dashboard's blinking live dot is the same kind of thing: its edge and glow pixels vary with the blink phase.
+    for (const b of document.querySelectorAll('.nav-badge, .dot-live')) b.style.visibility = 'hidden';
   });
   return page.screenshot({ fullPage: true, animations: 'disabled', caret: 'hide', mask: masks.map((m) => page.locator(m)) });
 }
