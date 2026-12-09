@@ -1,5 +1,6 @@
 import { state } from '../core/state.js';
 import { apicall } from '../core/api.js';
+import { loadResponseTiming } from './response-timing-panel.js';
 import { x } from '../core/escape.js';
 import { on } from '../core/actions.js';
 import { failureOf, failureHtml } from '../core/load-state.js';
@@ -2769,6 +2770,14 @@ export function viewRunResults(run) {
         if (recEl) recEl.innerHTML = renderRunRecommendations(rep);
         paintRecommendationExtra(rep, run);
         renderDetectionValidationTab(rep, run);
+        // Response timing (agentic BAS 4.2): its own host, placed under the extra report section.
+        var timingEl = document.getElementById('run-report-timing');
+        if (!timingEl) {
+          timingEl = document.createElement('div');
+          timingEl.id = 'run-report-timing';
+          extraEl.parentNode.insertBefore(timingEl, extraEl.nextSibling);
+        }
+        loadResponseTiming(runId, timingEl);
       }
     }).catch(function() {
       extraEl.innerHTML = '';
