@@ -67,7 +67,15 @@ export async function elementPath(page, selector) {
 export async function screenshot(page, masks = []) {
   // Cancel animations outright: pausing a blink at time 0 still left its edge pixels one colour step apart between
   // two identical builds, and a cancelled animation renders its plain style.
-  await page.evaluate(() => { for (const a of document.getAnimations()) a.cancel(); });
+  await page.evaluate(() => {
+    for (const a of document.getAnimations()) a.cancel();
+    // Two things that come and go with timing, not with how the page renders: the toast (clears itself after 3.8s) and
+    // the sidebar count badges (repainted by a 5s poll and by page loads). A mask cannot cover an element that exists in
+    // only one of the two builds, so they are hidden in both.
+    const toast = document.getElementById('toast');
+    if (toast) toast.className = '';
+    for (const b of document.querySelectorAll('.nav-badge')) b.style.visibility = 'hidden';
+  });
   return page.screenshot({ fullPage: true, animations: 'disabled', caret: 'hide', mask: masks.map((m) => page.locator(m)) });
 }
 
