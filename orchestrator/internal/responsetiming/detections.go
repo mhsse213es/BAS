@@ -29,11 +29,31 @@ const matchedAlertsSuffix = "-matched-alerts.json"
 //   - The alert's own timestamp is the detection time. The record's VerifiedAt is the analyst's time and is not used.
 //   - A record whose alert is missing from the evidence, or has no timestamp, yields nothing.
 func DetectionsFromStore(ctx context.Context, store VerificationReader, runID string) ([]Event, error) {
+	details, err := DetectionDetailsFromStore(ctx, store, runID)
+	if err != nil {
+		return nil, err
+	}
+	out := make([]Event, 0, len(details))
+	for _, d := range details {
+		out = append(out, d.Event)
+	}
+	return out, nil
+}
+
+// DetectionDetail is a verified detection with the technique of the record it came from.
+type DetectionDetail struct {
+	Event       Event
+	TechniqueID string
+}
+
+// DetectionDetailsFromStore is DetectionsFromStore, also returning each detection's technique (needed for the
+// step clock).
+func DetectionDetailsFromStore(ctx context.Context, store VerificationReader, runID string) ([]DetectionDetail, error) {
 	recs, err := store.CurrentForRun(ctx, runID)
 	if err != nil {
 		return nil, err
 	}
-	var out []Event
+	var out []DetectionDetail
 	for _, rec := range recs {
 		if rec.Result != verification.ResultDetected || rec.WorkflowState != verification.StateApproved || rec.AlertID == "" {
 			continue
@@ -45,10 +65,10 @@ func DetectionsFromStore(ctx context.Context, store VerificationReader, runID st
 		if !ok {
 			continue
 		}
-		out = append(out, Event{
+		out = append(out, DetectionDetail{TechniqueID: rec.TechniqueID, Event: Event{
 			Kind: KindDetection, At: alert.Timestamp, Source: "detection:" + rec.Provider,
 			EvidenceRef: "alert:" + alert.AlertID, Verified: true,
-		})
+		}})
 	}
 	return out, nil
 }

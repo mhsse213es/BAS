@@ -30,6 +30,10 @@ type responseTimingStageJSON struct {
 	Source      string  `json:"source,omitempty"`
 	EvidenceRef string  `json:"evidenceRef,omitempty"`
 	Reason      string  `json:"reason,omitempty"`
+	// DetectionFromStepMs is set on the detection stage only: the time from the matched step's own start to the
+	// detection, the same clock as the existing mttdMs. Null, with StepClockReason, when the step cannot be identified.
+	DetectionFromStepMs *int64 `json:"detectionFromStepMs"`
+	StepClockReason     string `json:"stepClockReason,omitempty"`
 }
 
 func (h *Handler) GetRunResponseTiming(w http.ResponseWriter, r *http.Request) {
@@ -88,14 +92,38 @@ func (h *Handler) GetRunResponseTiming(w http.ResponseWriter, r *http.Request) {
 	events = append(events, responsetiming.FromResponseActions(acts)...)
 
 	// Detection: approved verification records, timed at the alert the analyst named.
+	var details []responsetiming.DetectionDetail
 	if h.verification != nil {
-		dets, err := responsetiming.DetectionsFromStore(ctx, h.verification, runID)
+		var err error
+		details, err = responsetiming.DetectionDetailsFromStore(ctx, h.verification, runID)
 		if err != nil {
 			jsonError(w, "could not read verification records", http.StatusInternalServerError)
 			return
 		}
-		events = append(events, dets...)
+		for _, d := range details {
+			events = append(events, d.Event)
+		}
 	}
+
+	// Step clock: each technique's step_completed events in this run, for detectionFromStepMs.
+	stepRows, err := h.db.Query(ctx, `SELECT technique_id, ts FROM run_events
+		WHERE run_id = $1 AND type = 'step_completed' ORDER BY seq`, runID)
+	if err != nil {
+		jsonError(w, "db error", http.StatusInternalServerError)
+		return
+	}
+	stepsByTechnique := map[string][]time.Time{}
+	for stepRows.Next() {
+		var tech string
+		var ts time.Time
+		if err := stepRows.Scan(&tech, &ts); err != nil {
+			stepRows.Close()
+			jsonError(w, "db error", http.StatusInternalServerError)
+			return
+		}
+		stepsByTechnique[tech] = append(stepsByTechnique[tech], ts)
+	}
+	stepRows.Close()
 
 	// Containment: PASS control verdicts recorded for this run's capability attempts.
 	attempts, err := db.RWCapabilityAttempts(ctx, h.db, runID)
@@ -120,9 +148,25 @@ func (h *Handler) GetRunResponseTiming(w http.ResponseWriter, r *http.Request) {
 		jsonError(w, "could not measure the run", http.StatusInternalServerError)
 		return
 	}
+	// The earliest verified detection is the one the detection stage reports; its step clock is computed the same way.
+	var earliest *responsetiming.DetectionDetail
+	for i := range details {
+		if earliest == nil || details[i].Event.At.Before(earliest.Event.At) {
+			earliest = &details[i]
+		}
+	}
 	stages := make([]responseTimingStageJSON, 0, len(rep.Stages))
 	for _, s := range rep.Stages {
 		out := responseTimingStageJSON{Stage: string(s.Name), Status: string(s.Status), Source: s.Source, EvidenceRef: s.EvidenceRef, Reason: s.Reason}
+		if s.Name == responsetiming.KindDetection && earliest != nil {
+			clock := responsetiming.StepClock{TechniqueID: earliest.TechniqueID, StartedAt: stepsByTechnique[earliest.TechniqueID]}
+			if d, reason := responsetiming.DetectionFromStep(earliest.Event, clock); d != nil {
+				ms := d.Milliseconds()
+				out.DetectionFromStepMs = &ms
+			} else {
+				out.StepClockReason = reason
+			}
+		}
 		if s.At != nil {
 			at := s.At.UTC().Format(time.RFC3339)
 			out.At = &at
