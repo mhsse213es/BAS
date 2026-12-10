@@ -7,6 +7,7 @@ import (
 	"crypto/rand"
 	"net/http"
 	"testing"
+	"time"
 
 	"github.com/jackc/pgx/v5/pgxpool"
 )
@@ -44,6 +45,19 @@ func liftAuditCount(t *testing.T, pool *pgxpool.Pool, agentID string) int {
 	return n
 }
 
+// waitLiftAuditCount is liftAuditCount for a test that expects the entry: audit rows are written in the background
+// (auditLogAs), so reading at once races the write on a loaded runner. It waits up to 5s for the first row.
+func waitLiftAuditCount(t *testing.T, pool *pgxpool.Pool, agentID string) int {
+	t.Helper()
+	deadline := time.Now().Add(5 * time.Second)
+	for {
+		if n := liftAuditCount(t, pool, agentID); n > 0 || time.Now().After(deadline) {
+			return n
+		}
+		time.Sleep(20 * time.Millisecond)
+	}
+}
+
 func TestForceRemoved_FreshInstallBySecretBringsTheMachineBackActive(t *testing.T) {
 	if testing.Short() {
 		t.Skip("skipping container-backed test in -short mode")
@@ -63,7 +77,7 @@ func TestForceRemoved_FreshInstallBySecretBringsTheMachineBackActive(t *testing.
 		if n := liveCerts(t, pool, revAgentA); n != 1 {
 			t.Errorf("live certificates = %d, want the new one", n)
 		}
-		if n := liftAuditCount(t, pool, revAgentA); n != 1 {
+		if n := waitLiftAuditCount(t, pool, revAgentA); n != 1 {
 			t.Errorf("audit entries for the lifted removal = %d, want 1", n)
 		}
 	})
