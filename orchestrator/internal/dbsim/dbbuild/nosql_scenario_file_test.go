@@ -20,6 +20,14 @@ func couchdbLabTarget() dbsim.Target {
 	}
 }
 
+func cassandraLabTarget() dbsim.Target {
+	return dbsim.Target{
+		ID: "cassandra-lab-1", Engine: "cassandra", Host: "cass1.lab", Port: 9042,
+		CredentialRef: "dbcred:cassandra-lab", Mode: dbsim.ModeLab,
+		ExpectedIdentity: "cassandra-host-id-abc", LabConfirmed: true, AgentID: "0123456789abcdef",
+	}
+}
+
 // TestNoSQLScenarioFiles_ParseAndBuild loads each real, signed NoSQL
 // scenario from disk (not a hand-built fixture) and proves it both passes
 // structural validation and builds two dbprobe steps through the nosql
@@ -32,6 +40,7 @@ func TestNoSQLScenarioFiles_ParseAndBuild(t *testing.T) {
 	}{
 		{"dbsim-nosql01-elasticsearch-corruption.yaml", esLabTarget(), "es-lab-1"},
 		{"dbsim-nosql02-couchdb-corruption.yaml", couchdbLabTarget(), "couchdb-lab-1"},
+		{"dbsim-nosql03-cassandra-corruption.yaml", cassandraLabTarget(), "cassandra-lab-1"},
 	}
 	for _, c := range cases {
 		t.Run(c.file, func(t *testing.T) {

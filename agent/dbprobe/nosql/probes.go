@@ -49,12 +49,12 @@ const (
 var catalog = map[string]ProbeDef{
 	ProbeEnumerateIndices: {
 		ID: ProbeEnumerateIndices, Class: ClassReadOnly,
-		Engines:     []string{"elasticsearch", "couchdb"},
+		Engines:     []string{"elasticsearch", "couchdb", "cassandra"},
 		ParamSchema: map[string]string{}, LabOnly: true,
 	},
 	ProbeCorruptAttempt: {
 		ID: ProbeCorruptAttempt, Class: ClassBoundedSynthetic,
-		Engines:           []string{"elasticsearch", "couchdb"},
+		Engines:           []string{"elasticsearch", "couchdb", "cassandra"},
 		ParamSchema:       map[string]string{ProtectedContainerParam: "string"},
 		RequiredContainer: ContainerKindDefault, LabOnly: true,
 	},

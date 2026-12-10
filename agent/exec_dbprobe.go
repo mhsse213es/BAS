@@ -19,6 +19,7 @@ import (
 	// dispatched from executeDBProbe into executeNoSQLProbe in
 	// exec_dbprobe_nosql.go.
 	"audspect/agent/dbprobe/nosql"
+	_ "audspect/agent/dbprobe/nosql/cassandra"     // registers the "cassandra" adapter
 	_ "audspect/agent/dbprobe/nosql/couchdb"       // registers the "couchdb" adapter
 	_ "audspect/agent/dbprobe/nosql/elasticsearch" // registers the "elasticsearch" adapter
 	"audspect/agent/protocol"
