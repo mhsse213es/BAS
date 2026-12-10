@@ -114,6 +114,12 @@ jobs:
           # The last 200 events are mostly end-of-run cleanup, so first list every abnormal exit from the whole run.
           echo "== abnormal container exits over the whole run (OOM, or a non-zero exit code) =="
           grep -E ' oom | die .* exit=[1-9]' "$RUNNER_TEMP/docker-events.log" || echo "none"
+          # Every event of each of those containers: a "kill" with a signal before the "die" means something asked Docker
+          # to stop it (and when); a "die" with none means the process ended on its own or the kernel killed it.
+          for id in $(grep -E ' die .* exit=[1-9]' "$RUNNER_TEMP/docker-events.log" | grep -oE 'id=[0-9a-f]+' | sort -u); do
+            echo "== full history of $id =="
+            grep -F "$id" "$RUNNER_TEMP/docker-events.log" | grep -vE ' exec_' || true
+          done
           echo "== last 200 container events =="
           grep -vE ' (exec_|attach|resize|top)' "$RUNNER_TEMP/docker-events.log" | grep -vE ' (create|start) ' | tail -200 || true
           sudo dmesg -T | grep -iE 'oom|killed process|out of memory' || echo "no OOM in kernel log"
