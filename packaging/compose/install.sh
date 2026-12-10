@@ -1596,9 +1596,9 @@ mode_status() {
   done
 
   echo ""
-  # Version + port from .env
+  # Version + ports from .env
   local env_file="${data_dir}/.env"
-  local bas_port="9443"
+  local bas_port="9443" dash_port="9543"
   if [[ -f "$env_file" ]]; then
     local ver
     ver=$(grep -oP '(?<=BAS_VERSION=).+' "$env_file" 2>/dev/null | head -1 || echo "unknown")
@@ -1606,12 +1606,19 @@ mode_status() {
     local ep
     ep=$(grep -oP '(?<=BAS_PORT=).+' "$env_file" 2>/dev/null | head -1 || true)
     [[ -n "$ep" ]] && bas_port="$ep"
+    ep=$(grep -oP '(?<=BAS_DASHBOARD_PORT=).+' "$env_file" 2>/dev/null | head -1 || true)
+    [[ -n "$ep" ]] && dash_port="$ep"
   fi
-  # Listening URL
-  if ss -tlnp 2>/dev/null | grep -qP ":${bas_port}[[:space:]]"; then
-    info "Listening : http://$(hostname -f 2>/dev/null || hostname):${bas_port}"
+  # Console URL (for browsers) and the agent port, which is mutual-TLS only and not a web address
+  if ss -tlnp 2>/dev/null | grep -qP ":${dash_port}[[:space:]]"; then
+    info "Console   : https://$(hostname -f 2>/dev/null || hostname):${dash_port}"
   else
-    info "Listening : port ${bas_port} not yet bound"
+    info "Console   : port ${dash_port} not yet bound"
+  fi
+  if ss -tlnp 2>/dev/null | grep -qP ":${bas_port}[[:space:]]"; then
+    info "Agent port: ${bas_port} (agents only, not a browser address)"
+  else
+    info "Agent port: ${bas_port} not yet bound"
   fi
   # systemd
   if systemctl is-active --quiet "${SERVICE_NAME}" 2>/dev/null; then
