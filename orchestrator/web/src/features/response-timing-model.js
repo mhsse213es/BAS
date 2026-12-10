@@ -62,3 +62,28 @@ export function summaryLine(report) {
   if (breached) return breached + ' of ' + measured + ' measured stage(s) breached the SLA. Stages without verified evidence are shown as not measured.';
   return measured + ' of ' + rows.length + ' stage(s) measured, all within SLA. Stages without verified evidence are shown as not measured.';
 }
+
+// SLA form. The form works in minutes; the API works in milliseconds. Limits match the server: above zero, at most a day.
+var MAX_SLA_MINUTES = 24 * 60;
+
+export function slaFormValues(sla) {
+  sla = sla || {};
+  function minutes(ms) { return ms == null ? '' : String(Math.round(ms / 60000)); }
+  return { detection: minutes(sla.detectionMs), response: minutes(sla.responseMs), containment: minutes(sla.containmentMs) };
+}
+
+// parseSlaForm returns {body} with the API's milliseconds, or {error} naming the first bad field.
+export function parseSlaForm(f) {
+  f = f || {};
+  var names = [['detection', 'Detection', 'detectionMs'], ['response', 'Automated response', 'responseMs'], ['containment', 'Containment', 'containmentMs']];
+  var body = {};
+  for (var i = 0; i < names.length; i++) {
+    var raw = String(f[names[i][0]] == null ? '' : f[names[i][0]]).trim();
+    var n = Number(raw);
+    if (raw === '' || !isFinite(n) || n <= 0 || n > MAX_SLA_MINUTES || Math.floor(n) !== n) {
+      return { error: names[i][1] + ' limit must be a whole number of minutes from 1 to ' + MAX_SLA_MINUTES + '.' };
+    }
+    body[names[i][2]] = n * 60000;
+  }
+  return { body: body };
+}
