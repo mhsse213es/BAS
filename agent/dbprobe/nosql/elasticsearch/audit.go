@@ -27,13 +27,12 @@ type esSearchResponse struct {
 }
 
 // CollectAudit searches the configured audit index (SetAuditIndex) for
-// records mentioning marker. An unconfigured target returns an empty,
-// error-free result: the caller reads that together with Capabilities (no
-// AuditSources) as "unsupported", never as "absent" (absence only means
+// records mentioning marker. An unconfigured target returns
+// nosql.ErrAuditUnsupported, never a false "absent" (absence only means
 // something when a real source was actually queried).
 func (a *Adapter) CollectAudit(ctx context.Context, marker string) ([]nosql.AuditEvent, error) {
 	if a.auditIndex == "" {
-		return nil, nil
+		return nil, nosql.ErrAuditUnsupported
 	}
 	query := map[string]any{
 		"size":  auditSearchMaxHits,

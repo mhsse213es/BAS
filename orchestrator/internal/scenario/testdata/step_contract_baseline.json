@@ -759,6 +759,11 @@
     "detection": 0,
     "telemetry": 0
   },
+  "dbsim-nosql02-couchdb-corruption.yaml": {
+    "cleanup": 0,
+    "detection": 0,
+    "telemetry": 0
+  },
   "dcsync-replication-rights-audit.yaml": {
     "cleanup": 0,
     "detection": 0,

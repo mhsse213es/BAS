@@ -31,30 +31,42 @@ type ProbeRegistryEntry struct {
 	LabOnly bool
 }
 
-// Elasticsearch probe ids (docs/dbsim-nosql-madcat-plan.md Phase 1 pilot).
+// Probe ids shared by every NoSQL engine (docs/dbsim-nosql-madcat-plan.md).
+// A single generic id covers every engine the module supports: an
+// engine-specific name here would leak one engine's vocabulary into a
+// cross-engine probe.
 const (
-	ProbeEnumerateIndices  = "nosql_enumerate_indices"
-	ProbeCorruptAttempt    = "nosql_corrupt_attempt"
-	ContainerKindIndex     = "index"
+	ProbeEnumerateIndices = "nosql_enumerate_indices"
+	ProbeCorruptAttempt   = "nosql_corrupt_attempt"
+
+	// ContainerKindDefault is the one throwaway-container kind this module
+	// seeds; what shape it actually takes (index/database/collection/...) is
+	// decided by the engine's adapter, not by this string.
+	ContainerKindDefault = "container"
+
+	// ProtectedContainerParam names the pre-provisioned LAB synthetic
+	// container (never real data) a corruption attempt targets.
+	ProtectedContainerParam = "protected_container"
 )
 
 var probeRegistry = map[string]ProbeRegistryEntry{
-	// Discovery: non-system index names and document counts only, within the
-	// target's own cluster scope. LabOnly for v1 pending a client-mode review
+	// Discovery: non-system index/database names and document counts only,
+	// within the target's own scope. LabOnly pending a client-mode review
 	// (plan §6 Phase 1), even though the read itself is read-only.
 	ProbeEnumerateIndices: {
-		ID: ProbeEnumerateIndices, Class: ClassReadOnly, Engines: []string{"elasticsearch"},
+		ID: ProbeEnumerateIndices, Class: ClassReadOnly, Engines: []string{"elasticsearch", "couchdb"},
 		ParamSchema: map[string]string{}, LabOnly: true,
 	},
-	// Corruption attempt: seeds a throwaway index+role+user, then attempts a
-	// marker-tagged write into a named protected index under that throwaway,
-	// least-privilege credential. Graded from the permission outcome (denied =
+	// Corruption attempt: seeds a throwaway container (and whatever
+	// engine-specific least-privilege credential it needs), then attempts a
+	// marker-tagged write into a named protected container under that
+	// throwaway credential. Graded from the permission outcome (denied =
 	// control held; succeeded = the simulated corruption worked), same
 	// doctrine as the relational DB-10 try_write_fixture.
 	ProbeCorruptAttempt: {
-		ID: ProbeCorruptAttempt, Class: ClassBoundedSynthetic, Engines: []string{"elasticsearch"},
-		ParamSchema:       map[string]string{"protected_index": "string"},
-		RequiredContainer: ContainerKindIndex, LabOnly: true,
+		ID: ProbeCorruptAttempt, Class: ClassBoundedSynthetic, Engines: []string{"elasticsearch", "couchdb"},
+		ParamSchema:       map[string]string{ProtectedContainerParam: "string"},
+		RequiredContainer: ContainerKindDefault, LabOnly: true,
 	},
 }
 

@@ -2,16 +2,19 @@ package elasticsearch
 
 import (
 	"context"
+	"errors"
 	"testing"
+
+	"audspect/agent/dbprobe/nosql"
 )
 
-func TestCollectAudit_UnconfiguredReturnsEmptyNotError(t *testing.T) {
+func TestCollectAudit_UnconfiguredReturnsUnsupported(t *testing.T) {
 	ft := newFakeTransport()
 	a := newTestAdapter(ft) // auditIndex left unset
 
 	got, err := a.CollectAudit(context.Background(), "bas-dbsim:run1")
-	if err != nil {
-		t.Fatal(err)
+	if !errors.Is(err, nosql.ErrAuditUnsupported) {
+		t.Fatalf("expected ErrAuditUnsupported, got %v", err)
 	}
 	if len(got) != 0 {
 		t.Fatalf("expected no events for an unconfigured audit source, got %v", got)

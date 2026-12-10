@@ -68,8 +68,8 @@ func TestBuild_NoSQLDiscoveryStep(t *testing.T) {
 func TestBuild_NoSQLCorruptionAttemptStep(t *testing.T) {
 	sc := esScenario(scenario.Step{
 		Name: "corrupt", TechniqueID: "T1565.001", Executor: "dbprobe",
-		DBTarget: "es-lab-1", DBProbe: "nosql_corrupt_attempt", DBFixture: "index",
-		DBParams: map[string]string{"protected_index": "app-orders"},
+		DBTarget: "es-lab-1", DBProbe: "nosql_corrupt_attempt", DBFixture: "container",
+		DBParams: map[string]string{"protected_container": "app-orders"},
 	})
 	opt := Options{
 		Resolver: dbsim.NewMemoryResolver(esLabTarget()), RunExpiry: fixedNow.Add(time.Hour),
@@ -90,7 +90,7 @@ func TestBuild_NoSQLCorruptionAttemptStep(t *testing.T) {
 	if err := json.Unmarshal(st.DBProbe, &spec); err != nil {
 		t.Fatal(err)
 	}
-	if spec.FixtureID != "index" || spec.Params["protected_index"] != "app-orders" {
+	if spec.FixtureID != "container" || spec.Params["protected_container"] != "app-orders" {
 		t.Errorf("spec = %+v", spec)
 	}
 }
@@ -102,8 +102,8 @@ func TestBuild_NoSQLCorruptionAttemptStep(t *testing.T) {
 func TestBuild_NoSQLCorruptionAttemptRefusedWithoutMutationApproval(t *testing.T) {
 	sc := esScenario(scenario.Step{
 		Name: "corrupt", TechniqueID: "T1565.001", Executor: "dbprobe",
-		DBTarget: "es-lab-1", DBProbe: "nosql_corrupt_attempt", DBFixture: "index",
-		DBParams: map[string]string{"protected_index": "app-orders"},
+		DBTarget: "es-lab-1", DBProbe: "nosql_corrupt_attempt", DBFixture: "container",
+		DBParams: map[string]string{"protected_container": "app-orders"},
 	})
 	opt := Options{
 		Resolver: dbsim.NewMemoryResolver(esLabTarget()), RunExpiry: fixedNow.Add(time.Hour),

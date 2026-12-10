@@ -15,10 +15,11 @@ import (
 	"audspect/agent/dbprobe/fixtures"
 	_ "audspect/agent/dbprobe/mysql"    // registers the "mysql" adapter
 	_ "audspect/agent/dbprobe/postgres" // registers the "postgresql" adapter
-	// NoSQL corruption-simulation engines (docs/dbsim-nosql-madcat-plan.md).
-	// This blank import registers the adapter; it is not yet dispatched from
-	// this file's exec path (that wiring is a separate task once a second
-	// engine's adapter exists and the dispatch branch is worth writing once).
+	// NoSQL corruption-simulation engines (docs/dbsim-nosql-madcat-plan.md),
+	// dispatched from executeDBProbe into executeNoSQLProbe in
+	// exec_dbprobe_nosql.go.
+	"audspect/agent/dbprobe/nosql"
+	_ "audspect/agent/dbprobe/nosql/couchdb"       // registers the "couchdb" adapter
 	_ "audspect/agent/dbprobe/nosql/elasticsearch" // registers the "elasticsearch" adapter
 	"audspect/agent/protocol"
 )
@@ -184,6 +185,17 @@ func executeDBProbe(ctx context.Context, step ScenarioStep) (DBProbeOutcome, err
 		return fail(dbErrGateRefused, "step executor is not dbprobe")
 	}
 	spec := *step.DBProbe
+
+	// The relational and NoSQL probe catalogs are disjoint (never the same
+	// id in both); a probe absent from the relational one is a NoSQL
+	// corruption-simulation probe (docs/dbsim-nosql-madcat-plan.md), executed
+	// through its own gate and adapter registry, never as an engine
+	// conditional inside the relational path below.
+	if _, relational := dbprobe.LookupProbe(spec.ProbeID); !relational {
+		if _, isNoSQL := nosql.LookupProbe(spec.ProbeID); isNoSQL {
+			return executeNoSQLProbe(ctx, step, spec)
+		}
+	}
 
 	// 1. Validate (catalog membership, engine, mode, limits, host, identity).
 	if err := dbprobe.ValidateSpec(spec); err != nil {

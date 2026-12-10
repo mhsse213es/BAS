@@ -8,7 +8,7 @@ description: >
   target's non-system indices and their document counts only, never field
   contents (nosql_enumerate_indices). Step 2 seeds a throwaway index plus a
   throwaway security role scoped only to that index and a throwaway user
-  holding that role (nosql_corrupt_attempt, db_fixture: index), then attempts
+  holding that role (nosql_corrupt_attempt, db_fixture: container), then attempts
   to write one marker-tagged document into a named, pre-existing "protected"
   index the throwaway role was never granted. The result is graded from the
   permission outcome, exactly like the relational DB-10 try_write_fixture: a
@@ -34,7 +34,7 @@ description: >
   server-side target registry (the same dbsim_targets registry the relational
   probes use, widened to the six NoSQL engines).
 
-  The protected_index parameter must name a pre-provisioned LAB synthetic
+  The protected_container parameter must name a pre-provisioned LAB synthetic
   index the operator sets up ahead of the run (never a production index or
   one holding real customer data) -- the same "never touch real data"
   boundary the relational probes' required fixtures enforce by construction;
@@ -77,9 +77,9 @@ steps:
     executor: dbprobe
     db_target: lab-es
     db_probe: nosql_corrupt_attempt
-    db_fixture: index
+    db_fixture: container
     db_params:
-      protected_index: lab-synthetic-protected
+      protected_container: lab-synthetic-protected
     db_limits:
       max_rows: 1
       timeout_sec: 30
