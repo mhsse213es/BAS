@@ -48,6 +48,9 @@ type Engagement struct {
 	// SimulatorBeneficiaries must be non-empty for money operations; the
 	// values are not enforced against request bodies in Milestone 1.
 	SimulatorBeneficiaries []string `json:"simulatorBeneficiaries,omitempty"`
+	// SimulatorAccounts are the synthetic accounts a money probe may debit (the administrator declares them; a request
+	// cannot name its own). Read by the velocity probe (internal/aleef/velocity), not by campaign runs.
+	SimulatorAccounts []string `json:"simulatorAccounts,omitempty"`
 	TestRecipients         []string `json:"testRecipients,omitempty"`
 }
 

@@ -4,6 +4,7 @@ import {
   ALEEF_CLASSES, ALEEF_PRIOR_KNOWLEDGE, ALEEF_OPENAPI_WARN_BYTES, ALEEF_OPENAPI_MAX_BYTES, aleefPerms, hasAleefAddon, splitFindings,
   runSummary, createPoller, buildEngagementRequest, buildRunRequest, operationIdsFromOpenAPI, apiErrorMessage
 } from './aleef-model.js';
+import { buildVelocityProbeRequest, statusRows, summarizeProbe } from './aleef-velocity-model.js';
 
 // ── Aleef API discovery console ──────────────────────────────────────────────
 // A licensed special add-on. Every string from the server is written with textContent / createElement; nothing here
@@ -104,6 +105,7 @@ export function loadAleef() {
   var perms = aleefPerms(ROLE);
   setDisplay(byId('aleef-eng-section'), perms.authorize ? '' : 'none');
   setDisplay(byId('aleef-run-section'), perms.run ? '' : 'none');
+  setDisplay(byId('aleef-velocity-section'), perms.run ? '' : 'none');
   fillEngagementList();
   if (byId('aleef-accounts') && !byId('aleef-accounts').firstChild) addAccountRow();
   setStatus('');
@@ -436,6 +438,41 @@ function setPriorKnowledge(id, value) {
   }).catch(function(err) { setStatus(err.message || 'Request failed', 'error'); });
 }
 
+// ── velocity probe (4.1, simulation only) ────────────────────────────────────
+// Renders a probe report with textContent only. Bars are sized through the style property, not an inline attribute.
+function renderVelocityResult(host, body) {
+  clear(host);
+  var s = summarizeProbe(body);
+  host.appendChild(el('p', { text: s.headline }));
+  s.lines.forEach(function(line) { host.appendChild(el('p', { text: line })); });
+  statusRows(body.statusCounts || {}).forEach(function(r) {
+    host.appendChild(el('div', { text: 'HTTP ' + r.status + ': ' + r.count }));
+    var bar = el('div', null, []);
+    bar.style.height = '8px';
+    bar.style.width = r.width + '%';
+    bar.style.background = 'var(--accent, #4a7)';
+    bar.style.margin = '2px 0 6px';
+    host.appendChild(bar);
+  });
+  host.appendChild(el('p', { text: 'Simulation output about this sandbox only. It is not evidence of real attack activity.' }));
+}
+
+function submitVelocityProbe() {
+  var host = byId('aleef-velocity-result');
+  var req = buildVelocityProbeRequest({
+    engagementId: val('aleef-vel-eng'), baseUrl: val('aleef-vel-url'), path: val('aleef-vel-path'),
+    account: val('aleef-vel-acc'), beneficiary: val('aleef-vel-ben'), tokenRef: val('aleef-vel-token'),
+    probeAmount: val('aleef-vel-probe'), burstAmount: val('aleef-vel-burst'), burstCount: val('aleef-vel-count'), rate: val('aleef-vel-rate')
+  });
+  if (req.error) { setStatus(req.error, 'error'); return Promise.resolve(); }
+  setStatus('Running the probe against the sandbox...', 'ok');
+  return aleefApi('/api/aleef/velocity-probes', { method: 'POST', body: JSON.stringify(req.body) }).then(function(r) {
+    if (r.status !== 200) { clear(host); setStatus(apiErrorMessage(r.status, r.body), 'error'); return; }
+    setStatus('Probe finished.', 'ok');
+    renderVelocityResult(host, r.body);
+  }).catch(function(err) { setStatus(err.message || 'Request failed', 'error'); });
+}
+
 // ── delegated events (no inline handlers: CSP) ───────────────────────────────
 document.addEventListener('click', function(e) {
   var t = e.target && e.target.closest ? e.target.closest('[data-aleef-action]') : null;
@@ -443,6 +480,7 @@ document.addEventListener('click', function(e) {
   var a = t.getAttribute('data-aleef-action');
   if (a === 'create-engagement') submitEngagement();
   else if (a === 'start-run') startRun();
+  else if (a === 'velocity-probe') submitVelocityProbe();
   else if (a === 'add-account') addAccountRow();
   else if (a === 'remove-account') { var row = t.closest('[data-aleef-account]'); if (row) row.parentNode.removeChild(row); }
   else if (a === 'stop') { confirmingStop = true; showRun(lastSummary); }

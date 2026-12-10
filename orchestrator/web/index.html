@@ -1560,6 +1560,25 @@
           <div id="aleef-run-card"></div>
         </div>
 
+        <div class="aleef-card" id="aleef-velocity-section">
+          <div class="sec-hdr"><h3>Transaction safety (velocity probe)</h3><span class="aleef-addon-badge">Simulation only</span></div>
+          <p class="aleef-banner">Sends payments to a sandbox only. The engagement must declare the synthetic account, the synthetic beneficiary and the token reference used here.</p>
+          <div class="aleef-grid">
+            <label>Engagement id<input id="aleef-vel-eng" maxlength="64" /></label>
+            <label>Sandbox base URL<input id="aleef-vel-url" maxlength="256" placeholder="http://host:port" /></label>
+            <label>Payment path<input id="aleef-vel-path" maxlength="256" value="/v2/payments" /></label>
+            <label>Synthetic account<input id="aleef-vel-acc" maxlength="64" /></label>
+            <label>Synthetic beneficiary<input id="aleef-vel-ben" maxlength="64" /></label>
+            <label>Token reference<input id="aleef-vel-token" maxlength="64" /></label>
+            <label>Probe amount<input id="aleef-vel-probe" type="number" min="1" max="1000" value="1" /></label>
+            <label>Burst amount<input id="aleef-vel-burst" type="number" min="1" max="1000" value="1" /></label>
+            <label>Burst count<input id="aleef-vel-count" type="number" min="1" max="200" value="20" /></label>
+            <label>Rate (per second)<input id="aleef-vel-rate" type="number" min="0.1" step="0.1" value="5" /></label>
+          </div>
+          <div class="sec-btns"><button class="btn btn-primary btn-sm" type="button" data-aleef-action="velocity-probe">Run probe</button></div>
+          <div id="aleef-velocity-result" aria-live="polite"></div>
+        </div>
+
         <div class="sec-hdr"><h3>Findings</h3><button class="btn btn-outline btn-sm" type="button" data-aleef-action="refresh-findings">Refresh</button></div>
         <div id="aleef-findings"></div>
       </div>

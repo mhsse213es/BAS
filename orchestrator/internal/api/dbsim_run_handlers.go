@@ -69,6 +69,7 @@ func (h *Handler) dbsimRunService() *dbjobs.Service {
 			Audit:       dbsimAuditor{h: h},
 			Runs:        dbsimRunRecorder{h: h},
 			Sink:        dbsimRunSink{h: h},
+			Identity:    dbjobs.NewIdentityRecorder(db.DBSimTargetStore{Pool: h.db}),
 			GrantPolicy: h.dbsimGrants.dbsimGrantPolicy,
 		}
 	})

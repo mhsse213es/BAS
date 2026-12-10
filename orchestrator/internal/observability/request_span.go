@@ -1,6 +1,9 @@
 package observability
 
 import (
+	"bufio"
+	"errors"
+	"net"
 	"net/http"
 
 	"go.opentelemetry.io/otel/attribute"
@@ -18,6 +21,26 @@ func (s *statusRecorder) WriteHeader(code int) {
 	s.status = code
 	s.ResponseWriter.WriteHeader(code)
 }
+
+// Hijack passes the connection through. Embedding http.ResponseWriter does not promote Hijack, so without this every
+// WebSocket upgrade through the router fails with "response does not implement http.Hijacker".
+func (s *statusRecorder) Hijack() (net.Conn, *bufio.ReadWriter, error) {
+	hj, ok := s.ResponseWriter.(http.Hijacker)
+	if !ok {
+		return nil, nil, errors.New("observability: underlying response does not support hijacking")
+	}
+	return hj.Hijack()
+}
+
+// Flush passes streaming flushes through, as the embedded writer would if it were promoted.
+func (s *statusRecorder) Flush() {
+	if f, ok := s.ResponseWriter.(http.Flusher); ok {
+		f.Flush()
+	}
+}
+
+// Unwrap lets http.ResponseController reach the underlying writer.
+func (s *statusRecorder) Unwrap() http.ResponseWriter { return s.ResponseWriter }
 
 // RequestSpanMiddleware opens one span per HTTP request. The span carries the
 // method, path and final status code. With no exporter configured the global

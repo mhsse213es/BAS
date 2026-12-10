@@ -276,21 +276,27 @@ func (h *Handler) DeleteDBSimTarget(w http.ResponseWriter, r *http.Request) {
 	w.WriteHeader(http.StatusNoContent)
 }
 
-// RunDBSimIdentityCheck runs the read-only identity check (Admin only, audited).
-// 501 until an agent dispatch is installed (WithDBSimCheckRunner).
+// RunDBSimIdentityCheck starts the read-only identity check as a job on the
+// target's agent (Admin only, audited). The agent's result is recorded by the
+// job ingest, not in this response, so the answer is 202 with the job id.
 // POST /api/dbsim-targets/{id}/identity-check
 func (h *Handler) RunDBSimIdentityCheck(w http.ResponseWriter, r *http.Request) {
-	svc, actor := h.dbsimService(r)
-	verdict, rec, err := svc.RunIdentityCheck(r.Context(), actor, chi.URLParam(r, "id"))
-	if err != nil {
-		dbsimFail(w, err)
+	_, actor := h.dbsimService(r)
+	svc := h.dbsimRunService()
+	if svc == nil {
+		jsonError(w, "database simulation is not configured on this server", http.StatusServiceUnavailable)
 		return
 	}
-	reasons := verdict.Reasons
-	if reasons == nil {
-		reasons = []string{}
+	job, err := svc.StartIdentityCheck(r.Context(), actor, chi.URLParam(r, "id"))
+	if err != nil {
+		if errors.Is(err, dbsim.ErrTargetNotFound) {
+			jsonError(w, "target not found", http.StatusNotFound)
+			return
+		}
+		dbsimRunError(w, err)
+		return
 	}
-	respond(w, map[string]any{"passed": verdict.Passed, "reasons": reasons, "target": dbsimView(rec, svc.Clock())})
+	respondStatus(w, map[string]any{"runId": job.ID, "status": job.Status, "targetId": job.TargetID}, http.StatusAccepted)
 }
 
 type dbsimRunView struct {
