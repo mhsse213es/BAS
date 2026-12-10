@@ -16,7 +16,11 @@ jobs:
       run:
         working-directory: orchestrator
     steps:
+      # Test the branch itself, not GitHub's trial merge with whatever main holds at this moment: other work lands on
+      # main all the time, and it must not turn this branch red. Merge main into the branch to pick it up.
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
 
       - name: G1 XSS sink regression guard
         working-directory: .
@@ -146,6 +150,8 @@ jobs:
         working-directory: orchestrator/web
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
       - name: npm ci (lockfile only, no lifecycle scripts)
         run: npm ci --ignore-scripts --no-audit --no-fund
       - name: Playwright package matches image browsers
@@ -180,6 +186,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
           fetch-depth: 0
       - name: G1e visual equivalence (baseline build vs HEAD)
         run: bash orchestrator/web/tools/visual.sh
