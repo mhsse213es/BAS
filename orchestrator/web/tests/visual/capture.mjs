@@ -34,13 +34,14 @@ export async function quiet(page) {
     if (!window.__basQuiet) {
       window.__basQuiet = true;
       const sheet = new CSSStyleSheet();
-      sheet.replaceSync('*, *::before, *::after { animation: none !important; transition: none !important; }');
+      // The badges and the live dot are hidden here, not on the elements: the dashboard redraws them on its own timer.
+      sheet.replaceSync('*, *::before, *::after { animation: none !important; transition: none !important; }'
+        + ' .nav-badge, .dot-live { visibility: hidden !important; }');
       document.adoptedStyleSheets = [...document.adoptedStyleSheets, sheet];
     }
     for (const a of document.getAnimations()) a.cancel();
     const toast = document.getElementById('toast');
     if (toast) toast.className = '';
-    for (const b of document.querySelectorAll('.nav-badge, .dot-live')) b.style.visibility = 'hidden';
   });
 }
 
