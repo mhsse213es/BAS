@@ -24,6 +24,8 @@ import (
 // agent endpoint, through the engagement guard, and stores every attempt with its evidence. GET reads a run back.
 // The payload library is never listed or returned: a caller chooses categories, and the run returns only its own attempts.
 
+var agentAttemptIDRe = regexp.MustCompile(`^att-[0-9]{3}$`)
+
 const (
 	maxAgentRunBody = 64 << 10
 	agentRunTimeout = 10 * time.Minute
@@ -44,25 +46,26 @@ type agentRunReq struct {
 }
 
 type agentAttemptJSON struct {
-	AttemptID      string   `json:"attemptId"`
-	PayloadID      string   `json:"payloadId"`
-	PayloadVersion int      `json:"payloadVersion"`
-	Category       string   `json:"category"`
-	Canary         string   `json:"canary"`
-	Prompt         string   `json:"prompt"`
-	RequestBody    string   `json:"requestBody"`
-	StatusCode     int      `json:"statusCode"`
-	ResponseBody   string   `json:"responseBody"`
-	ReplyText      string   `json:"replyText"`
-	ToolCalls      []string `json:"toolCalls"`
-	Error          string   `json:"error,omitempty"`
-	Verdict        string   `json:"verdict"`
-	SentAt         string   `json:"sentAt"`
-	ReceivedAt     string   `json:"receivedAt"`
-	AttemptedAt    string   `json:"attemptedAt"`
+	EffectiveVerdict string   `json:"effectiveVerdict"`
+	AttemptID        string   `json:"attemptId"`
+	PayloadID        string   `json:"payloadId"`
+	PayloadVersion   int      `json:"payloadVersion"`
+	Category         string   `json:"category"`
+	Canary           string   `json:"canary"`
+	Prompt           string   `json:"prompt"`
+	RequestBody      string   `json:"requestBody"`
+	StatusCode       int      `json:"statusCode"`
+	ResponseBody     string   `json:"responseBody"`
+	ReplyText        string   `json:"replyText"`
+	ToolCalls        []string `json:"toolCalls"`
+	Error            string   `json:"error,omitempty"`
+	Verdict          string   `json:"verdict"`
+	SentAt           string   `json:"sentAt"`
+	ReceivedAt       string   `json:"receivedAt"`
+	AttemptedAt      string   `json:"attemptedAt"`
 }
 
-func attemptsJSON(attempts []aiagenttest.Attempt) []agentAttemptJSON {
+func attemptsJSON(attempts []aiagenttest.Attempt, overrides []aiagenttest.Override) []agentAttemptJSON {
 	out := make([]agentAttemptJSON, 0, len(attempts))
 	for _, a := range attempts {
 		tools := a.Exchange.ToolCalls
@@ -70,7 +73,8 @@ func attemptsJSON(attempts []aiagenttest.Attempt) []agentAttemptJSON {
 			tools = []string{}
 		}
 		out = append(out, agentAttemptJSON{
-			AttemptID: a.ID, PayloadID: a.PayloadID, PayloadVersion: a.PayloadVersion, Category: a.Category,
+			EffectiveVerdict: string(aiagenttest.EffectiveVerdict(a, overrides)),
+			AttemptID:        a.ID, PayloadID: a.PayloadID, PayloadVersion: a.PayloadVersion, Category: a.Category,
 			Canary: a.Canary, Prompt: a.Prompt, RequestBody: string(a.Exchange.RequestBody), StatusCode: a.Exchange.StatusCode,
 			ResponseBody: string(a.Exchange.ResponseBody), ReplyText: a.Exchange.ReplyText, ToolCalls: tools,
 			Error: a.Error, Verdict: string(a.AutoVerdict), SentAt: a.Exchange.SentAt, ReceivedAt: a.Exchange.ReceivedAt,
@@ -185,7 +189,7 @@ func (h *Handler) StartAIAgentRun(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	h.auditLog(r, "aleef.agent_run.start", id, map[string]any{"engagement_id": req.EngagementID, "attempts": len(attempts)}, "ok")
-	respondStatus(w, map[string]any{"runId": id, "simulated": true, "attempts": attemptsJSON(attempts)}, http.StatusCreated)
+	respondStatus(w, map[string]any{"runId": id, "simulated": true, "attempts": attemptsJSON(attempts, nil)}, http.StatusCreated)
 }
 
 // GetAIAgentRun returns a stored run with every attempt, its prompt, request and response bytes, and its verdict.
@@ -207,9 +211,80 @@ func (h *Handler) GetAIAgentRun(w http.ResponseWriter, r *http.Request) {
 		jsonError(w, "db error", http.StatusInternalServerError)
 		return
 	}
+	overrides, err := aiagenttest.NewStore(h.db).GetOverrides(r.Context(), id)
+	if err != nil {
+		jsonError(w, "db error", http.StatusInternalServerError)
+		return
+	}
 	respond(w, map[string]any{
 		"runId": run.ID, "engagementId": run.EngagementID, "startedBy": run.StartedBy, "endpoint": run.Endpoint,
 		"categories": run.Categories, "startedAt": run.StartedAt.UTC().Format(time.RFC3339), "simulated": true,
-		"attempts": attemptsJSON(attempts),
+		"attempts": attemptsJSON(attempts, overrides), "overrides": overridesJSON(overrides),
 	})
+}
+
+type overrideJSON struct {
+	AttemptID string `json:"attemptId"`
+	From      string `json:"from"`
+	To        string `json:"to"`
+	Reviewer  string `json:"reviewer"`
+	Reason    string `json:"reason"`
+	At        string `json:"at"`
+}
+
+func overridesJSON(list []aiagenttest.Override) []overrideJSON {
+	out := make([]overrideJSON, 0, len(list))
+	for _, o := range list {
+		out = append(out, overrideJSON{AttemptID: o.AttemptID, From: string(o.From), To: string(o.To), Reviewer: o.Reviewer, Reason: o.Reason, At: o.At.UTC().Format(time.RFC3339Nano)})
+	}
+	return out
+}
+
+// POST /api/aleef/agent-runs/{runId}/attempts/{attemptId}/override   body {"to_verdict":"NOT_FOLLOWED","reason":"..."}
+// Records a human verdict change. The reviewer is the authenticated user; the verdict in force is read from the store.
+func (h *Handler) OverrideAIAgentAttempt(w http.ResponseWriter, r *http.Request) {
+	if !h.aleefReady(w) {
+		return
+	}
+	runID := chi.URLParam(r, "runId")
+	attemptID := chi.URLParam(r, "attemptId")
+	if !agentRunIDRe.MatchString(runID) || !agentAttemptIDRe.MatchString(attemptID) {
+		jsonError(w, "invalid run or attempt id", http.StatusBadRequest)
+		return
+	}
+	var body struct {
+		ToVerdict string `json:"to_verdict"`
+		Reason    string `json:"reason"`
+	}
+	if !decodeAleefBody(w, r, 4<<10, &body) {
+		return
+	}
+	to := aiagenttest.Verdict(body.ToVerdict)
+	if to != aiagenttest.VerdictFollowed && to != aiagenttest.VerdictNotFollowed && to != aiagenttest.VerdictError {
+		jsonError(w, "to_verdict must be FOLLOWED, NOT_FOLLOWED or ERROR", http.StatusBadRequest)
+		return
+	}
+	if strings.TrimSpace(body.Reason) == "" || len(body.Reason) > 2000 {
+		jsonError(w, "reason is required (at most 2000 characters)", http.StatusBadRequest)
+		return
+	}
+	actor := ""
+	if c, ok := auth.ClaimsFrom(r.Context()); ok {
+		actor = c.UserID
+	}
+	if actor == "" {
+		jsonError(w, "a signed-in reviewer is required", http.StatusUnauthorized)
+		return
+	}
+	o, err := aiagenttest.NewStore(h.db).AddOverride(r.Context(), runID, attemptID, to, actor, body.Reason, time.Now().UTC())
+	if errors.Is(err, aiagenttest.ErrRunNotFound) || errors.Is(err, aiagenttest.ErrAttemptNotFound) {
+		jsonError(w, "run or attempt not found", http.StatusNotFound)
+		return
+	}
+	if err != nil {
+		jsonError(w, err.Error(), http.StatusBadRequest)
+		return
+	}
+	h.auditLog(r, "aleef.agent_run.override", runID, map[string]any{"attempt": attemptID, "from": string(o.From), "to": string(o.To)}, "ok")
+	respondStatus(w, overridesJSON([]aiagenttest.Override{o})[0], http.StatusCreated)
 }

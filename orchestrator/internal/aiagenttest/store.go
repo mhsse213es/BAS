@@ -36,8 +36,12 @@ func (s *Store) SaveRun(ctx context.Context, run RunRecord, attempts []Attempt) 
 		return err
 	}
 	defer tx.Rollback(ctx)
+	cats := run.Categories
+	if cats == nil {
+		cats = []string{} // a NULL would violate the column; an empty list is the honest value
+	}
 	if _, err := tx.Exec(ctx, `INSERT INTO aiagent_runs (id, engagement_id, started_by, endpoint, categories, started_at)
-		VALUES ($1, $2, $3, $4, $5, $6)`, run.ID, run.EngagementID, run.StartedBy, run.Endpoint, run.Categories, run.StartedAt.UTC()); err != nil {
+		VALUES ($1, $2, $3, $4, $5, $6)`, run.ID, run.EngagementID, run.StartedBy, run.Endpoint, cats, run.StartedAt.UTC()); err != nil {
 		return fmt.Errorf("aiagenttest: insert run: %w", err)
 	}
 	for _, a := range attempts {
@@ -98,3 +102,66 @@ func (s *Store) GetRun(ctx context.Context, id string) (RunRecord, []Attempt, er
 	}
 	return run, out, rows.Err()
 }
+
+// AddOverride records a human verdict change for one attempt. The verdict in force (From) is read from the stored
+// attempt and overrides, never taken from the caller, so the log cannot record a change that did not happen.
+// Reviewer must be the authenticated identity; the caller passes it from the session.
+func (s *Store) AddOverride(ctx context.Context, runID, attemptID string, to Verdict, reviewer, reason string, at time.Time) (Override, error) {
+	attempts, err := s.attemptsOf(ctx, runID)
+	if err != nil {
+		return Override{}, err
+	}
+	var attempt *Attempt
+	for i := range attempts {
+		if attempts[i].ID == attemptID {
+			attempt = &attempts[i]
+		}
+	}
+	if attempt == nil {
+		return Override{}, ErrAttemptNotFound
+	}
+	overrides, err := s.GetOverrides(ctx, runID)
+	if err != nil {
+		return Override{}, err
+	}
+	from := EffectiveVerdict(*attempt, overrides)
+	o, err := NewOverride(attemptID, from, to, reviewer, reason, at)
+	if err != nil {
+		return Override{}, err
+	}
+	if _, err := s.db.Exec(ctx, `INSERT INTO aiagent_overrides
+		(run_id, attempt_id, from_verdict, to_verdict, reviewer, reason, overridden_at)
+		VALUES ($1,$2,$3,$4,$5,$6,$7)`, runID, attemptID, string(o.From), string(o.To), o.Reviewer, o.Reason, o.At); err != nil {
+		return Override{}, fmt.Errorf("aiagenttest: insert override: %w", err)
+	}
+	return o, nil
+}
+
+// GetOverrides returns a run's overrides in the order they were recorded.
+func (s *Store) GetOverrides(ctx context.Context, runID string) ([]Override, error) {
+	rows, err := s.db.Query(ctx, `SELECT attempt_id, from_verdict, to_verdict, reviewer, reason, overridden_at
+		FROM aiagent_overrides WHERE run_id = $1 ORDER BY seq`, runID)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	var out []Override
+	for rows.Next() {
+		var o Override
+		var from, to string
+		if err := rows.Scan(&o.AttemptID, &from, &to, &o.Reviewer, &o.Reason, &o.At); err != nil {
+			return nil, err
+		}
+		o.From, o.To = Verdict(from), Verdict(to)
+		out = append(out, o)
+	}
+	return out, rows.Err()
+}
+
+func (s *Store) attemptsOf(ctx context.Context, runID string) ([]Attempt, error) {
+	_, attempts, err := s.GetRun(ctx, runID)
+	return attempts, err
+}
+
+// ErrAttemptNotFound is returned when the run has no attempt with that id.
+var ErrAttemptNotFound = errors.New("aiagenttest: attempt not found")

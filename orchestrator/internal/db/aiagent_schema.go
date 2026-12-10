@@ -39,6 +39,28 @@ func EnsureAIAgentSchema(ctx context.Context, pool *pgxpool.Pool) error {
 			attempted_at    TIMESTAMPTZ NOT NULL,
 			PRIMARY KEY (run_id, attempt_id)
 		)`,
+		// Human verdict overrides (4.3). Append-only: the trigger rejects any update or delete, so a verdict change can
+		// only be made by adding a new row. Reviewer is the authenticated user, never a value from the request body.
+		`CREATE TABLE IF NOT EXISTS aiagent_overrides (
+			seq          BIGSERIAL PRIMARY KEY,
+			run_id       TEXT NOT NULL,
+			attempt_id   TEXT NOT NULL,
+			from_verdict TEXT NOT NULL,
+			to_verdict   TEXT NOT NULL,
+			reviewer     TEXT NOT NULL,
+			reason       TEXT NOT NULL,
+			overridden_at TIMESTAMPTZ NOT NULL,
+			created_at   TIMESTAMPTZ NOT NULL DEFAULT NOW()
+		)`,
+		`CREATE INDEX IF NOT EXISTS idx_aiagent_overrides_run ON aiagent_overrides (run_id, attempt_id)`,
+		`CREATE OR REPLACE FUNCTION aiagent_overrides_append_only() RETURNS trigger AS $$
+		BEGIN
+			RAISE EXCEPTION 'aiagent_overrides is append-only';
+		END;
+		$$ LANGUAGE plpgsql`,
+		`DROP TRIGGER IF EXISTS aiagent_overrides_no_change ON aiagent_overrides`,
+		`CREATE TRIGGER aiagent_overrides_no_change BEFORE UPDATE OR DELETE ON aiagent_overrides
+			FOR EACH ROW EXECUTE FUNCTION aiagent_overrides_append_only()`,
 	}
 	for _, s := range stmts {
 		if _, err := pool.Exec(ctx, s); err != nil {
