@@ -15,6 +15,11 @@ import (
 	"audspect/agent/dbprobe/fixtures"
 	_ "audspect/agent/dbprobe/mysql"    // registers the "mysql" adapter
 	_ "audspect/agent/dbprobe/postgres" // registers the "postgresql" adapter
+	// NoSQL corruption-simulation engines (docs/dbsim-nosql-madcat-plan.md).
+	// This blank import registers the adapter; it is not yet dispatched from
+	// this file's exec path (that wiring is a separate task once a second
+	// engine's adapter exists and the dispatch branch is worth writing once).
+	_ "audspect/agent/dbprobe/nosql/elasticsearch" // registers the "elasticsearch" adapter
 	"audspect/agent/protocol"
 )
 
