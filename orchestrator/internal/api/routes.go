@@ -723,6 +723,8 @@ func Mount(h *Handler, hub *ws.Hub, jwtSecret, agentSecret string, staticHandler
 		r.With(auth.RequirePermission(auth.CanAuthorizeAleef)).Post("/api/aleef/engagements", h.CreateAleefEngagement)
 		r.With(auth.RequirePermission(auth.CanRunAleef)).Post("/api/aleef/runs", h.StartAleefRun)
 		r.With(auth.RequirePermission(auth.CanRunAleef)).Post("/api/aleef/velocity-probes", h.StartAleefVelocityProbe)
+		r.With(auth.RequirePermission(auth.CanRunAleef)).Post("/api/aleef/agent-runs", h.StartAIAgentRun)
+		r.With(auth.RequirePermission(auth.CanViewAleef)).Get("/api/aleef/agent-runs/{runId}", h.GetAIAgentRun)
 		r.With(auth.RequirePermission(auth.CanViewAleef)).Get("/api/aleef/runs/{id}", h.GetAleefRun)
 		r.With(auth.RequirePermission(auth.CanRunAleef)).Post("/api/aleef/runs/{id}/stop", h.StopAleefRun)
 		r.With(auth.RequirePermission(auth.CanViewAleef)).Get("/api/aleef/findings", h.ListAleefFindings)
