@@ -779,6 +779,11 @@
     "detection": 0,
     "telemetry": 0
   },
+  "dbsim-nosql06-hdfs-corruption.yaml": {
+    "cleanup": 0,
+    "detection": 0,
+    "telemetry": 0
+  },
   "dcsync-replication-rights-audit.yaml": {
     "cleanup": 0,
     "detection": 0,

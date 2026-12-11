@@ -22,6 +22,7 @@ import (
 	_ "audspect/agent/dbprobe/nosql/cassandra"     // registers the "cassandra" adapter
 	_ "audspect/agent/dbprobe/nosql/couchdb"       // registers the "couchdb" adapter
 	_ "audspect/agent/dbprobe/nosql/elasticsearch" // registers the "elasticsearch" adapter
+	_ "audspect/agent/dbprobe/nosql/hdfs"          // registers the "hdfs" adapter
 	_ "audspect/agent/dbprobe/nosql/mongodb"       // registers the "mongodb" adapter
 	_ "audspect/agent/dbprobe/nosql/redis"         // registers the "redis" adapter
 	"audspect/agent/protocol"
