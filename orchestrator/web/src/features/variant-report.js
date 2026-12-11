@@ -166,12 +166,12 @@ export function loadVariantMatrix(btn, runId, techniqueId) {
   var card = btn.closest ? btn.closest('[data-matrix]') : null;
   var containerId = 'vmatrix-' + techniqueId.replace(/\./g, '-');
   var existing = document.getElementById(containerId);
-  if (existing) { existing.remove(); btn.textContent = '&#9783; View variant matrix'; return; }
+  if (existing) { existing.remove(); btn.textContent = '\u2637 View variant matrix'; return; }
 
   btn.textContent = 'Loading…';
   apicall('/api/scenarios/runs/' + encodeURIComponent(runId) + '/variant-coverage/' + encodeURIComponent(techniqueId))
     .then(function(data) {
-      btn.textContent = '&#9783; Hide variant matrix';
+      btn.textContent = '\u2637 Hide variant matrix';
       var rows = (data.rows || []);
       var VCOL = { blocked:'var(--success)', detected:'var(--warning)', logged:'#d29922', bypassed:'var(--danger)', error:'var(--muted)', skipped:'var(--muted)', vetoed:'var(--warning)' };
       var trs = rows.map(function(r) {
@@ -207,7 +207,7 @@ export function loadVariantMatrix(btn, runId, techniqueId) {
       btn.insertAdjacentHTML('afterend', html);
     })
     .catch(function() {
-      btn.textContent = '&#9783; View variant matrix';
+      btn.textContent = '\u2637 View variant matrix';
     });
 }
 

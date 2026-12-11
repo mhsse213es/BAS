@@ -6163,6 +6163,8 @@ func complianceShortName(id string) string {
 		return "NIST CSF"
 	case "PCI_DSS_V4":
 		return "PCI DSS v4"
+	case "SWIFT_CSCF_2027":
+		return "SWIFT CSCF"
 	}
 	return id
 }
