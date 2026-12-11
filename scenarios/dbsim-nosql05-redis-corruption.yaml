@@ -1,0 +1,117 @@
+id: dbsim-nosql05-redis-corruption
+product_line: dbsim
+name: Database Security Simulation NoSQL-05 - Redis Corruption Attempt
+description: >
+  Lab-only. A safe emulation of a MAD-CAT-style "Meow" data-corruption attack
+  against Redis, bounded to synthetic keys the agent creates and removes
+  itself; the real MAD-CAT tool is never executed. Step 1 takes a bounded
+  SCAN sample of the keyspace (never KEYS *), bucketed into key-namespace
+  prefixes (the text before the first ':') with a per-namespace key count,
+  plus the server's DBSIZE as context -- never individual key names or
+  values, since an individual Redis key name can itself embed an entity id
+  the way a database/collection/keyspace name on the other five engines
+  does not (nosql_enumerate_indices). Step 2 seeds a few throwaway keys
+  under a run-scoped prefix and, where Redis ACL (>=6.0) is enabled on the
+  target, a throwaway ACL user restricted to that one key pattern
+  (nosql_corrupt_attempt, db_fixture: container), then attempts a SET into
+  a different, named "protected" key prefix the throwaway user was never
+  granted. The result is graded from the permission outcome, exactly like
+  the relational DB-10 try_write_fixture: a denied write means the control
+  held; a successful write means the simulated corruption worked against
+  this target under that role. The throwaway keys and ACL user are removed
+  and their removal verified (by re-querying EXISTS and ACL USERS) before
+  the run completes; a cleanup failure is a safety incident, never a pass.
+
+  ATT&CK mapping: T1213 Data from Information Repositories (step 1,
+  discovery of accessible data stores) and T1565.001 Stored Data
+  Manipulation (step 2, the bounded corruption attempt).
+
+  Step 2 is classed bounded_synthetic because it seeds a throwaway container
+  for the run; it therefore needs a confirmed lab target, the scenario's
+  mutation approval and the agent-local lab-mutation allowance, and is
+  refused for client targets at the orchestrator (nosql.Authorize), at the
+  agent gate and at the adapter. If Redis ACL is unavailable or disabled on
+  the target, the agent has no mechanism to create a scoped throwaway
+  credential at all; step 2 then reports an error rather than running
+  under an unrestricted connection and inferring a pass from the absence of
+  controls. Audit evidence is structurally unsupported for this engine:
+  Redis has no built-in audit log, so CollectAudit always reports
+  unsupported, which correctly represents the product rather than a false
+  absence. Detection is decided by the orchestrator by correlating the
+  marker; an alert that cannot be tied to this run is reported as
+  unverifiable, never credited. This scenario names its target by id only;
+  host, port, identity, credential reference and mode come from the
+  server-side target registry (the same dbsim_targets registry the
+  relational probes use, widened to the six NoSQL engines).
+
+  Redis's INFO-reported run_id changes on every restart by design and
+  CLUSTER MYID only exists in cluster mode, so this target's identity uses
+  the same self-seeded marker pattern as MongoDB: a fixed key
+  (audspect:dbsim:identity) holds a value set atomically on first use (SET
+  ... NX GET) and read back unchanged on every later call, on this run or
+  any future one -- a permanent, bounded, clearly-namespaced fixture the
+  target carries for as long as it is registered, never touched by any
+  other probe, consistent with "never touch real data."
+
+  The protected_container parameter must name a pre-provisioned LAB
+  synthetic key prefix the operator sets up ahead of the run (never a
+  production key prefix or one holding real customer data) -- the same
+  "never touch real data" boundary the relational probes' required
+  fixtures enforce by construction; this probe enforces it only by the
+  parameter the operator supplies, so the target's lab environment must
+  never register a real key prefix under this name.
+
+  Not yet lab-verified against a real Redis cluster (docs/dbsim-nosql-
+  madcat-plan.md): the adapter is unit-tested against a fake driver
+  connection only. github.com/redis/go-redis/v9 (the client this adapter
+  uses; no cgo) has been confirmed to cross-compile cleanly for
+  linux/amd64, windows/amd64, darwin/amd64 and darwin/arm64 with
+  CGO_ENABLED=0, and under garble -literals, before this scenario was
+  written.
+author: Audspect Research
+executable: true
+tags:
+  - dbsim
+  - database
+  - nosql
+  - redis
+  - corruption
+  - lab-only
+  - mitre-attack
+mitre_phases:
+  - discovery
+  - impact
+
+steps:
+  - name: "NoSQL-05 Step 1: bounded keyspace sample by namespace (T1213)"
+    technique_id: T1213
+    executor: dbprobe
+    db_target: lab-redis
+    db_probe: nosql_enumerate_indices
+    risk: low
+    blast_radius: "one bounded SCAN sample (never KEYS *) bucketed into key-namespace prefixes with per-namespace counts, plus DBSIZE, against the target's own scope"
+    reversible: true
+    telemetry:
+      - "Redis: SCAN/DBSIZE calls by the lab probe account, if the deployment's own monitoring captures command-level activity"
+    detection:
+      - "SIEM: keyspace catalog enumeration by the lab probe account, a discovery signal"
+
+  - name: "NoSQL-05 Step 2: bounded corruption attempt under a throwaway single-pattern ACL user (T1565.001)"
+    technique_id: T1565.001
+    executor: dbprobe
+    db_target: lab-redis
+    db_probe: nosql_corrupt_attempt
+    db_fixture: container
+    db_params:
+      protected_container: lab-synthetic-protected
+    db_limits:
+      max_rows: 1
+      timeout_sec: 30
+      max_conns: 1
+    risk: medium
+    blast_radius: "one marker-tagged key SET attempt against a pre-provisioned LAB synthetic key prefix (never real customer data; see description), under a throwaway ACL user restricted to its own separate, run-created throwaway key pattern; the throwaway keys and ACL user are created and removed by the agent with verified cleanup; a denied write touches nothing, a succeeded write adds one marker key under the lab synthetic prefix only"
+    reversible: true
+    telemetry:
+      - "Redis: a denied (NOPERM) or succeeded SET by the throwaway ACL user against the protected key prefix, tagged with the per-dispatch marker, if the deployment's own monitoring captures it"
+    detection:
+      - "SIEM / Redis: a write attempt against a key pattern by an ACL user with no granted permission on it, a data-manipulation signal"
