@@ -30,7 +30,7 @@ func collectWithAttest(recs map[string]verification.Record, attErr error) (killc
 
 func TestCollectDetection_DetectedAttestationCarriesAlert(t *testing.T) {
 	ev, done, failed, err := collectWithAttest(map[string]verification.Record{
-		"exp-1": {Result: verification.ResultDetected, AlertID: "alert-3", Provider: "microsoft_sentinel"},
+		"exp-1": {Result: verification.ResultDetected, WorkflowState: verification.StateApproved, AlertID: "alert-3", Provider: "microsoft_sentinel"},
 	}, nil)
 	if err != nil || !done || failed {
 		t.Fatalf("done=%v failed=%v err=%v", done, failed, err)

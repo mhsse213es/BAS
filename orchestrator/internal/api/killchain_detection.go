@@ -44,6 +44,10 @@ type attestationReader interface {
 func detectionFromRecords(recs map[string]verification.Record) killchain.DetectionEvidence {
 	obs := make([]killchain.DetectionObservation, 0, len(recs))
 	for _, rec := range recs {
+		// A detection counts only once approved: it may be an unreviewed or rejected alert match.
+		if rec.Result == verification.ResultDetected && rec.WorkflowState != verification.StateApproved {
+			continue
+		}
 		obs = append(obs, observationFromRecord(rec))
 	}
 	return killchain.AggregateDetection(obs)
