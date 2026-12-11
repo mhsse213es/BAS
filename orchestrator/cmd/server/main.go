@@ -300,6 +300,9 @@ func main() {
 	if err := db.EnsureAgentGroupSchema(context.Background(), adminPool); err != nil {
 		log.Fatalf("[FATAL] agent group schema bootstrap: %v", err)
 	}
+	if err := db.EnsureAIAgentSchema(context.Background(), adminPool); err != nil {
+		log.Fatalf("[FATAL] ai agent schema: %v", err)
+	}
 	if err := db.EnsureAgentUninstallSchema(context.Background(), adminPool); err != nil {
 		log.Fatalf("[FATAL] agent uninstall schema bootstrap: %v", err)
 	}

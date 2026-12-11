@@ -28,6 +28,7 @@ import (
 	"time"
 
 	"github.com/audspect/bas/internal/dbsim"
+	"github.com/audspect/bas/internal/dbsim/nosql"
 	"github.com/audspect/bas/internal/scenario"
 )
 
@@ -130,25 +131,57 @@ func BuildSteps(ctx context.Context, sc *scenario.Scenario, opt Options) ([]scen
 		if !strings.EqualFold(st.Executor, scenario.ExecutorDBProbe) {
 			return nil, fmt.Errorf("dbbuild: step %d (%q): a dbsim scenario may contain only dbprobe steps", i+1, st.Name)
 		}
+		// Relational engines (postgresql/mysql) resolve through the dbsim
+		// registry exactly as before; the six NoSQL corruption-simulation
+		// engines (docs/dbsim-nosql-madcat-plan.md) resolve through the
+		// disjoint nosql registry in the else-branch below. Neither branch
+		// adds an engine conditional inside the other's probe semantics.
+		var (
+			probeID    = st.DBProbe
+			probeClass dbsim.ProbeClass
+		)
 		entry, ok := dbsim.LookupProbeEntry(st.DBProbe)
+		if ok {
+			if err := checkParams(probeID, entry.ParamSchema, st.DBParams); err != nil {
+				return nil, fmt.Errorf("dbbuild: step %d (%q): %w", i+1, st.Name, err)
+			}
+			if err := checkFixture(entry, st); err != nil {
+				return nil, fmt.Errorf("dbbuild: step %d (%q): %w", i+1, st.Name, err)
+			}
+		}
+		nentry, nok := nosql.ProbeRegistryEntry{}, false
 		if !ok {
-			return nil, fmt.Errorf("dbbuild: step %d (%q): unknown probe %q", i+1, st.Name, st.DBProbe)
-		}
-		if err := checkParams(entry, st.DBParams); err != nil {
-			return nil, fmt.Errorf("dbbuild: step %d (%q): %w", i+1, st.Name, err)
-		}
-		if err := checkFixture(entry, st); err != nil {
-			return nil, fmt.Errorf("dbbuild: step %d (%q): %w", i+1, st.Name, err)
+			nentry, nok = nosql.LookupProbeEntry(st.DBProbe)
+			if !nok {
+				return nil, fmt.Errorf("dbbuild: step %d (%q): unknown probe %q", i+1, st.Name, st.DBProbe)
+			}
+			if err := checkParams(probeID, nentry.ParamSchema, st.DBParams); err != nil {
+				return nil, fmt.Errorf("dbbuild: step %d (%q): %w", i+1, st.Name, err)
+			}
+			if err := checkContainer(nentry, st); err != nil {
+				return nil, fmt.Errorf("dbbuild: step %d (%q): %w", i+1, st.Name, err)
+			}
 		}
 		target, err := opt.Resolver.Resolve(ctx, st.DBTarget)
 		if err != nil {
 			return nil, fmt.Errorf("dbbuild: step %d (%q): resolve target %q: %w", i+1, st.Name, st.DBTarget, err)
 		}
-		if err := dbsim.Authorize(target, entry, dbsim.AuthInput{
-			ClientGate: opt.ClientGate, MutationApproved: opt.MutationApproved, Fixture: st.DBFixture != "",
-			RunExpiry: opt.RunExpiry, Now: now(),
-		}); err != nil {
-			return nil, fmt.Errorf("dbbuild: step %d (%q): %w", i+1, st.Name, err)
+		if ok {
+			probeClass = entry.Class
+			if err := dbsim.Authorize(target, entry, dbsim.AuthInput{
+				ClientGate: opt.ClientGate, MutationApproved: opt.MutationApproved, Fixture: st.DBFixture != "",
+				RunExpiry: opt.RunExpiry, Now: now(),
+			}); err != nil {
+				return nil, fmt.Errorf("dbbuild: step %d (%q): %w", i+1, st.Name, err)
+			}
+		} else {
+			probeClass = dbsim.ProbeClass(nentry.Class)
+			if err := nosql.Authorize(target, nentry, nosql.AuthInput{
+				ClientGate: opt.ClientGate, MutationApproved: opt.MutationApproved, Container: st.DBFixture != "",
+				RunExpiry: opt.RunExpiry, Now: now(),
+			}); err != nil {
+				return nil, fmt.Errorf("dbbuild: step %d (%q): %w", i+1, st.Name, err)
+			}
 		}
 		if target.SeedCredentialRef != "" && (!strings.HasPrefix(target.SeedCredentialRef, CredentialRefPrefix) || len(target.SeedCredentialRef) == len(CredentialRefPrefix)) {
 			return nil, fmt.Errorf("dbbuild: step %d (%q): target %q has a malformed seed credential reference", i+1, st.Name, target.ID)
@@ -168,7 +201,7 @@ func BuildSteps(ctx context.Context, sc *scenario.Scenario, opt Options) ([]scen
 			return nil, err
 		}
 		spec := dbsim.DBProbeSpec{
-			Engine: target.Engine, ProbeID: entry.ID, TargetID: target.ID,
+			Engine: target.Engine, ProbeID: probeID, TargetID: target.ID,
 			Host: target.Host, Port: target.Port, Database: target.Database, TLSMode: target.TLSMode,
 			ExpectedIdentity: target.ExpectedIdentity, CredentialRef: target.CredentialRef,
 			SeedCredentialRef: seedCredentialFor(st, target),
@@ -188,12 +221,12 @@ func BuildSteps(ctx context.Context, sc *scenario.Scenario, opt Options) ([]scen
 		steps = append(steps, scenario.ScenarioStep{
 			TaskID: taskID, TechniqueID: st.TechniqueID, Name: st.Name, Framework: "custom",
 			Executor:   scenario.ExecutorDBProbe,
-			Command:    entry.ID, // non-executable text: exactly the probe id
+			Command:    probeID, // non-executable text: exactly the probe id
 			TimeoutSec: limits.TimeoutSec + 10,
-			ActionKey:  ProbeActionKey(entry.Class),
+			ActionKey:  ProbeActionKey(probeClass),
 			DBProbe:    raw,
 		})
-		classes = append(classes, entry.Class)
+		classes = append(classes, probeClass)
 	}
 
 	scenario.AttachExecutionClassifications(steps)
@@ -249,18 +282,20 @@ func copyParams(p map[string]string) map[string]string {
 	return out
 }
 
-// checkParams enforces the registry's parameter schema: every param declared,
-// and values parse as their declared kind.
-func checkParams(e dbsim.ProbeRegistryEntry, params map[string]string) error {
+// checkParams enforces a probe's parameter schema: every param declared, and
+// values parse as their declared kind. Takes the schema as plain data (not a
+// dbsim.ProbeRegistryEntry) so it serves both the relational and the nosql
+// registry without either depending on the other's type.
+func checkParams(probeID string, schema map[string]string, params map[string]string) error {
 	keys := make([]string, 0, len(params))
 	for k := range params {
 		keys = append(keys, k)
 	}
 	sort.Strings(keys)
 	for _, k := range keys {
-		kind, ok := e.ParamSchema[k]
+		kind, ok := schema[k]
 		if !ok {
-			return fmt.Errorf("param %q not declared for probe %q", k, e.ID)
+			return fmt.Errorf("param %q not declared for probe %q", k, probeID)
 		}
 		v := params[k]
 		switch kind {
@@ -277,6 +312,24 @@ func checkParams(e dbsim.ProbeRegistryEntry, params map[string]string) error {
 				return fmt.Errorf("param %q must not be empty", k)
 			}
 		}
+	}
+	return nil
+}
+
+// checkContainer enforces a NoSQL probe's container rule: a probe that
+// requires a throwaway container (RequiredContainer, e.g. "index") must have
+// db_fixture naming exactly that kind, reusing the same YAML field the
+// relational fixture-aware probes use for "which synthetic object to seed"; a
+// probe with no RequiredContainer must not carry one.
+func checkContainer(e nosql.ProbeRegistryEntry, st scenario.Step) error {
+	if e.RequiredContainer == "" {
+		if st.DBFixture != "" {
+			return fmt.Errorf("probe %q does not use a container; db_fixture must be empty", e.ID)
+		}
+		return nil
+	}
+	if st.DBFixture != e.RequiredContainer {
+		return fmt.Errorf("probe %q requires db_fixture %q", e.ID, e.RequiredContainer)
 	}
 	return nil
 }
