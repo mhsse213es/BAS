@@ -1,0 +1,117 @@
+id: dbsim-nosql04-mongodb-corruption
+product_line: dbsim
+name: Database Security Simulation NoSQL-04 - MongoDB Corruption Attempt
+description: >
+  Lab-only. A safe emulation of a MAD-CAT-style "Meow" data-corruption attack
+  against MongoDB, bounded to synthetic objects the agent creates and
+  removes itself; the real MAD-CAT tool is never executed. Step 1 lists the
+  target's non-system databases only (names only, never collection
+  contents or document counts) (nosql_enumerate_indices). Step 2 seeds a
+  throwaway database and collection, a custom role granting find/insert/
+  update on that one collection only, and a throwaway login user holding
+  only that role (nosql_corrupt_attempt, db_fixture: container), then
+  attempts to insert one marker-tagged document into a different, named
+  "protected" collection the throwaway user was never granted. The result
+  is graded from the permission outcome, exactly like the relational DB-10
+  try_write_fixture: a denied write means the control held; a successful
+  write means the simulated corruption worked against this target under
+  that role. The throwaway database, role and user are removed and their
+  removal verified (by re-querying usersInfo, rolesInfo and the database
+  list) before the run completes; a cleanup failure is a safety incident,
+  never a pass.
+
+  ATT&CK mapping: T1213 Data from Information Repositories (step 1,
+  discovery of accessible data stores) and T1565.001 Stored Data
+  Manipulation (step 2, the bounded corruption attempt).
+
+  Step 2 is classed bounded_synthetic because it seeds a throwaway container
+  for the run; it therefore needs a confirmed lab target, the scenario's
+  mutation approval and the agent-local lab-mutation allowance, and is
+  refused for client targets at the orchestrator (nosql.Authorize), at the
+  agent gate and at the adapter. The agent never reports document contents,
+  only the permission outcome. Audit evidence is structurally unsupported
+  for this engine: MongoDB's audit log is an Enterprise/Atlas-only feature
+  with no universally queryable surface this agent can rely on across
+  arbitrary deployments, so CollectAudit always reports unsupported rather
+  than a false absence. Detection is decided by the orchestrator by
+  correlating the marker; an alert that cannot be tied to this run is
+  reported as unverifiable, never credited. This scenario names its target
+  by id only; host, port, identity, credential reference and mode come
+  from the server-side target registry (the same dbsim_targets registry
+  the relational probes use, widened to the six NoSQL engines).
+
+  MongoDB has no single catalog field guaranteed present and stable across
+  standalone/replica-set/sharded topologies without elevated privileges, so
+  this target's identity uses a self-seeded marker document instead: the
+  first-ever identity check against a never-before-registered target
+  creates one fixed, clearly-namespaced document ({_id:
+  "audspect-dbsim-identity"} in a dedicated _audspect_dbsim collection) and
+  that becomes the expected identity; every later run, on this scenario or
+  any other, reads the same document back and compares -- this is itself a
+  permanent, bounded, clearly-namespaced fixture the target carries for as
+  long as it is registered, never touched by any other probe, consistent
+  with "never touch real data."
+
+  The protected_container parameter must name a pre-provisioned LAB
+  synthetic database/collection the operator sets up ahead of the run
+  (never a production database or one holding real customer data) -- the
+  same "never touch real data" boundary the relational probes' required
+  fixtures enforce by construction; this probe enforces it only by the
+  parameter the operator supplies, so the target's lab environment must
+  never register a real database under this name.
+
+  Not yet lab-verified against a real MongoDB cluster (docs/dbsim-nosql-
+  madcat-plan.md): the adapter is unit-tested against a fake driver
+  connection only. go.mongodb.org/mongo-driver/v2 (the official pure-Go
+  MongoDB driver this adapter uses; no cgo) -- the heaviest new dependency
+  this plan flagged -- has been confirmed to cross-compile cleanly for
+  linux/amd64, windows/amd64, darwin/amd64 and darwin/arm64 with
+  CGO_ENABLED=0, and under garble -literals, before this scenario was
+  written.
+author: Audspect Research
+executable: true
+tags:
+  - dbsim
+  - database
+  - nosql
+  - mongodb
+  - corruption
+  - lab-only
+  - mitre-attack
+mitre_phases:
+  - discovery
+  - impact
+
+steps:
+  - name: "NoSQL-04 Step 1: enumerate non-system databases (T1213)"
+    technique_id: T1213
+    executor: dbprobe
+    db_target: lab-mongodb
+    db_probe: nosql_enumerate_indices
+    risk: low
+    blast_radius: "one read-only database-name listing (names only, never collection contents or document counts) against the target's own scope"
+    reversible: true
+    telemetry:
+      - "MongoDB: a listDatabases call by the lab probe account, if the deployment's own audit log captures catalog reads"
+    detection:
+      - "SIEM: database catalog enumeration by the lab probe account, a discovery signal"
+
+  - name: "NoSQL-04 Step 2: bounded corruption attempt under a throwaway single-collection role (T1565.001)"
+    technique_id: T1565.001
+    executor: dbprobe
+    db_target: lab-mongodb
+    db_probe: nosql_corrupt_attempt
+    db_fixture: container
+    db_params:
+      protected_container: lab-synthetic-protected
+    db_limits:
+      max_rows: 1
+      timeout_sec: 30
+      max_conns: 1
+    risk: medium
+    blast_radius: "one marker-tagged document insert attempt against a pre-provisioned LAB synthetic database/collection (never real customer data; see description), under a throwaway login user holding only a custom role scoped to its own separate, run-created throwaway collection; the throwaway database, role and user are created and removed by the agent with verified cleanup; a denied write touches nothing, a succeeded write adds one marker document to the lab synthetic collection only"
+    reversible: true
+    telemetry:
+      - "MongoDB: a denied or succeeded insert by the throwaway user against the protected collection, tagged with the per-dispatch marker, if the deployment's own audit log captures it"
+    detection:
+      - "SIEM / MongoDB: a write attempt against a collection by a user with no granted role on it, a data-manipulation signal"

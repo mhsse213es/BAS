@@ -54,7 +54,7 @@ var probeRegistry = map[string]ProbeRegistryEntry{
 	// within the target's own scope. LabOnly pending a client-mode review
 	// (plan §6 Phase 1), even though the read itself is read-only.
 	ProbeEnumerateIndices: {
-		ID: ProbeEnumerateIndices, Class: ClassReadOnly, Engines: []string{"elasticsearch", "couchdb", "cassandra"},
+		ID: ProbeEnumerateIndices, Class: ClassReadOnly, Engines: []string{"elasticsearch", "couchdb", "cassandra", "mongodb"},
 		ParamSchema: map[string]string{}, LabOnly: true,
 	},
 	// Corruption attempt: seeds a throwaway container (and whatever
@@ -64,7 +64,7 @@ var probeRegistry = map[string]ProbeRegistryEntry{
 	// control held; succeeded = the simulated corruption worked), same
 	// doctrine as the relational DB-10 try_write_fixture.
 	ProbeCorruptAttempt: {
-		ID: ProbeCorruptAttempt, Class: ClassBoundedSynthetic, Engines: []string{"elasticsearch", "couchdb", "cassandra"},
+		ID: ProbeCorruptAttempt, Class: ClassBoundedSynthetic, Engines: []string{"elasticsearch", "couchdb", "cassandra", "mongodb"},
 		ParamSchema:       map[string]string{ProtectedContainerParam: "string"},
 		RequiredContainer: ContainerKindDefault, LabOnly: true,
 	},
