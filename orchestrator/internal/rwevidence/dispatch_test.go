@@ -368,3 +368,29 @@ func TestClassify_VetoedStepIsNeverTreatedAsAGenuineAttempt(t *testing.T) {
 		t.Fatalf("specificReason = %q, want vetoed_by_policy", specificReason)
 	}
 }
+
+// An alert that cannot be tied to the attempt is neither a pass nor a fail, and still counts against the pass rate.
+func TestEvaluateStep_UnattributedDetectionIsInsufficientEvidence(t *testing.T) {
+	in := StepInput{
+		RunID: "r1", Action: "aaa11111", TechniqueID: "T1490", StepName: "VSS Shadow Copy Deletion via WMI",
+		CheckResult: "fail", Details: "FAIL: deleted 1 shadow copy, control did not intervene",
+	}
+	k := recoveryKey(AttemptKey{RunID: "r1", TechniqueID: "T1490", Action: "aaa11111"})
+	results := EvaluateStep(in, StepDependencies{
+		Prevention:     ProviderPrevention{Provider: &controlval.FakeProvider{}},
+		Recovery:       &FakeRecoveryObserver{},
+		Containment:    &FakeContainmentObserver{},
+		Detection:      &FakeDetectionLookup{Reason: map[string]string{k: "1 alert matched"}, Err: map[string]error{k: ErrDetectionUnattributed}},
+		DataProtection: &FakeDataProtectionLookup{},
+	})
+	for _, r := range results {
+		if r.Capability != CapabilityDetection {
+			continue
+		}
+		if r.Verdict != controlval.VerdictSkipped || r.SkipReason != controlval.SkipInsufficientEvidence || r.Reason != "1 alert matched" {
+			t.Fatalf("detection = %+v, want SKIPPED/insufficient_evidence with the lookup's reason", r)
+		}
+		return
+	}
+	t.Fatal("no detection result")
+}

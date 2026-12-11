@@ -1,6 +1,7 @@
 package rwdetect
 
 import (
+	"strings"
 	"testing"
 	"time"
 
@@ -59,7 +60,7 @@ func TestDetectionLookupResultFor_DetectedSingleAlert(t *testing.T) {
 func TestDetectionLookupResultFor_DetectedMultipleAlerts(t *testing.T) {
 	result := detectverify.VerifyResult{
 		Verdict:    detectverify.VerdictDetected,
-		Confidence: detectverify.ConfidenceMedium,
+		Confidence: detectverify.ConfidenceHigh,
 		MatchedAlerts: []detectverify.MatchedAlert{
 			{AlertID: "a1"}, {AlertID: "a2"},
 		},
@@ -68,8 +69,23 @@ func TestDetectionLookupResultFor_DetectedMultipleAlerts(t *testing.T) {
 	if !tested || !verified {
 		t.Fatalf("tested=%v verified=%v, want true/true", tested, verified)
 	}
-	if reason != "2 alerts matched, confidence=medium" {
+	if reason != "2 alerts matched, confidence=high" {
 		t.Fatalf("reason = %q, want plural wording for 2 alerts", reason)
+	}
+}
+
+// A medium match is an alert on the host that is not tagged with the technique: it does not verify detection.
+func TestDetectionLookupResultFor_MediumConfidenceDoesNotVerify(t *testing.T) {
+	tested, verified, reason := DetectionLookupResultFor(detectverify.VerifyResult{
+		Verdict:       detectverify.VerdictDetected,
+		Confidence:    detectverify.ConfidenceMedium,
+		MatchedAlerts: []detectverify.MatchedAlert{{AlertID: "a1"}},
+	})
+	if !tested || verified {
+		t.Fatalf("tested=%v verified=%v, want true/false", tested, verified)
+	}
+	if !strings.Contains(reason, "1 alert") || !strings.Contains(reason, "not tagged with the technique") {
+		t.Fatalf("reason = %q, want the alert count and why it does not count", reason)
 	}
 }
 

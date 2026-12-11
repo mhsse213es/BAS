@@ -107,5 +107,8 @@ func (l *ConnectorLookup) LookupDetection(ctx context.Context, key rwevidence.At
 		base, ac.HostName, ac.HostIP, exec.Format(time.RFC3339),
 		windowStart.Format(time.RFC3339), windowEnd.Format(time.RFC3339),
 		l.Window.Before, l.Window.After)
+	if result.Verdict == detectverify.VerdictDetected && result.Confidence == detectverify.ConfidenceMedium {
+		return tested, false, reason, rwevidence.ErrDetectionUnattributed
+	}
 	return tested, verified, reason, nil
 }
