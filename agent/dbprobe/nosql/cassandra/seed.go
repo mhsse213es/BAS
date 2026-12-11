@@ -26,8 +26,8 @@ func (a *Adapter) SeedContainer(ctx context.Context, c nosql.Container) error {
 	}
 	user := userFor(c.Name)
 	role := quoteIdent(user)
-	createRole := fmt.Sprintf(`CREATE ROLE %s WITH PASSWORD = ? AND LOGIN = true`, role)
-	if err := a.conn.Exec(ctx, createRole, pass); err != nil {
+	createRole := fmt.Sprintf(`CREATE ROLE %s WITH PASSWORD = %s AND LOGIN = true`, role, quoteLiteral(pass))
+	if err := a.conn.Exec(ctx, createRole); err != nil {
 		return fmt.Errorf("cassandra: seed: create role %q: %w", user, err)
 	}
 

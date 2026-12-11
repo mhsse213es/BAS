@@ -32,7 +32,10 @@ function el(id) { return document.getElementById(id); }
 function put(id, html) { var e = el(id); if (e) e.innerHTML = html; }
 function targetById(id) { return (S.targets || []).filter(function(t) { return t.id === id; })[0] || null; }
 function targetName(id) { var t = targetById(id); return t ? (t.displayName || t.id) : (id || '—'); }
-function selectedIds() { return M.CATALOG.map(function(c) { return c.id; }).filter(function(id) { return S.selected[id]; }); }
+function selectedIds() {
+  var t = targetById(S.targetId);
+  return M.catalogFor(t && t.engine).map(function(c) { return c.id; }).filter(function(id) { return S.selected[id]; });
+}
 
 // load: the parsed body, or a tagged failure when the request itself failed (network, 401 handled by apicall).
 function load(path) { return apicall(path).then(function(r) { return r; }, function() { return { __fail: { kind: 'error' } }; }); }
@@ -127,7 +130,7 @@ function paintStartState() {
   var b = el('dbs-start-btn');
   if (b) { b.disabled = !!why || !!S.busy.start; b.textContent = S.busy.start ? 'Starting…' : 'Start run' + (n ? ' · ' + n + ' scenario' + (n === 1 ? '' : 's') : ''); }
   var w = el('dbs-start-why'); if (w) w.textContent = S.busy.start ? '' : why;
-  var c = el('dbs-selcount'); if (c) c.textContent = n + ' of ' + M.CATALOG.length + ' selected';
+  var c = el('dbs-selcount'); if (c) c.textContent = n + ' of ' + M.catalogFor(t && t.engine).length + ' selected';
 }
 function targetFacts(t) {
   if (!t) return '';
@@ -148,7 +151,7 @@ function paintStart() {
   var opts = '<option value="">Choose a target…</option>' + S.targets.map(function(tg) {
     return '<option value="' + x(tg.id) + '"' + (tg.id === S.targetId ? ' selected' : '') + '>' + x(tg.displayName || tg.id) + ' — ' + x(tg.mode === 'client' ? (M.canManage(ROLE) ? 'client, read-only' : 'client, admin only') : 'lab') + '</option>';
   }).join('');
-  var tiles = M.CATALOG.map(function(c) {
+  var tiles = M.catalogFor(t && t.engine).map(function(c) {
     return '<label class="dbs-tile' + (S.selected[c.id] ? ' on' : '') + '"><input type="checkbox"' + (S.selected[c.id] ? ' checked' : '') + on('change', 'dbsimToggleScenario', c.id) + '>' +
       '<span class="dbs-code">' + x(c.code) + '</span><span class="dbs-tile-n">' + x(c.name) + '</span></label>';
   }).join('');
@@ -175,13 +178,18 @@ export function dbsimToggleScenario(id, elx) {
   paintStartState();
 }
 export function dbsimSelectAll(which) {
+  var t = targetById(S.targetId);
   S.selected = {};
-  if (which === 'all') M.CATALOG.forEach(function(c) { S.selected[c.id] = true; });
+  if (which === 'all') M.catalogFor(t && t.engine).forEach(function(c) { S.selected[c.id] = true; });
   paintStart();
 }
 export function dbsimChooseTarget(elx) {
   S.targetId = elx ? elx.value : '';
   S.labConfirm = '';
+  // A scenario selected for the previous target's engine may not apply to this one: never leave it checked, silently
+  // excluded from both the count and the run.
+  var t = targetById(S.targetId), ids = M.catalogFor(t && t.engine).map(function(c) { return c.id; });
+  for (var id in S.selected) if (ids.indexOf(id) === -1) delete S.selected[id];
   paintStart();
 }
 // Typing only updates the Start button: a repaint would steal the focus from the box being typed in.
@@ -325,17 +333,23 @@ function syncRegMode() {
     ? 'Lab: full tests that can create and clean up test data. Each run needs the target id typed to confirm.'
     : 'Client: read-only checks against a customer database, only while client read-only mode is on and after a recent passed identity check.';
 }
+function syncRegEngine() {
+  var eng = el('dbsim-engine'), e = eng ? eng.value : 'postgresql';
+  var ei = el('dbsim-expected-i'); if (ei) ei.textContent = M.expectedIdentityHint(e);
+  var dl = el('dbsim-database-lbl'); if (dl) dl.textContent = 'Database' + (M.NOSQL_ENGINES.indexOf(e) !== -1 ? ' (not used by this engine)' : '');
+}
 export function dbsimOpenRegister() {
   ['dbsim-id', 'dbsim-name', 'dbsim-host', 'dbsim-port', 'dbsim-database', 'dbsim-cred', 'dbsim-agent', 'dbsim-expected'].forEach(function(id) { var e = el(id); if (e) e.value = ''; });
   var eng = el('dbsim-engine'); if (eng) eng.value = 'postgresql';
   var md = el('dbsim-mode'); if (md) md.value = 'lab';
   var lc = el('dbsim-lab-confirmed'); if (lc) lc.checked = false;
-  regErr([]); syncRegMode();
+  regErr([]); syncRegMode(); syncRegEngine();
   var o = el('dbsim-register-overlay'); if (o) o.classList.add('open');
   setTimeout(function() { var n = el('dbsim-name'); if (n) n.focus({ preventScroll: true }); }, 60);
 }
 export function dbsimCloseRegister() { var o = el('dbsim-register-overlay'); if (o) o.classList.remove('open'); }
 export function dbsimRegisterMode() { syncRegMode(); }
+export function dbsimRegisterEngine() { syncRegEngine(); }
 
 export function dbsimRegister() {
   if (S.busy.register) return;

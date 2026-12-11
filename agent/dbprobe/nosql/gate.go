@@ -46,7 +46,12 @@ func CheckSpec(spec protocol.DBProbeSpec, def ProbeDef, observedIdentity, expect
 	if (real.RequiredContainer != "" || real.LabOnly) && spec.Mode != dbprobe.ModeLab {
 		return fmt.Errorf("nosql: gate: %s mode refuses container-aware probe %q (lab only)", spec.Mode, spec.ProbeID)
 	}
-	mutates := class != ClassReadOnly || spec.FixtureID != "" || real.LabOnly
+	// LabOnly alone never implies mutation -- it only means "refused outside
+	// lab mode" (enforced above); a read-only, non-container probe that
+	// happens to be LabOnly (e.g. nosql_enumerate_indices, pending a
+	// client-mode review) must stay runnable in lab mode without
+	// LabMutationAllowed.
+	mutates := class != ClassReadOnly || spec.FixtureID != ""
 	switch spec.Mode {
 	case dbprobe.ModeLab:
 		if mutates && !p.LabMutationAllowed {

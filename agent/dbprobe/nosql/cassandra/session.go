@@ -6,12 +6,13 @@ package cassandra
 import (
 	"context"
 	"crypto/rand"
-	"crypto/tls"
 	"encoding/hex"
 	"fmt"
 	"strings"
 
 	"github.com/gocql/gocql"
+
+	"audspect/agent/dbprobe/nosql"
 )
 
 // cqlIter abstracts *gocql.Iter so tests can substitute a fake without a
@@ -62,9 +63,13 @@ func dialGocql(host string, port int, tlsMode, user, pass string) (cqlConn, erro
 	cluster.Port = port
 	cluster.Authenticator = gocql.PasswordAuthenticator{Username: user, Password: pass}
 	if tlsMode != "disable" {
+		tlsCfg, err := nosql.TLSConfig(tlsMode)
+		if err != nil {
+			return nil, err
+		}
 		cluster.SslOpts = &gocql.SslOptions{
-			Config:                 &tls.Config{InsecureSkipVerify: tlsMode != "verify-full"},
-			EnableHostVerification: tlsMode == "verify-full",
+			Config:                 tlsCfg,
+			EnableHostVerification: !tlsCfg.InsecureSkipVerify,
 		}
 	}
 	session, err := cluster.CreateSession()
@@ -89,4 +94,15 @@ func randomPassword() (string, error) {
 // and role names use, which an unquoted CQL identifier cannot.
 func quoteIdent(name string) string {
 	return `"` + strings.ReplaceAll(name, `"`, `""`) + `"`
+}
+
+// quoteLiteral produces a CQL single-quoted string literal. Used instead of
+// a '?' bind marker for CREATE ROLE's WITH PASSWORD value: unlike DML,
+// Cassandra's support for preparing DDL/role-management statements has had
+// version-dependent gaps (CASSANDRA-6471), and this project never relies on
+// an unverified assumption when a documented-safe alternative exists -- CQL
+// has always accepted a literal string there (the form every CQL reference
+// shows).
+func quoteLiteral(s string) string {
+	return `'` + strings.ReplaceAll(s, `'`, `''`) + `'`
 }

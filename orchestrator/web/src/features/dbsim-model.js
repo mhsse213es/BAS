@@ -1,25 +1,40 @@
 // Pure helpers for the Database Security (dbsim) page. No DOM, no network.
 
-// CATALOG mirrors the shipped scenarios in internal/dbsim/expectations.go. There is no server-side scenario list for
-// this product, so it is kept here. code is the short id the reports use; name the readable control.
+// CATALOG mirrors the shipped scenarios in internal/dbsim/expectations.go plus the six NoSQL corruption-simulation
+// scenarios (scenarios/dbsim-nosql0*-*-corruption.yaml, docs/dbsim-nosql-madcat-plan.md). There is no server-side
+// scenario list for this product, so it is kept here. code is the short id the reports use; name the readable
+// control; engines are the target engines a scenario applies to (DB-01..DB-11 run on either relational engine; each
+// NoSQL scenario is specific to its one engine, since the probes and fixtures underneath it are engine-specific).
 export var CATALOG = [
-  { id: 'dbsim-db01-auth-policy', code: 'DB-01', name: 'Authentication policy' },
-  { id: 'dbsim-db02-excessive-grants', code: 'DB-02', name: 'Excessive grants' },
-  { id: 'dbsim-db03-unauthorized-access', code: 'DB-03', name: 'Unauthorized access' },
-  { id: 'dbsim-db04-audit-coverage', code: 'DB-04', name: 'Audit coverage' },
-  { id: 'dbsim-db05-suspicious-read', code: 'DB-05', name: 'Suspicious read' },
-  { id: 'dbsim-db06-account-revocation', code: 'DB-06', name: 'Account revocation' },
-  { id: 'dbsim-db07-sensitive-classification', code: 'DB-07', name: 'Sensitive classification' },
-  { id: 'dbsim-db08-audit-tamper-resistance', code: 'DB-08', name: 'Audit tamper resistance' },
-  { id: 'dbsim-db09-bounded-bulk-read', code: 'DB-09', name: 'Bounded bulk read' },
-  { id: 'dbsim-db10-write-delete-prevention', code: 'DB-10', name: 'Write and delete prevention' },
-  { id: 'dbsim-db11-backup-export-permissions', code: 'DB-11', name: 'Backup and export permissions' },
+  { id: 'dbsim-db01-auth-policy', code: 'DB-01', name: 'Authentication policy', engines: ['postgresql', 'mysql'] },
+  { id: 'dbsim-db02-excessive-grants', code: 'DB-02', name: 'Excessive grants', engines: ['postgresql', 'mysql'] },
+  { id: 'dbsim-db03-unauthorized-access', code: 'DB-03', name: 'Unauthorized access', engines: ['postgresql', 'mysql'] },
+  { id: 'dbsim-db04-audit-coverage', code: 'DB-04', name: 'Audit coverage', engines: ['postgresql', 'mysql'] },
+  { id: 'dbsim-db05-suspicious-read', code: 'DB-05', name: 'Suspicious read', engines: ['postgresql', 'mysql'] },
+  { id: 'dbsim-db06-account-revocation', code: 'DB-06', name: 'Account revocation', engines: ['postgresql', 'mysql'] },
+  { id: 'dbsim-db07-sensitive-classification', code: 'DB-07', name: 'Sensitive classification', engines: ['postgresql', 'mysql'] },
+  { id: 'dbsim-db08-audit-tamper-resistance', code: 'DB-08', name: 'Audit tamper resistance', engines: ['postgresql', 'mysql'] },
+  { id: 'dbsim-db09-bounded-bulk-read', code: 'DB-09', name: 'Bounded bulk read', engines: ['postgresql', 'mysql'] },
+  { id: 'dbsim-db10-write-delete-prevention', code: 'DB-10', name: 'Write and delete prevention', engines: ['postgresql', 'mysql'] },
+  { id: 'dbsim-db11-backup-export-permissions', code: 'DB-11', name: 'Backup and export permissions', engines: ['postgresql', 'mysql'] },
+  { id: 'dbsim-nosql01-elasticsearch-corruption', code: 'NoSQL-01', name: 'Elasticsearch corruption attempt', engines: ['elasticsearch'] },
+  { id: 'dbsim-nosql02-couchdb-corruption', code: 'NoSQL-02', name: 'CouchDB corruption attempt', engines: ['couchdb'] },
+  { id: 'dbsim-nosql03-cassandra-corruption', code: 'NoSQL-03', name: 'Cassandra corruption attempt', engines: ['cassandra'] },
+  { id: 'dbsim-nosql04-mongodb-corruption', code: 'NoSQL-04', name: 'MongoDB corruption attempt', engines: ['mongodb'] },
+  { id: 'dbsim-nosql05-redis-corruption', code: 'NoSQL-05', name: 'Redis corruption attempt', engines: ['redis'] },
+  { id: 'dbsim-nosql06-hdfs-corruption', code: 'NoSQL-06', name: 'HDFS corruption attempt', engines: ['hdfs'] },
 ];
 
 // scenarioOf: the catalog entry for an id; an unknown id is shown as itself, never hidden.
 export function scenarioOf(id) {
   for (var i = 0; i < CATALOG.length; i++) if (CATALOG[i].id === id) return CATALOG[i];
   return { id: String(id || ''), code: '', name: String(id || '—') };
+}
+
+// catalogFor: the scenarios runnable against engine. Every scenario before a target is chosen (engine falsy), so
+// the tile list is never empty while picking a target.
+export function catalogFor(engine) {
+  return CATALOG.filter(function(c) { return !engine || c.engines.indexOf(engine) !== -1; });
 }
 
 // Statuses after which a job no longer changes.
@@ -63,7 +78,24 @@ export function targetWhere(t) {
   t = t || {};
   return String(t.host || '') + (t.port ? ':' + t.port : '') + (t.database ? ' / ' + t.database : '');
 }
-export function engineLabel(e) { return e === 'postgresql' ? 'PostgreSQL' : e === 'mysql' ? 'MySQL' : String(e || '—'); }
+var ENGINE_LABELS = {
+  postgresql: 'PostgreSQL', mysql: 'MySQL', elasticsearch: 'Elasticsearch', couchdb: 'CouchDB',
+  cassandra: 'Cassandra', mongodb: 'MongoDB', redis: 'Redis', hdfs: 'HDFS',
+};
+export function engineLabel(e) { return ENGINE_LABELS[e] || String(e || '—'); }
+
+// NOSQL_ENGINES: the six corruption-simulation engines, as opposed to the two relational ones. Database has no
+// meaning for any of them (agent/exec_dbprobe_nosql.go never reads a database name), unlike PostgreSQL/MySQL.
+export var NOSQL_ENGINES = ['elasticsearch', 'couchdb', 'cassandra', 'mongodb', 'redis', 'hdfs'];
+
+// expectedIdentityHint: what the Expected identity field means for engine, shown next to its label so the operator
+// is never told the wrong format while filling in the form.
+export function expectedIdentityHint(engine) {
+  if (engine === 'postgresql') return '(PostgreSQL system_identifier)';
+  if (engine === 'mysql') return '(MySQL server_uuid)';
+  if (NOSQL_ENGINES.indexOf(engine) !== -1) return '(' + engineLabel(engine) + "'s stable cluster/node identity, or a self-seeded identity marker; see the scenario's documentation)";
+  return '';
+}
 
 // heroStats: target and run figures for the page header.
 export function heroStats(targets, runs) {
@@ -82,14 +114,17 @@ export function heroStats(targets, runs) {
 export function pct(a, b) { a = Number(a) || 0; b = Number(b) || 0; return b > 0 ? Math.round(a / b * 100) : null; }
 
 // registerProblems: what is missing or wrong in the register form, in field order; empty when it can be sent.
+// Database is required only for the relational engines: the server never reads a database name for any NoSQL
+// engine (agent/exec_dbprobe_nosql.go), so the field is meaningless there and must not block registration.
 export var REGISTER_FIELDS = [
-  ['id', 'Target ID'], ['displayName', 'Display name'], ['host', 'Host'], ['port', 'Port'], ['database', 'Database'],
+  ['id', 'Target ID'], ['displayName', 'Display name'], ['host', 'Host'], ['port', 'Port'],
   ['credentialRef', 'Credential reference'], ['agentId', 'Agent ID'], ['expectedIdentity', 'Expected identity'],
 ];
 export function registerProblems(b) {
   b = b || {};
   var out = [];
   REGISTER_FIELDS.forEach(function(f) { if (!String(b[f[0]] == null ? '' : b[f[0]]).trim()) out.push(f[1] + ' is required'); });
+  if (NOSQL_ENGINES.indexOf(b.engine) === -1 && !String(b.database == null ? '' : b.database).trim()) out.push('Database is required');
   // The same shapes the server enforces (internal/dbsim/targetreg.go), so the form says what is wrong before sending.
   var s = function(k) { return String(b[k] == null ? '' : b[k]).trim(); };
   if (s('id') && !/^[a-z0-9][a-z0-9._-]{0,62}$/.test(s('id'))) out.push('Target ID: up to 63 lower-case letters, digits, dot, underscore or dash, starting with a letter or digit');

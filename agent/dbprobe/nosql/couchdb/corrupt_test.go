@@ -62,6 +62,36 @@ func TestAttemptCorruption_RefusesWithoutThrowawayCredential(t *testing.T) {
 	}
 }
 
+func TestAttemptCorruption_RejectsPathChangingContainerName(t *testing.T) {
+	ft := newFakeTransport()
+	// If this were concatenated unescaped, "../_users" could redirect the
+	// write to a different resource entirely.
+	ft.on("POST", "/_users", 201, `{"ok":true}`)
+	a := newTestAdapter(ft)
+	a.runUser, a.runPass = "throwaway-user", "throwaway-pass"
+
+	if _, err := a.AttemptCorruption(context.Background(), "../_users", "bas-dbsim:run1"); err == nil {
+		t.Fatal("expected an error for a protected_container value containing '/'")
+	}
+	if len(ft.requests) != 0 {
+		t.Fatalf("expected no request to be sent, got %d", len(ft.requests))
+	}
+}
+
+func TestAttemptCorruption_RejectsSystemDatabaseName(t *testing.T) {
+	ft := newFakeTransport()
+	ft.on("POST", "/_users", 201, `{"ok":true}`)
+	a := newTestAdapter(ft)
+	a.runUser, a.runPass = "throwaway-user", "throwaway-pass"
+
+	if _, err := a.AttemptCorruption(context.Background(), "_users", "bas-dbsim:run1"); err == nil {
+		t.Fatal("expected an error for a protected_container value naming a reserved system database")
+	}
+	if len(ft.requests) != 0 {
+		t.Fatalf("expected no request to be sent, got %d", len(ft.requests))
+	}
+}
+
 func TestAttemptCorruption_UsesThrowawayCredentialNotAdmin(t *testing.T) {
 	ft := newFakeTransport()
 	ft.on("POST", "/protected-db", 201, `{"ok":true}`)

@@ -2,11 +2,29 @@ package mongodb
 
 import (
 	"context"
+	"errors"
 	"fmt"
 
 	"audspect/agent/dbprobe/nosql"
 	"go.mongodb.org/mongo-driver/v2/bson"
+	"go.mongodb.org/mongo-driver/v2/mongo"
 )
+
+// MongoDB server error codes (https://www.mongodb.com/docs/manual/reference/error-codes/)
+// for an already-removed object -- not a failure on a retried cleanup, the
+// same "drop ... if exists" idempotency Cassandra's DROP ROLE/KEYSPACE IF
+// EXISTS gets for free.
+const (
+	mongoErrUserNotFound = 11
+	mongoErrRoleNotFound = 31
+)
+
+// mongoErrCode reports whether err is (or wraps) a mongo.CommandError with
+// the given server error code.
+func mongoErrCode(err error, code int32) bool {
+	var ce mongo.CommandError
+	return errors.As(err, &ce) && ce.Code == code
+}
 
 func (a *Adapter) SeedContainer(ctx context.Context, c nosql.Container) error {
 	// A write implicitly creates the throwaway database and collection; Mongo
@@ -54,7 +72,7 @@ func (a *Adapter) CleanupContainer(ctx context.Context, c nosql.Container) (nosq
 	user := userFor(c.Name)
 	role := roleFor(c.Name)
 
-	if err := a.conn.RunCommand(ctx, c.Name, bson.D{{Key: "dropUser", Value: user}}, nil); err != nil {
+	if err := a.conn.RunCommand(ctx, c.Name, bson.D{{Key: "dropUser", Value: user}}, nil); err != nil && !mongoErrCode(err, mongoErrUserNotFound) {
 		res.Residual = append(res.Residual, "user:"+user)
 		res.Error = err.Error()
 	} else if still, verr := a.userExists(ctx, c.Name, user); verr != nil {
@@ -66,7 +84,7 @@ func (a *Adapter) CleanupContainer(ctx context.Context, c nosql.Container) (nosq
 		res.Removed = append(res.Removed, "user:"+user)
 	}
 
-	if err := a.conn.RunCommand(ctx, c.Name, bson.D{{Key: "dropRole", Value: role}}, nil); err != nil {
+	if err := a.conn.RunCommand(ctx, c.Name, bson.D{{Key: "dropRole", Value: role}}, nil); err != nil && !mongoErrCode(err, mongoErrRoleNotFound) {
 		res.Residual = append(res.Residual, "role:"+role)
 		res.Error = err.Error()
 	} else if still, verr := a.roleExists(ctx, c.Name, role); verr != nil {

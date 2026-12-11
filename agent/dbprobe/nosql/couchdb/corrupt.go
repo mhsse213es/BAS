@@ -3,7 +3,29 @@ package couchdb
 import (
 	"context"
 	"fmt"
+	"net/url"
+	"strings"
 )
+
+// validProtectedContainerName rejects anything that could make the request
+// path address a different resource than the single operator-provisioned
+// LAB database protected_container is supposed to name: a "/" changes which
+// path segment the request hits (CouchDB database names may legally contain
+// one, but this probe never needs that), and a "_" prefix is CouchDB's
+// reserved-system-database namespace (_users, _replicator, ...), which this
+// probe must never touch.
+func validProtectedContainerName(name string) error {
+	if name == "" {
+		return fmt.Errorf("couchdb: protected_container is empty")
+	}
+	if strings.Contains(name, "/") {
+		return fmt.Errorf("couchdb: protected_container %q must not contain '/'", name)
+	}
+	if strings.HasPrefix(name, "_") {
+		return fmt.Errorf("couchdb: protected_container %q must not name a reserved system database", name)
+	}
+	return nil
+}
 
 // AttemptCorruption tries to write one marker-tagged document into
 // containerName (the pre-existing "protected" database the run's throwaway
@@ -20,8 +42,11 @@ func (a *Adapter) AttemptCorruption(ctx context.Context, containerName, marker s
 	if a.runUser == "" {
 		return false, fmt.Errorf("couchdb: no throwaway run credential: SeedContainer must run before AttemptCorruption")
 	}
+	if err := validProtectedContainerName(containerName); err != nil {
+		return false, err
+	}
 	body := map[string]string{"corruption_marker": marker + "-CORRUPT"}
-	status, respBody, err := a.doRequest(ctx, "POST", "/"+containerName, a.runUser, a.runPass, body)
+	status, respBody, err := a.doRequest(ctx, "POST", "/"+url.PathEscape(containerName), a.runUser, a.runPass, body)
 	if err != nil {
 		return false, err
 	}

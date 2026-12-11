@@ -30,6 +30,22 @@ func TestAuthorize_ReadOnlyLabNeedsNoApproval(t *testing.T) {
 	}
 }
 
+func TestAuthorize_LabOnlyReadOnlyNeedsNoApproval(t *testing.T) {
+	// nosql_enumerate_indices is ClassReadOnly but LabOnly=true (refused for
+	// client targets, pending a client-mode review); LabOnly alone must
+	// never require mutation approval for an otherwise read-only probe.
+	probeRegistry["fake_labonly_read"] = ProbeRegistryEntry{ID: "fake_labonly_read", Class: ClassReadOnly, Engines: []string{"elasticsearch"}, LabOnly: true}
+	defer delete(probeRegistry, "fake_labonly_read")
+
+	in := validInput()
+	in.MutationApproved = false
+	tgt := validTarget()
+	tgt.LabConfirmed = false
+	if err := Authorize(tgt, probeRegistry["fake_labonly_read"], in); err != nil {
+		t.Fatalf("unexpected error for a LabOnly read-only probe without mutation approval or a confirmed lab target: %v", err)
+	}
+}
+
 func TestAuthorize_BoundedSyntheticLabNeedsMutationApproval(t *testing.T) {
 	probeRegistry["fake_mut"] = ProbeRegistryEntry{ID: "fake_mut", Class: ClassBoundedSynthetic, Engines: []string{"elasticsearch"}}
 	defer delete(probeRegistry, "fake_mut")

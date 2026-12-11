@@ -3256,18 +3256,18 @@
         <label class="int-f"><span class="modal-lbl">Display name</span><input id="dbsim-name" type="text" class="inp-sm u-w100" autocomplete="off" placeholder="e.g. Core banking replica"></label>
       </div>
       <div class="int-row2">
-        <label class="int-f"><span class="modal-lbl">Engine</span><select id="dbsim-engine" class="inp-sm u-w100"><option value="postgresql">PostgreSQL</option><option value="mysql">MySQL</option></select></label>
+        <label class="int-f"><span class="modal-lbl">Engine</span><select id="dbsim-engine" class="inp-sm u-w100" data-on-change="dbsimRegisterEngine"><option value="postgresql">PostgreSQL</option><option value="mysql">MySQL</option><option value="elasticsearch">Elasticsearch</option><option value="couchdb">CouchDB</option><option value="cassandra">Cassandra</option><option value="mongodb">MongoDB</option><option value="redis">Redis</option><option value="hdfs">HDFS</option></select></label>
         <label class="int-f"><span class="modal-lbl">Host</span><input id="dbsim-host" type="text" class="inp-sm u-w100" autocomplete="off" placeholder="db01.lab.local"></label>
       </div>
       <div class="int-row2">
         <label class="int-f"><span class="modal-lbl">Port</span><input id="dbsim-port" type="number" min="1" max="65535" class="inp-sm u-w100" placeholder="5432"></label>
-        <label class="int-f"><span class="modal-lbl">Database</span><input id="dbsim-database" type="text" class="inp-sm u-w100" autocomplete="off"></label>
+        <label class="int-f"><span class="modal-lbl" id="dbsim-database-lbl">Database</span><input id="dbsim-database" type="text" class="inp-sm u-w100" autocomplete="off"></label>
       </div>
       <div class="int-row2">
         <label class="int-f"><span class="modal-lbl">Agent ID <i>(the agent next to the database)</i></span><input id="dbsim-agent" type="text" class="inp-sm u-w100" autocomplete="off" spellcheck="false" placeholder="16 hex characters, from the Agents page"></label>
         <label class="int-f"><span class="modal-lbl">Credential reference <i>(name only)</i></span><input id="dbsim-cred" type="text" class="inp-sm u-w100" autocomplete="off" spellcheck="false" placeholder="dbcred:corebank-ro"></label>
       </div>
-      <label class="int-f"><span class="modal-lbl">Expected identity <i>(PostgreSQL system_identifier, or MySQL server_uuid)</i></span><input id="dbsim-expected" type="text" class="inp-sm u-w100" autocomplete="off" spellcheck="false" placeholder="e.g. 7301234567890123456">
+      <label class="int-f"><span class="modal-lbl">Expected identity <i id="dbsim-expected-i"></i></span><input id="dbsim-expected" type="text" class="inp-sm u-w100" autocomplete="off" spellcheck="false" placeholder="e.g. 7301234567890123456">
         <span class="int-hint">Proves the agent reached the database you meant. Client mode never trusts the first identity it sees.</span></label>
       <label class="int-f"><span class="modal-lbl">Mode</span><select id="dbsim-mode" class="inp-sm u-w100" data-on-change="dbsimRegisterMode"><option value="lab">Lab</option><option value="client">Client (read-only)</option></select>
         <span class="int-hint" id="dbsim-mode-hint"></span></label>

@@ -2,10 +2,27 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import * as M from '../../src/features/dbsim-model.js';
 
-test('catalog has the eleven shipped scenarios with unique ids and codes', () => {
-  assert.equal(M.CATALOG.length, 11);
-  assert.equal(new Set(M.CATALOG.map((c) => c.id)).size, 11);
-  assert.equal(new Set(M.CATALOG.map((c) => c.code)).size, 11);
+test('catalog has the eleven relational plus six NoSQL scenarios with unique ids and codes', () => {
+  assert.equal(M.CATALOG.length, 17);
+  assert.equal(new Set(M.CATALOG.map((c) => c.id)).size, 17);
+  assert.equal(new Set(M.CATALOG.map((c) => c.code)).size, 17);
+});
+
+test('catalogFor scopes scenarios to the target engine; relational scenarios run on either engine', () => {
+  assert.equal(M.catalogFor('postgresql').length, 11);
+  assert.equal(M.catalogFor('mysql').length, 11);
+  assert.deepEqual(M.catalogFor('redis').map((c) => c.id), ['dbsim-nosql05-redis-corruption']);
+  assert.equal(M.catalogFor('hdfs').length, 1);
+  assert.equal(M.catalogFor('').length, M.CATALOG.length);
+  assert.equal(M.catalogFor(null).length, M.CATALOG.length);
+});
+
+test('engineLabel and expectedIdentityHint recognize every NoSQL engine', () => {
+  M.NOSQL_ENGINES.forEach((e) => {
+    assert.notEqual(M.engineLabel(e), String(e));
+    assert.match(M.expectedIdentityHint(e), new RegExp(M.engineLabel(e)));
+  });
+  assert.equal(M.engineLabel('something-unregistered'), 'something-unregistered');
 });
 
 test('scenarioOf shows an unknown id as itself instead of hiding it', () => {
@@ -74,6 +91,14 @@ test('registerProblems mirrors the server shapes for id, credential, agent and i
   assert.equal(one('expectedIdentity', 'bas_probe').length, 1);
   assert.deepEqual(M.registerProblems(Object.assign({}, ok, { engine: 'mysql', expectedIdentity: '3E11FA47-71CA-11E1-9E33-C80AA9429562' })), []);
   assert.equal(M.registerProblems(Object.assign({}, ok, { engine: 'mysql', expectedIdentity: '7301' })).length, 1);
+});
+
+test('registerProblems never requires Database for a NoSQL engine, but still does for the relational ones', () => {
+  const nosql = { id: 'redis-1', displayName: 'a', engine: 'redis', host: 'h', port: '6379', credentialRef: 'dbcred:redis-ro', agentId: '0123456789abcdef', expectedIdentity: 'redis-identity-marker-abc' };
+  assert.deepEqual(M.registerProblems(nosql), []);
+  assert.deepEqual(M.registerProblems(Object.assign({}, nosql, { database: '' })), []);
+  const pg = { id: 'core-1', displayName: 'a', engine: 'postgresql', host: 'h', port: '5432', credentialRef: 'dbcred:core-ro', agentId: '0123456789abcdef', expectedIdentity: '7301234567890123456' };
+  assert.deepEqual(M.registerProblems(pg), ['Database is required']);
 });
 
 test('clientRunProblem: admin only, client mode on, and an eligible target', () => {

@@ -14,9 +14,6 @@ const (
 	scanMaxIterations = 25  // bounded SCAN round-trips: never KEYS *
 )
 
-// identityNamespace is the prefix of identityKey, excluded from exposure
-// listing as this module's own fixture, not something to report.
-const identityNamespace = "audspect"
 
 // EnumerateExposure buckets a bounded SCAN sample into key-namespace
 // prefixes (the text before the first ':') rather than returning raw key
@@ -34,11 +31,14 @@ func (a *Adapter) EnumerateExposure(ctx context.Context) ([]nosql.ExposureItem, 
 			return nil, fmt.Errorf("redis: enumerate exposure: %w", err)
 		}
 		for _, k := range keys {
-			ns := namespaceOf(k)
-			if ns == identityNamespace {
+			// Exclude only this module's own identity-marker key, not its
+			// whole namespace: a target's real application data could
+			// legitimately use the same "audspect:*" key prefix, and that
+			// data must still be counted as exposure.
+			if k == identityKey {
 				continue
 			}
-			counts[ns]++
+			counts[namespaceOf(k)]++
 		}
 		cursor = next
 		if cursor == 0 {

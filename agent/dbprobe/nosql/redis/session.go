@@ -6,11 +6,12 @@ package redis
 import (
 	"context"
 	"crypto/rand"
-	"crypto/tls"
 	"encoding/hex"
 	"fmt"
 
 	goredis "github.com/redis/go-redis/v9"
+
+	"audspect/agent/dbprobe/nosql"
 )
 
 type redisConn interface {
@@ -89,7 +90,11 @@ func dialRedis(host string, port int, tlsMode, user, pass string) (redisConn, er
 		opts.Password = pass
 	}
 	if tlsMode != "disable" {
-		opts.TLSConfig = &tls.Config{InsecureSkipVerify: tlsMode != "verify-full"}
+		tlsCfg, err := nosql.TLSConfig(tlsMode)
+		if err != nil {
+			return nil, err
+		}
+		opts.TLSConfig = tlsCfg
 	}
 	client := goredis.NewClient(opts)
 	if err := client.Ping(context.Background()).Err(); err != nil {

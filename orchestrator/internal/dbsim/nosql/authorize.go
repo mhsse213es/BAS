@@ -95,7 +95,12 @@ func Authorize(t dbsim.Target, def ProbeRegistryEntry, in AuthInput) error {
 	}
 	switch t.Mode {
 	case dbsim.ModeLab:
-		if class != ClassReadOnly || in.Container || containerAware || real.LabOnly {
+		// LabOnly alone never requires mutation approval -- it only means
+		// "refused for client targets" (enforced above); a read-only,
+		// non-container probe that happens to be LabOnly (e.g.
+		// nosql_enumerate_indices, pending a client-mode review) must stay
+		// approvable without blanket mutation approval.
+		if class != ClassReadOnly || in.Container || containerAware {
 			if !t.LabConfirmed {
 				return fmt.Errorf("nosql: authorize: %s probe %q requires a confirmed lab target", class, def.ID)
 			}

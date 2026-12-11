@@ -6,6 +6,7 @@ import (
 	"testing"
 
 	"audspect/agent/dbprobe/nosql"
+	"go.mongodb.org/mongo-driver/v2/mongo"
 )
 
 func TestSeedContainer_CreatesContainerRoleAndUser(t *testing.T) {
@@ -65,6 +66,37 @@ func TestCleanupContainer_RemovesAndVerifiesGone(t *testing.T) {
 	}
 	if a.runUser != "" || a.runPass != "" || a.runDB != "" {
 		t.Fatal("expected the run credential to be cleared after cleanup")
+	}
+}
+
+func TestCleanupContainer_IdempotentOnRetryAfterPartialDrop(t *testing.T) {
+	// A retried cleanup (after a timeout/crash) hits dropUser/dropRole on
+	// objects SeedContainer created but an earlier cleanup already removed.
+	// MongoDB's own UserNotFound (11) / RoleNotFound (31) command errors
+	// must not be reported as a residual-object safety incident when the
+	// object is in fact gone, the same idempotency DROP ROLE/KEYSPACE IF
+	// EXISTS gets Cassandra for free.
+	conn := &fakeConn{
+		runScripts: []scriptedRun{
+			{matchKey: "dropUser", err: mongo.CommandError{Code: mongoErrUserNotFound, Message: "User 'bas-dbsim-user-bas-dbsim-run1@bas-dbsim-run1' not found"}},
+			{matchKey: "dropRole", err: mongo.CommandError{Code: mongoErrRoleNotFound, Message: "Role 'bas-dbsim-role-bas-dbsim-run1@bas-dbsim-run1' not found"}},
+			{matchKey: "usersInfo", result: map[string]any{"users": []any{}}},
+			{matchKey: "rolesInfo", result: map[string]any{"roles": []any{}}},
+		},
+		listDatabaseNames: []string{"admin", "local", "config"},
+	}
+	a := newTestAdapter(conn)
+	a.runUser, a.runPass, a.runDB = "bas-dbsim-user-bas-dbsim-run1", "x", "bas-dbsim-run1"
+
+	res, err := a.CleanupContainer(context.Background(), nosql.Container{Name: "bas-dbsim-run1"})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(res.Residual) != 0 {
+		t.Fatalf("expected no residual objects for already-removed user/role, got %v (err=%s)", res.Residual, res.Error)
+	}
+	if len(res.Removed) != 3 {
+		t.Fatalf("expected 3 removed objects, got %v", res.Removed)
 	}
 }
 

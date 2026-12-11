@@ -68,6 +68,17 @@ func TestCheckSpec_ClientModeRequiresEnabled(t *testing.T) {
 	}
 }
 
+func TestCheckSpec_LabModeLabOnlyReadOnlyNeedsNoLocalAllow(t *testing.T) {
+	// nosql_enumerate_indices is read_only and LabOnly (refused for client
+	// targets, pending a client-mode review); LabOnly alone must never
+	// require LabMutationAllowed for an otherwise read-only, non-container
+	// probe in lab mode.
+	spec := protocol.DBProbeSpec{ProbeID: ProbeEnumerateIndices, Mode: dbprobe.ModeLab}
+	if err := CheckSpec(spec, readOnlyDef(), "x", "x", dbprobe.Policy{LabMutationAllowed: false}); err != nil {
+		t.Fatalf("expected lab mode to permit a LabOnly read-only probe without local mutation allowance: %v", err)
+	}
+}
+
 func TestCheckSpec_LabModeMutationNeedsLocalAllow(t *testing.T) {
 	spec := protocol.DBProbeSpec{ProbeID: ProbeCorruptAttempt, Mode: dbprobe.ModeLab, FixtureID: ContainerKindDefault}
 	if err := CheckSpec(spec, corruptDef(), "x", "x", dbprobe.Policy{LabMutationAllowed: false}); err == nil {

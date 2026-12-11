@@ -6,7 +6,6 @@ package mongodb
 import (
 	"context"
 	"crypto/rand"
-	"crypto/tls"
 	"encoding/hex"
 	"fmt"
 
@@ -14,6 +13,8 @@ import (
 	"go.mongodb.org/mongo-driver/v2/mongo"
 	"go.mongodb.org/mongo-driver/v2/mongo/options"
 	"go.mongodb.org/mongo-driver/v2/mongo/readpref"
+
+	"audspect/agent/dbprobe/nosql"
 )
 
 type mongoConn interface {
@@ -62,7 +63,11 @@ func dialMongo(host string, port int, tlsMode, user, pass, authSource string) (m
 		opts.SetAuth(options.Credential{Username: user, Password: pass, AuthSource: authSource})
 	}
 	if tlsMode != "disable" {
-		opts.SetTLSConfig(&tls.Config{InsecureSkipVerify: tlsMode != "verify-full"})
+		tlsCfg, err := nosql.TLSConfig(tlsMode)
+		if err != nil {
+			return nil, err
+		}
+		opts.SetTLSConfig(tlsCfg)
 	}
 	client, err := mongo.Connect(opts)
 	if err != nil {

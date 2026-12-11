@@ -21,6 +21,21 @@ func TestSeedContainer_CreatesKeyspaceAndRole(t *testing.T) {
 	if len(conn.execCalls) != 2 {
 		t.Fatalf("expected 2 statements (keyspace, role), got %v", conn.execCalls)
 	}
+	// CREATE ROLE's password is embedded as a quoted CQL literal, not a '?'
+	// bind marker: Cassandra's support for preparing DDL/role-management
+	// statements has had version-dependent gaps, unlike a plain literal.
+	if len(conn.execArgs[1]) != 0 {
+		t.Fatalf("expected CREATE ROLE to use no bind args, got %v", conn.execArgs[1])
+	}
+	if a.runPass == "" || !containsStmt(conn.execCalls[1], "'"+a.runPass+"'") {
+		t.Fatalf("expected the role statement to embed the password as a quoted literal, got %q", conn.execCalls[1])
+	}
+}
+
+func TestQuoteLiteral_EscapesSingleQuotes(t *testing.T) {
+	if got := quoteLiteral(`it's "fine"`); got != `'it''s "fine"'` {
+		t.Fatalf("expected single quotes doubled, got %q", got)
+	}
 }
 
 func TestSeedContainer_FailsClosedWhenKeyspaceCreateFails(t *testing.T) {

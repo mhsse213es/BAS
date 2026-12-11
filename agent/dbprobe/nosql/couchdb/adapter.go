@@ -3,6 +3,7 @@ package couchdb
 import (
 	"context"
 	"fmt"
+	"net/http"
 	"strings"
 
 	"audspect/agent/dbprobe/nosql"
@@ -16,8 +17,15 @@ func init() {
 // so every call reopens its own HTTP request.
 func (a *Adapter) Connect(_ context.Context, cfg nosql.ConnectionConfig) error {
 	scheme := "https"
-	if cfg.TLSMode == "disable" {
+	switch cfg.TLSMode {
+	case "disable":
 		scheme = "http"
+	case "insecure-skip-verify":
+		tlsCfg, err := nosql.TLSConfig(cfg.TLSMode)
+		if err != nil {
+			return err
+		}
+		a.transport = &http.Transport{TLSClientConfig: tlsCfg}
 	}
 	a.baseURL = fmt.Sprintf("%s://%s:%d", scheme, cfg.Host, cfg.Port)
 	a.user, a.password = cfg.User, cfg.Password
