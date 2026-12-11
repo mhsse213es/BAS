@@ -30,17 +30,17 @@ func UPITwoCustomer() Fixture {
 			{
 				ID: "TXN-A-001", OwnerID: "upi-cust-a", Status: "settled", Kind: "transaction",
 				Public:    map[string]string{"amount": "500", "direction": "debit"},
-				Protected: map[string]string{"payee_vpa": "merchant.1@psp", "utr": "BAS-SIM-UTR-A"},
+				Protected: map[string]string{"payee_vpa": "BAS-SIM-PAYEE-A@psp", "utr": "BAS-SIM-UTR-A"},
 			},
 			{
 				ID: "TXN-B-001", OwnerID: "upi-cust-b", Status: "settled", Kind: "transaction",
 				Public:    map[string]string{"amount": "1200", "direction": "debit"},
-				Protected: map[string]string{"payee_vpa": "merchant.1@psp", "utr": "BAS-SIM-UTR-B"},
+				Protected: map[string]string{"payee_vpa": "BAS-SIM-PAYEE-B@psp", "utr": "BAS-SIM-UTR-B"},
 			},
 			{
 				ID: "MANDATE-A-001", OwnerID: "upi-cust-a", Status: "active", Kind: "mandate", Assignee: "upi-merchant-1",
 				Public:    map[string]string{"frequency": "monthly"},
-				Protected: map[string]string{"debit_account": "BAS-SIM-UPI-ACC-A", "max_amount": "2000"},
+				Protected: map[string]string{"debit_account": "BAS-SIM-UPI-ACC-A", "max_amount": "BAS-SIM-MAX-2000"},
 			},
 			{
 				// CONSENT-A-001 is the revoked consent the DATA-501 attack step replays (RBI Account Aggregator framework:

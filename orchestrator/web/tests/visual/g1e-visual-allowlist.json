@@ -18,5 +18,27 @@
     "checkpoint": "checkpoint:attack-path.js:1632 agent-download panel",
     "mask": "#mac-cmd",
     "reason": "same window.location.origin/port issue as #cfg-server-url, rendered inside the macOS CLI install command"
+  },
+  {
+    "checkpoint": "checkpoint:attack-path.js:1632 agent-download panel",
+    "mask": "#linux-cli-cmd",
+    "reason": "same window.location.origin/port issue as #cfg-server-url, rendered inside the Linux CLI install command"
+  },
+  {
+    "checkpoint": "checkpoint:attack-path.js:1632 agent-download panel",
+    "mask": "#linux-deb-cmd",
+    "reason": "same window.location.origin/port issue as #cfg-server-url, rendered inside the .deb install command"
+  },
+  {
+    "checkpoint": "tab:campaigns",
+    "path": "body>div:2>aside:0>nav:1>div:1>div:9>span:2",
+    "property": "(element)",
+    "reason": "the Campaigns nav count badge is present as soon as the list loads in HEAD (000d140d); the baseline build only paints it on the next 5s badge poll, so it is absent when the page settles"
+  },
+  {
+    "checkpoint": "drawer:campaign detail",
+    "path": "body>div:2>aside:0>nav:1>div:1>div:9>span:2",
+    "property": "(element)",
+    "reason": "the Campaigns nav count badge is present as soon as the list loads in HEAD (000d140d); the baseline build only paints it on the next 5s badge poll, so it is absent when the page settles"
   }
 ]

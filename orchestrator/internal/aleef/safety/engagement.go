@@ -51,7 +51,7 @@ type Engagement struct {
 	// SimulatorAccounts are the synthetic accounts a money probe may debit (the administrator declares them; a request
 	// cannot name its own). Read by the velocity probe (internal/aleef/velocity), not by campaign runs.
 	SimulatorAccounts []string `json:"simulatorAccounts,omitempty"`
-	TestRecipients         []string `json:"testRecipients,omitempty"`
+	TestRecipients    []string `json:"testRecipients,omitempty"`
 }
 
 func refuse(format string, a ...any) error {

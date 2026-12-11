@@ -24,7 +24,29 @@ export async function settle(page) {
   });
 }
 
+// quiet takes out what changes with timing rather than with how the page renders, so two identical builds read the same:
+// - every animation and transition is switched off by a constructed stylesheet (not blocked by the page's CSP, and it
+//   stays off if a timer re-renders something that blinks; pausing or cancelling running animations did not hold);
+// - the toast (clears itself after 3.8s) and the sidebar count badges (repainted by a 5s poll and by page loads) are
+//   hidden. A mask cannot cover an element that exists in only one of the two builds, so they are hidden in both.
+export async function quiet(page) {
+  await page.evaluate(() => {
+    if (!window.__basQuiet) {
+      window.__basQuiet = true;
+      const sheet = new CSSStyleSheet();
+      // The badges and the live dot are hidden here, not on the elements: the dashboard redraws them on its own timer.
+      sheet.replaceSync('*, *::before, *::after { animation: none !important; transition: none !important; }'
+        + ' .nav-badge, .dot-live { visibility: hidden !important; }');
+      document.adoptedStyleSheets = [...document.adoptedStyleSheets, sheet];
+    }
+    for (const a of document.getAnimations()) a.cancel();
+    const toast = document.getElementById('toast');
+    if (toast) toast.className = '';
+  });
+}
+
 export async function snapshotStyles(page, props) {
+  await quiet(page);
   return page.evaluate(({ props, sep }) => {
     // Expand shorthands to the longhands the browser actually computes.
     const longhands = new Set();
@@ -58,14 +80,18 @@ export async function elementPath(page, selector) {
 }
 
 export async function screenshot(page, masks = []) {
+  await quiet(page);
   return page.screenshot({ fullPage: true, animations: 'disabled', caret: 'hide', mask: masks.map((m) => page.locator(m)) });
 }
 
+const STEP_MS = 30_000;
+
 export async function runSteps(page, steps) {
   for (const s of steps) {
-    if (s.click) await page.click(s.click);
-    else if (s.fill) await page.fill(s.fill[0], s.fill[1]);
-    else if (s.select) await page.selectOption(s.select[0], s.select[1]);
+    // A per-step limit: a selector that matches only a hidden element otherwise waits out the whole 30-minute test.
+    if (s.click) await page.click(s.click, { timeout: STEP_MS });
+    else if (s.fill) await page.fill(s.fill[0], s.fill[1], { timeout: STEP_MS });
+    else if (s.select) await page.selectOption(s.select[0], s.select[1], { timeout: STEP_MS });
     else throw new Error(`unknown checkpoint step ${JSON.stringify(s)}`);
     await settle(page);
   }

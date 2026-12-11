@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test';
-import { readFileSync } from 'node:fs';
+import { readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { boot, makeDeterministic } from '../smoke/harness.mjs';
 import { settle, snapshotStyles, screenshot, elementPath } from './capture.mjs';
@@ -21,13 +21,15 @@ async function pair(browser) {
   return pages;
 }
 
-test('the same build twice is identical (determinism)', async ({ browser }) => {
+test('the same build twice is identical (determinism)', async ({ browser }, testInfo) => {
   const [a, b] = await pair(browser);
   const [sa, sb] = [await snapshotStyles(a, PROPS), await snapshotStyles(b, PROPS)];
   const props = sa['#props'].split(SEP);
   delete sa['#props']; delete sb['#props'];
   expect(compareStyles('self', sa, sb, props)).toEqual([]);
-  expect((await screenshot(a)).equals(await screenshot(b))).toBe(true);
+  const [ia, ib] = [await screenshot(a), await screenshot(b)];
+  if (!ia.equals(ib)) { writeFileSync(testInfo.outputPath('first.png'), ia); writeFileSync(testInfo.outputPath('second.png'), ib); }
+  expect(ia.equals(ib)).toBe(true);
 });
 
 test('a planted 1px margin change fails the screenshot comparison', async ({ browser }) => {

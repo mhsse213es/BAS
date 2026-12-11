@@ -11,7 +11,7 @@ export const CHECKPOINTS = [
   // -- attack-path.js: attackpath tab's own controls (loadAttackPath's own
   // reveal, attack-path.js:39,41, is exercised by the plain tab visit).
   { name: "attack-path.js:1632 agent-download panel", tab: 'agents', steps: [
-    { click: '[data-on-click="showAgentDownload"] >> nth=0' },
+    { click: '[data-on-click="showAgentDownload"]:visible >> nth=0' },
   ] },
   { name: "attack-path.js:1094,1095 about modal", tab: 'attackpath', steps: [
     { click: '[data-on-click="openAPAbout"]' },
@@ -40,7 +40,7 @@ export const CHECKPOINTS = [
 
   // -- coverage.js
   { name: "coverage.js:362 technique detail badge", tab: 'coverage', steps: [
-    { click: '.mx-cell >> nth=0' },
+    { click: '.mx-cell:visible >> nth=0' },
   ] },
 
   // -- audit-logs.js: Settings sub-sections, lazily loaded by
@@ -58,7 +58,7 @@ export const CHECKPOINTS = [
 
   // -- campaigns.js
   { name: "campaigns.js:165 campaign detail view", tab: 'campaigns', steps: [
-    { click: '[data-on-click="openCampaignDetail"] >> nth=0' },
+    { click: '[data-on-click="openCampaignDetail"]:visible >> nth=0' },
   ] },
 
   // -- campaigns.js: the KEV TI-pack picker lives inside the New Campaign
@@ -70,9 +70,7 @@ export const CHECKPOINTS = [
   // regardless of tab/click fixes -- confirmed via two real visual.sh runs
   // that each hung 30min retrying an invisible element before this was
   // traced to openCampaignLaunch's own guard clause. See UNREACHABLE_SITES.
-  { name: "endpoint-mastery.js:162 sweep individual-target wrap", tab: 'em', steps: [
-    { click: '[data-on-click="openEMSweepModal"] >> nth=0' },
-  ] },
+  // endpoint-mastery.js sweep modal: the page was removed from the markup. See UNREACHABLE_SITES.
 
   // -- compliance.js: openChangePassword's button lives under the 'profile'
   // tab (#tab-profile), a separate top-level tab from 'settings' despite the
@@ -99,18 +97,18 @@ export const CHECKPOINTS = [
   // openRespondModal itself bails early without state._currentFinding --
   // so a finding row must be opened first.
   { name: "findings.js: respond modal + default action fields", tab: 'findings', steps: [
-    { click: '[data-on-click="openFinding"] >> nth=0' },
-    { click: '[data-on-click="openRespondModal"] >> nth=0' },
+    { click: '[data-on-click="openFinding"]:visible >> nth=0' },
+    { click: '[data-on-click="openRespondModal"]:visible >> nth=0' },
   ] },
   { name: "integrations.js:535,539 respond fields (kill_process branch)", tab: 'findings', steps: [
-    { click: '[data-on-click="openFinding"] >> nth=0' },
-    { click: '[data-on-click="openRespondModal"] >> nth=0' },
+    { click: '[data-on-click="openFinding"]:visible >> nth=0' },
+    { click: '[data-on-click="openRespondModal"]:visible >> nth=0' },
     { select: ['#respond-action', 'endpoint.kill_process'] },
   ] },
 
   // -- initiatives.js
   { name: "initiatives.js:136 initiative drawer progress bar", tab: 'initiatives', steps: [
-    { click: '[data-on-click="openInitiativeDrawer"] >> nth=0' },
+    { click: '[data-on-click="openInitiativeDrawer"]:visible >> nth=0' },
   ] },
 
   // -- integrations.js
@@ -241,8 +239,18 @@ export const UNREACHABLE_SITES = {
   'features/reports.js:2672': "viewRunResults is only wired onto a run row when verdictCounts(r).total is truthy (runRowHtml:266); the smoke fixture's run has no `results` array and a bare numeric `score` (not `score.totalTechniques`), so verdictCounts always returns total:0 and the row renders the openRunPanelAction button instead",
   'features/reports.js:2673': "same gap as :2672 -- the overlay these lines open never gets a trigger",
   'features/reports.js:2674': "same gap as :2672 -- the overlay these lines open never gets a trigger",
+  'features/endpoint-mastery.js:161': "the Endpoint Mastery page (#tab-em) and its sweep button are no longer in index.html, and showTab('em') has no menu entry, so openEMSweepModal has no trigger in either build",
   'features/reports.js:1537': "openBuilderCalderaPicker's filters reveal only runs inside doOpen(catalog) when catalog.length is truthy; no /api/caldera/abilities fixture exists anywhere in this harness, so state.calderaCatalog is always empty and execution always dead-ends at the 'Caldera catalog is empty or Caldera is offline' toast instead",
 };
 // g1-v rules (src/core/css-var-rules.js) not rendered by any checkpoint:
 // { 'g1-v-0a1b2c3d': 'reason' }.
-export const UNREACHABLE_RULES = {};
+export const UNREACHABLE_RULES = {
+  'g1-v-161b49bb': "no source or markup references this class any more: the restyle that replaced its inline style left the generated rule behind, so no page can render it",
+  'g1-v-1978c967': "no source or markup references this class any more: the restyle that replaced its inline style left the generated rule behind, so no page can render it",
+  'g1-v-764cd56d': "no source or markup references this class any more: the restyle that replaced its inline style left the generated rule behind, so no page can render it",
+  'g1-v-882d6893': "no source or markup references this class any more: the restyle that replaced its inline style left the generated rule behind, so no page can render it",
+  'g1-v-9b890877': "no source or markup references this class any more: the restyle that replaced its inline style left the generated rule behind, so no page can render it",
+  'g1-v-9ffd39ba': "no source or markup references this class any more: the restyle that replaced its inline style left the generated rule behind, so no page can render it",
+  'g1-v-bd5c5d10': "no source or markup references this class any more: the restyle that replaced its inline style left the generated rule behind, so no page can render it",
+  'g1-v-c3984016': "no source or markup references this class any more: the restyle that replaced its inline style left the generated rule behind, so no page can render it",
+};

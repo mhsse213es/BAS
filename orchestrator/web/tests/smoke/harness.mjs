@@ -11,12 +11,16 @@ export function normalize(msg) {
     .trim();
 }
 
+const RUNS_DELAY_MS = 500;
+
 export async function boot(page, origin = '') {
   const errors = [];
   page.on('pageerror', (e) => errors.push(normalize(`pageerror: ${e.message}`)));
   page.on('console', (m) => { if (m.type() === 'error') errors.push(normalize(`console: ${m.text()}`)); });
   await page.addInitScript(() => {
-    localStorage.setItem('bas_role', 'admin');
+    // Init scripts also run in opaque-origin documents (e.g. the one Chromium makes for a blob download), where
+    // storage throws; the app never runs there, so only the app's own documents get the role.
+    try { localStorage.setItem('bas_role', 'admin'); } catch (_) { /* opaque origin: no storage, no app */ }
     window.__xss = undefined;
     // Every CSP violation is an error (G1d). Without a policy header this
     // never fires.
@@ -34,9 +38,12 @@ export async function boot(page, origin = '') {
       }).observe(toast, { attributes: true, childList: true, characterData: true, subtree: true });
     });
   });
-  await page.route('**/*', (route) => {
+  await page.route('**/*', async (route) => {
     const u = new URL(route.request().url());
     if (u.pathname === '/ready' || u.pathname.startsWith('/api/')) {
+      // The runs table names each run's host only if the agents list has already arrived, and does not redraw when it
+      // arrives later. Answer runs after agents, so two builds of the same code cannot load in different orders.
+      if (u.pathname === '/api/scenarios/runs') await new Promise((resolve) => setTimeout(resolve, RUNS_DELAY_MS));
       return route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(fixtureFor(route.request().method(), u)) });
     }
     if (u.hostname !== '127.0.0.1') return route.fulfill({ status: 204, body: '' }); // fonts etc.: never leave the sandbox

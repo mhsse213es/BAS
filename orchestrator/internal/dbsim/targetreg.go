@@ -154,10 +154,10 @@ func (r TargetRegistration) Normalize() (TargetRegistration, error) {
 		if !reMyIdentity.MatchString(id) {
 			return bad("a MySQL expected identity is the server_uuid")
 		}
-	// elasticsearch, couchdb, cassandra, mongodb, redis, hdfs: no format is
-	// enforced yet (docs/dbsim-nosql-madcat-plan.md §2/§5 phase 0 note) — each
-	// engine's identity-format rule lands with its own phase; only non-empty
-	// is required until then, so registration is never blocked on build order.
+		// elasticsearch, couchdb, cassandra, mongodb, redis, hdfs: no format is
+		// enforced yet (docs/dbsim-nosql-madcat-plan.md §2/§5 phase 0 note) — each
+		// engine's identity-format rule lands with its own phase; only non-empty
+		// is required until then, so registration is never blocked on build order.
 	}
 	r.ExpectedIdentity = id
 	switch r.Mode {

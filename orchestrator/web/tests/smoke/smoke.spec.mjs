@@ -28,6 +28,8 @@ async function inlineLeft(page) {
 const ACTION_CLICKS = {
   agents: `button[data-on-click="setAgentsView"][data-args='["systemtree"]']`,
   campaigns: '#campaign-toolbar button[data-on-click="setCampaignTab"]',
+  // The connectors list sits in a card that starts collapsed ("Manage"); open it so the fixture is on screen.
+  verification: '#dc-toggle',
 };
 
 // Every inline handler in the live DOM whose called function is not on window.
@@ -255,6 +257,12 @@ test('detection gaps: mark a rule deployed, then re-test it', async ({ page }) =
   expect(posted[0]).toContain('/deployments {"techniqueId":"T1059.001","ruleId":"AUDRULE-000001","backend":"splunk"}');
 
   await page.click('[data-on-click="gapRetest"]');
+  // A re-test runs on the agent, so it asks first: one in-page confirmation naming what will run, then one per
+  // warning a live or lab run needs (none here: posture). Nothing is posted until every step is confirmed.
+  const confirmBtn = page.locator('#confirm-diff-submit-btn');
+  await expect(page.locator('#confirm-diff-body')).toContainText('scenario scn-1 on agent a1');
+  expect(posted).toHaveLength(1);
+  for (let i = 0; i < 5 && await confirmBtn.isVisible(); i++) await confirmBtn.click();
   await expect.poll(() => posted.length).toBe(3);
   expect(posted[1]).toContain('/api/scenarios/scn-1/run');
   expect(posted[1]).toContain('"agentId":"a1"');
@@ -303,9 +311,11 @@ for (const [tab, route, action, word] of [
   });
 }
 
-// Threat Actor Library: cards match the scenario cards, and an explicit button collapses/expands it.
-test('threat actor library: sc-card style and a Collapse button', async ({ page }) => {
+// Threat Actor Library: cards match the scenario cards, and opening it shows the library in place (there is no
+// collapse button any more; a collapsed state saved by an older build must not hide it).
+test('threat actor library: sc-card style, opens in place', async ({ page }) => {
   await boot(page);
+  await page.addInitScript(() => { try { localStorage.setItem('adversary_library_collapsed', '1'); } catch (_) { /* opaque origin */ } });
   await page.route('**/api/caldera/adversaries', (r) => r.fulfill({ status: 200, contentType: 'application/json',
     body: JSON.stringify([{ id: 'a1', name: 'APT29', description: 'A group.', tactics: ['collection', 'discovery'], abilityCount: 79 }]) }));
   // With no scenarios loaded the page shows "No scenarios loaded" and no category list, so one is supplied.
@@ -320,13 +330,8 @@ test('threat actor library: sc-card style and a Collapse button', async ({ page 
   await page.locator('#sc-cats').getByText('Threat Actor Library').click();
   await expect(page.locator('#adversary-section')).toBeVisible();
   await expect(page.locator('#adv-grid .sc-card')).toHaveCount(1);
-  await expect(page.locator('#adv-collapse-btn')).toHaveText('Expand');
-  await expect(page.locator('#adversary-body')).toBeHidden();
-  await page.click('#adv-collapse-btn');
   await expect(page.locator('#adversary-body')).toBeVisible();
-  await expect(page.locator('#adv-collapse-btn')).toHaveText('Collapse');
-  await page.click('#adv-collapse-btn');
-  await expect(page.locator('#adversary-body')).toBeHidden();
+  await expect(page.locator('#adv-collapse-btn')).toHaveCount(0);
 });
 
 // Threat-Intel category: intel scenarios stay out of All Scenarios, and skipped actors are explained.
@@ -391,4 +396,13 @@ test('factory health: KPI tiles and source reliability render, no-data stays NO 
   await expect(rows.nth(0)).toContainText('25%');
   await expect(rows.nth(1).locator('td.num').nth(1)).toHaveText('—'); // an idle source is a dash, not 0%
   if (process.env.FH_SHOT) await page.screenshot({ path: process.env.FH_SHOT, fullPage: true }); // opt-in, for eyeballing
+});
+
+// The Campaigns nav badge counts running campaigns; it must show as soon as the list loads, not on the next 5-second
+// badge poll (which made the badge appear in one screenshot and not the next).
+test('campaigns nav badge appears when the campaigns list loads', async ({ page }) => {
+  await boot(page);
+  await openTab(page, 'campaigns');
+  await expect(page.locator('#cmp-rows, #campaigns-list, .cmp-card').first()).toBeVisible();
+  await expect(page.locator('.sidebar-nav .nav-item[data-tab="campaigns"] .nav-badge')).toHaveText('1', { timeout: 2000 });
 });

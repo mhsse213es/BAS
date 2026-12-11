@@ -177,7 +177,10 @@ function currentProvider() {
   return sel ? sel.value : '';
 }
 
+// The form lives inside the collapsible card body, so Add and Edit open it first; otherwise the form renders
+// into a hidden section and the button appears to do nothing.
 export function dcAdd() {
+  S.open = true; paintFrame();
   S.editing = null;
   renderForm('microsoft_sentinel', { enabled: true, verifyDelaySeconds: 120 });
   var host = el('dc-form');
@@ -187,6 +190,7 @@ export function dcAdd() {
 export function dcEdit(id) {
   var c = S.list.filter(function(r) { return r.id === id; })[0];
   if (!c) return;
+  S.open = true; paintFrame();
   S.editing = c;
   renderForm(c.provider, c);
   var host = el('dc-form');

@@ -1,12 +1,18 @@
 #!/usr/bin/env bash
-# G1e visual equivalence: builds the baseline commit (tests/visual/BASELINE_REF)
-# and the working tree, then compares them in the pinned Playwright image.
+# G1e visual equivalence: builds the baseline commit and the working tree, then
+# compares them in the pinned Playwright image.
+# Baseline: the newest main commit this branch already contains (the merge base),
+# so the comparison shows only what this branch changes, and commits other people
+# push to main afterwards do not enter it. Set BASELINE_REF to compare against
+# another commit. On main itself the baseline is HEAD, so the run only proves
+# that two builds of it render the same.
 # Exit 0 = identical. .visual/ is removed on success, kept on failure.
 set -euo pipefail
 WEB="$(cd "$(dirname "$0")/.." && pwd)"
 ORCH="$(cd "$WEB/.." && pwd)"
 REPO="$(git -C "$WEB" rev-parse --show-toplevel)"
-REF="$(tr -d '[:space:]' < "$WEB/tests/visual/BASELINE_REF")"
+REF="${BASELINE_REF:-$(git -C "$REPO" merge-base HEAD origin/main)}"
+echo "visual baseline: $REF"
 rm -rf "$WEB/.visual"
 mkdir -p "$WEB/.visual/base"
 git -C "$REPO" archive "$REF" orchestrator/web | tar -x -C "$WEB/.visual/base" --strip-components=2

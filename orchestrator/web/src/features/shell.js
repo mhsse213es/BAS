@@ -1,3 +1,4 @@
+/* global IntersectionObserver */
 import { state } from '../core/state.js';
 import { loadDBSimTab } from './dbsim.js';
 import { apicall } from '../core/api.js';
