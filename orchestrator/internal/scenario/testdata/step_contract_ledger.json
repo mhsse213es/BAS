@@ -6309,6 +6309,114 @@
     "status": "self_cleaning_declared"
   },
   {
+    "scenario": "dbsim-nosql01-elasticsearch-corruption.yaml",
+    "index": 0,
+    "technique_id": "T1213",
+    "action_key": "",
+    "framework": "native",
+    "class": "destructive",
+    "status": "self_cleaning_declared"
+  },
+  {
+    "scenario": "dbsim-nosql01-elasticsearch-corruption.yaml",
+    "index": 1,
+    "technique_id": "T1565.001",
+    "action_key": "",
+    "framework": "native",
+    "class": "non_destructive",
+    "status": "not_required_non_destructive"
+  },
+  {
+    "scenario": "dbsim-nosql02-couchdb-corruption.yaml",
+    "index": 0,
+    "technique_id": "T1213",
+    "action_key": "",
+    "framework": "native",
+    "class": "destructive",
+    "status": "self_cleaning_declared"
+  },
+  {
+    "scenario": "dbsim-nosql02-couchdb-corruption.yaml",
+    "index": 1,
+    "technique_id": "T1565.001",
+    "action_key": "",
+    "framework": "native",
+    "class": "non_destructive",
+    "status": "not_required_non_destructive"
+  },
+  {
+    "scenario": "dbsim-nosql03-cassandra-corruption.yaml",
+    "index": 0,
+    "technique_id": "T1213",
+    "action_key": "",
+    "framework": "native",
+    "class": "destructive",
+    "status": "self_cleaning_declared"
+  },
+  {
+    "scenario": "dbsim-nosql03-cassandra-corruption.yaml",
+    "index": 1,
+    "technique_id": "T1565.001",
+    "action_key": "",
+    "framework": "native",
+    "class": "non_destructive",
+    "status": "not_required_non_destructive"
+  },
+  {
+    "scenario": "dbsim-nosql04-mongodb-corruption.yaml",
+    "index": 0,
+    "technique_id": "T1213",
+    "action_key": "",
+    "framework": "native",
+    "class": "destructive",
+    "status": "self_cleaning_declared"
+  },
+  {
+    "scenario": "dbsim-nosql04-mongodb-corruption.yaml",
+    "index": 1,
+    "technique_id": "T1565.001",
+    "action_key": "",
+    "framework": "native",
+    "class": "non_destructive",
+    "status": "not_required_non_destructive"
+  },
+  {
+    "scenario": "dbsim-nosql05-redis-corruption.yaml",
+    "index": 0,
+    "technique_id": "T1213",
+    "action_key": "",
+    "framework": "native",
+    "class": "destructive",
+    "status": "self_cleaning_declared"
+  },
+  {
+    "scenario": "dbsim-nosql05-redis-corruption.yaml",
+    "index": 1,
+    "technique_id": "T1565.001",
+    "action_key": "",
+    "framework": "native",
+    "class": "non_destructive",
+    "status": "not_required_non_destructive"
+  },
+  {
+    "scenario": "dbsim-nosql06-hdfs-corruption.yaml",
+    "index": 0,
+    "technique_id": "T1213",
+    "action_key": "",
+    "framework": "native",
+    "class": "destructive",
+    "status": "self_cleaning_declared"
+  },
+  {
+    "scenario": "dbsim-nosql06-hdfs-corruption.yaml",
+    "index": 1,
+    "technique_id": "T1565.001",
+    "action_key": "",
+    "framework": "native",
+    "class": "non_destructive",
+    "status": "not_required_non_destructive"
+  },
+  {
     "scenario": "dcsync-replication-rights-audit.yaml",
     "index": 0,
     "technique_id": "T1003.006",

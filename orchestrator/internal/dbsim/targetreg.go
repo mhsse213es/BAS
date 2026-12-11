@@ -29,6 +29,33 @@ var (
 	reMyIdentity = regexp.MustCompile(`^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$`)
 )
 
+// validEngines are the engines a target may register under: the two
+// relational engines plus the six NoSQL corruption-simulation engines
+// (docs/dbsim-nosql-madcat-plan.md). Probes for the latter six land per their
+// own phase; registering a target does not by itself make any probe runnable.
+var validEngines = map[string]bool{
+	"postgresql":    true,
+	"mysql":         true,
+	"elasticsearch": true,
+	"couchdb":       true,
+	"cassandra":     true,
+	"mongodb":       true,
+	"redis":         true,
+	"hdfs":          true,
+}
+
+// defaultPort is applied when a registration supplies no port.
+var defaultPort = map[string]int{
+	"postgresql":    5432,
+	"mysql":         3306,
+	"elasticsearch": 9200,
+	"couchdb":       5984,
+	"cassandra":     9042,
+	"mongodb":       27017,
+	"redis":         6379,
+	"hdfs":          9870,
+}
+
 // TargetRegistration is what an Admin supplies to register a target. It holds a
 // credential REFERENCE only (never a secret) and the identity the server must
 // prove (PG system_identifier / MySQL server_uuid, spec R6).
@@ -77,8 +104,8 @@ func (r TargetRegistration) Normalize() (TargetRegistration, error) {
 	if len(r.DisplayName) > 100 || strings.IndexFunc(r.DisplayName, unicode.IsControl) >= 0 {
 		return bad("display name must be at most 100 characters without control characters")
 	}
-	if r.Engine != "postgresql" && r.Engine != "mysql" {
-		return bad("engine must be postgresql or mysql")
+	if !validEngines[r.Engine] {
+		return bad("engine must be one of: postgresql, mysql, elasticsearch, couchdb, cassandra, mongodb, redis, hdfs")
 	}
 	r.Host = strings.TrimSpace(r.Host)
 	if !validHost(r.Host) {
@@ -92,7 +119,7 @@ func (r TargetRegistration) Normalize() (TargetRegistration, error) {
 		return bad("DB server host must be a host name or IP address")
 	}
 	if r.Port == 0 {
-		r.Port = map[string]int{"postgresql": 5432, "mysql": 3306}[r.Engine]
+		r.Port = defaultPort[r.Engine]
 	}
 	if r.Port < 1 || r.Port > 65535 {
 		return bad("port must be 1-65535")
@@ -115,7 +142,7 @@ func (r TargetRegistration) Normalize() (TargetRegistration, error) {
 	}
 	id := strings.TrimSpace(r.ExpectedIdentity)
 	if id == "" {
-		return bad("expected identity is required (PostgreSQL system_identifier / MySQL server_uuid): client mode never trusts the first identity it sees")
+		return bad("expected identity is required (the target's stable cluster/node identity, or a self-seeded identity marker): client mode never trusts the first identity it sees")
 	}
 	switch r.Engine {
 	case "postgresql":
@@ -127,6 +154,10 @@ func (r TargetRegistration) Normalize() (TargetRegistration, error) {
 		if !reMyIdentity.MatchString(id) {
 			return bad("a MySQL expected identity is the server_uuid")
 		}
+	// elasticsearch, couchdb, cassandra, mongodb, redis, hdfs: no format is
+	// enforced yet (docs/dbsim-nosql-madcat-plan.md §2/§5 phase 0 note) — each
+	// engine's identity-format rule lands with its own phase; only non-empty
+	// is required until then, so registration is never blocked on build order.
 	}
 	r.ExpectedIdentity = id
 	switch r.Mode {
@@ -264,7 +295,7 @@ var TargetsSchemaSQL = []string{
 	`CREATE TABLE IF NOT EXISTS dbsim_targets (
 			id                     text        PRIMARY KEY,
 			display_name           text        NOT NULL,
-			engine                 text        NOT NULL CHECK (engine IN ('postgresql', 'mysql')),
+			engine                 text        NOT NULL CHECK (engine IN ('postgresql', 'mysql', 'elasticsearch', 'couchdb', 'cassandra', 'mongodb', 'redis', 'hdfs')),
 			host                   text        NOT NULL,
 			port                   integer     NOT NULL CHECK (port BETWEEN 1 AND 65535),
 			db_server_host         text        NOT NULL,
@@ -286,6 +317,27 @@ var TargetsSchemaSQL = []string{
 	// Additive migration: targets registered before agent binding get '' and fail
 	// closed (never run, never eligible) until re-registered with an agent.
 	`ALTER TABLE dbsim_targets ADD COLUMN IF NOT EXISTS agent_id text NOT NULL DEFAULT ''`,
+	// Migration: widen the engine CHECK for the six NoSQL corruption-simulation
+	// engines (docs/dbsim-nosql-madcat-plan.md). CREATE TABLE IF NOT EXISTS never
+	// alters an existing table's constraint, so the original two-value CHECK must
+	// be dropped and recreated explicitly; Postgres names a column CHECK
+	// constraint "<table>_<column>_check" by default. The IF NOT EXISTS guard is
+	// on the constraint's own up-to-date definition (it mentions "hdfs"), so
+	// re-running this block after it has already widened the constraint is a
+	// no-op.
+	`DO $$
+		BEGIN
+			IF NOT EXISTS (
+				SELECT 1 FROM pg_constraint
+				WHERE conrelid = 'dbsim_targets'::regclass
+				  AND conname = 'dbsim_targets_engine_check'
+				  AND pg_get_constraintdef(oid) LIKE '%hdfs%'
+			) THEN
+				ALTER TABLE dbsim_targets DROP CONSTRAINT IF EXISTS dbsim_targets_engine_check;
+				ALTER TABLE dbsim_targets ADD CONSTRAINT dbsim_targets_engine_check
+					CHECK (engine IN ('postgresql', 'mysql', 'elasticsearch', 'couchdb', 'cassandra', 'mongodb', 'redis', 'hdfs'));
+			END IF;
+		END $$`,
 }
 
 // SettingsSchemaSQL is the DDL for dbsim_settings (executed in order,

@@ -60,3 +60,25 @@ test('summary counts breaches among measured stages only', () => {
 test('empty report is stated plainly', () => {
   assert.match(summaryLine({}), /No response timing is available/);
 });
+
+import { slaFormValues, parseSlaForm } from '../../src/features/response-timing-model.js';
+
+test('stored SLAs show in minutes', () => {
+  assert.deepEqual(slaFormValues({ detectionMs: 300000, responseMs: 600000, containmentMs: 900000 }), { detection: '5', response: '10', containment: '15' });
+  assert.deepEqual(slaFormValues(null), { detection: '', response: '', containment: '' });
+});
+
+test('a valid form becomes the API body in milliseconds', () => {
+  const r = parseSlaForm({ detection: '5', response: '10', containment: '15' });
+  assert.deepEqual(r.body, { detectionMs: 300000, responseMs: 600000, containmentMs: 900000 });
+});
+
+test('each bad limit is refused with its name', () => {
+  for (const [bad, field] of [['', 'Detection'], ['0', 'Detection'], ['-3', 'Detection'], ['2.5', 'Detection'], ['abc', 'Detection'], ['1441', 'Detection']]) {
+    const r = parseSlaForm({ detection: bad, response: '10', containment: '15' });
+    assert.equal(r.body, undefined, bad);
+    assert.match(r.error, new RegExp(field));
+  }
+  assert.match(parseSlaForm({ detection: '5', response: '', containment: '15' }).error, /Automated response/);
+  assert.match(parseSlaForm({ detection: '5', response: '10', containment: '0' }).error, /Containment/);
+});

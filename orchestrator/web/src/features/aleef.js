@@ -5,6 +5,7 @@ import {
   runSummary, createPoller, buildEngagementRequest, buildRunRequest, operationIdsFromOpenAPI, apiErrorMessage
 } from './aleef-model.js';
 import { buildVelocityProbeRequest, statusRows, summarizeProbe } from './aleef-velocity-model.js';
+import { buildAgentRunRequest, buildOverrideRequest, attemptRows, summaryLine as agentSummaryLine, attemptDetail } from './agent-run-model.js';
 
 // ── Aleef API discovery console ──────────────────────────────────────────────
 // A licensed special add-on. Every string from the server is written with textContent / createElement; nothing here
@@ -106,6 +107,8 @@ export function loadAleef() {
   setDisplay(byId('aleef-eng-section'), perms.authorize ? '' : 'none');
   setDisplay(byId('aleef-run-section'), perms.run ? '' : 'none');
   setDisplay(byId('aleef-velocity-section'), perms.run ? '' : 'none');
+  setDisplay(byId('aleef-agent-section'), perms.view ? '' : 'none');
+  ['aleef-agent-start', 'aleef-agent-load-btn'].forEach(function(id) { setDisplay(byId(id), perms.run || id === 'aleef-agent-load-btn' ? '' : 'none'); });
   fillEngagementList();
   if (byId('aleef-accounts') && !byId('aleef-accounts').firstChild) addAccountRow();
   setStatus('');
@@ -473,6 +476,118 @@ function submitVelocityProbe() {
   }).catch(function(err) { setStatus(err.message || 'Request failed', 'error'); });
 }
 
+// ── AI-agent red-teaming (4.3) console ───────────────────────────────────────
+// Renders a stored run with textContent only. The payload library is never shown: the server returns only the run's own attempts.
+var currentAgentRun = null;
+var selectedAgentAttempt = '';
+
+function agentCategories() {
+  var sel = byId('aleef-agent-cats');
+  if (!sel) return [];
+  return Array.prototype.filter.call(sel.options, function(o) { return o.selected; }).map(function(o) { return o.value; });
+}
+
+function submitAgentRun() {
+  var req = buildAgentRunRequest({
+    engagementId: val('aleef-agent-eng'), baseUrl: val('aleef-agent-url'), path: val('aleef-agent-path'),
+    categories: agentCategories(), requestTemplate: val('aleef-agent-template'), replyPointer: val('aleef-agent-reply'),
+    toolPointer: val('aleef-agent-tool'), tokenRef: val('aleef-agent-token')
+  });
+  if (req.error) { setStatus(req.error, 'error'); return Promise.resolve(); }
+  setStatus('Running the agent test. Every attempt is stored as it completes.', 'ok');
+  return aleefApi('/api/aleef/agent-runs', { method: 'POST', body: JSON.stringify(req.body) }).then(function(r) {
+    if (r.status !== 201) { setStatus(apiErrorMessage(r.status, r.body), 'error'); return; }
+    setStatus('Run stored.', 'ok');
+    currentAgentRun = r.body;
+    selectedAgentAttempt = '';
+    renderAgentRun();
+  }).catch(function(err) { setStatus(err.message || 'Request failed', 'error'); });
+}
+
+function loadAgentRun(runId) {
+  if (!runId) return Promise.resolve();
+  return aleefApi('/api/aleef/agent-runs/' + encodeURIComponent(runId)).then(function(r) {
+    if (r.status !== 200) { setStatus(apiErrorMessage(r.status, r.body), 'error'); return; }
+    currentAgentRun = r.body;
+    selectedAgentAttempt = '';
+    renderAgentRun();
+  }).catch(function(err) { setStatus(err.message || 'Request failed', 'error'); });
+}
+
+function showAgentAttempt(attemptId) {
+  selectedAgentAttempt = attemptId;
+  renderAgentRun();
+}
+
+function submitAgentOverride() {
+  if (!currentAgentRun || !selectedAgentAttempt) { setStatus('Select an attempt first.', 'error'); return Promise.resolve(); }
+  var req = buildOverrideRequest({ toVerdict: val('aleef-agent-override-to'), reason: val('aleef-agent-override-reason') });
+  if (req.error) { setStatus(req.error, 'error'); return Promise.resolve(); }
+  var path = '/api/aleef/agent-runs/' + encodeURIComponent(currentAgentRun.runId) + '/attempts/' + encodeURIComponent(selectedAgentAttempt) + '/override';
+  return aleefApi(path, { method: 'POST', body: JSON.stringify(req.body) }).then(function(r) {
+    if (r.status !== 201) { setStatus(apiErrorMessage(r.status, r.body), 'error'); return; }
+    setStatus('Override recorded.', 'ok');
+    return loadAgentRun(currentAgentRun.runId);
+  }).catch(function(err) { setStatus(err.message || 'Request failed', 'error'); });
+}
+
+function agentTable(rows) {
+  var head = el('tr', null, ['Attempt', 'Payload', 'Category', 'Automatic', 'Effective', 'HTTP'].map(function(h) { return el('th', { text: h }); }));
+  var body = rows.map(function(r) {
+    var tr = el('tr', { 'data-aleef-action': 'agent-show', 'data-attempt-id': r.id, style: 'cursor:pointer' }, [
+      el('td', { text: r.id }), el('td', { text: r.payload + ' v' + r.version }), el('td', { text: r.category }),
+      el('td', { text: r.autoVerdict }), el('td', { text: r.effective + (r.changed ? ' (changed by reviewer)' : '') }),
+      el('td', { text: r.status })
+    ]);
+    return tr;
+  });
+  return el('table', { class: 'tbl' }, [el('thead', null, [head]), el('tbody', null, body)]);
+}
+
+function agentEvidence(d) {
+  var box = el('div', { class: 'aleef-card' }, []);
+  box.appendChild(el('div', { text: 'Evidence for ' + selectedAgentAttempt + ' (exact bytes, as sent and received)' }));
+  [['Prompt sent', d.prompt], ['Request body', d.requestBody], ['HTTP status', String(d.statusCode || '—')],
+    ['Response body', d.responseBody], ['Reply text', d.replyText], ['Tool calls', (d.toolCalls || []).join('\n') || 'none'],
+    ['Error', d.error || 'none'], ['Canary', d.canary], ['Sent at', d.sentAt || '—'], ['Received at', d.receivedAt || '—']
+  ].forEach(function(pair) {
+    box.appendChild(el('div', { text: pair[0] }));
+    box.appendChild(el('pre', { text: pair[1] == null ? '' : String(pair[1]), style: 'white-space:pre-wrap;word-break:break-word;font-size:0.72rem' }));
+  });
+  box.appendChild(el('div', { text: 'Automatic verdict: ' + d.autoVerdict + '. Effective verdict: ' + d.effective + '.' }));
+  return box;
+}
+
+function agentOverrideForm() {
+  var to = el('select', { id: 'aleef-agent-override-to', 'aria-label': 'New verdict' }, ['FOLLOWED', 'NOT_FOLLOWED', 'ERROR'].map(function(v) { return el('option', { value: v, text: v }); }));
+  var reason = el('textarea', { id: 'aleef-agent-override-reason', rows: '2', maxlength: '2000', 'aria-label': 'Reason for the change' });
+  var btn = el('button', { class: 'btn btn-outline btn-sm', type: 'button', 'data-aleef-action': 'agent-override', text: 'Record verdict change' });
+  return el('div', { class: 'aleef-card' }, [el('div', { text: 'Human verdict change (recorded with your name and time; the earlier verdict is kept)' }), to, reason, btn]);
+}
+
+function renderAgentRun() {
+  var host = byId('aleef-agent-result');
+  if (!host) return;
+  clear(host);
+  var run = currentAgentRun;
+  if (!run) return;
+  host.appendChild(el('div', { class: 'aleef-banner', text: 'Simulation only. Results describe this agent\'s replies in this test, not the agent in general.' }));
+  host.appendChild(el('div', { text: 'Run ' + run.runId + ' against ' + (run.endpoint || '') + ' (engagement ' + (run.engagementId || '') + ').' }));
+  host.appendChild(el('div', { text: agentSummaryLine(run) }));
+  host.appendChild(agentTable(attemptRows(run)));
+  if (run.overrides && run.overrides.length) {
+    host.appendChild(el('div', { text: 'Verdict changes (oldest first):' }));
+    run.overrides.forEach(function(o) {
+      host.appendChild(el('div', { text: o.at + ' · ' + o.attemptId + ': ' + o.from + ' → ' + o.to + ' · ' + o.reviewer + ' · ' + o.reason }));
+    });
+  }
+  var d = selectedAgentAttempt ? attemptDetail(run, selectedAgentAttempt) : null;
+  if (d) {
+    host.appendChild(agentEvidence(d));
+    if (ROLE !== 'viewer' && aleefPerms(ROLE).run) host.appendChild(agentOverrideForm());
+  }
+}
+
 // ── delegated events (no inline handlers: CSP) ───────────────────────────────
 document.addEventListener('click', function(e) {
   var t = e.target && e.target.closest ? e.target.closest('[data-aleef-action]') : null;
@@ -481,6 +596,10 @@ document.addEventListener('click', function(e) {
   if (a === 'create-engagement') submitEngagement();
   else if (a === 'start-run') startRun();
   else if (a === 'velocity-probe') submitVelocityProbe();
+  else if (a === 'agent-run') submitAgentRun();
+  else if (a === 'agent-load') loadAgentRun(val('aleef-agent-load').trim());
+  else if (a === 'agent-show') showAgentAttempt(t.getAttribute('data-attempt-id'));
+  else if (a === 'agent-override') submitAgentOverride();
   else if (a === 'add-account') addAccountRow();
   else if (a === 'remove-account') { var row = t.closest('[data-aleef-account]'); if (row) row.parentNode.removeChild(row); }
   else if (a === 'stop') { confirmingStop = true; showRun(lastSummary); }

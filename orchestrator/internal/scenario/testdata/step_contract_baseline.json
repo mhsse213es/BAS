@@ -754,6 +754,36 @@
     "detection": 1,
     "telemetry": 1
   },
+  "dbsim-nosql01-elasticsearch-corruption.yaml": {
+    "cleanup": 0,
+    "detection": 0,
+    "telemetry": 0
+  },
+  "dbsim-nosql02-couchdb-corruption.yaml": {
+    "cleanup": 0,
+    "detection": 0,
+    "telemetry": 0
+  },
+  "dbsim-nosql03-cassandra-corruption.yaml": {
+    "cleanup": 0,
+    "detection": 0,
+    "telemetry": 0
+  },
+  "dbsim-nosql04-mongodb-corruption.yaml": {
+    "cleanup": 0,
+    "detection": 0,
+    "telemetry": 0
+  },
+  "dbsim-nosql05-redis-corruption.yaml": {
+    "cleanup": 0,
+    "detection": 0,
+    "telemetry": 0
+  },
+  "dbsim-nosql06-hdfs-corruption.yaml": {
+    "cleanup": 0,
+    "detection": 0,
+    "telemetry": 0
+  },
   "dcsync-replication-rights-audit.yaml": {
     "cleanup": 0,
     "detection": 0,

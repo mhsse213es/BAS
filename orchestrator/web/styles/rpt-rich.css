@@ -108,6 +108,7 @@ td.rpt-acts { display: table-cell; white-space: nowrap; text-align: right; }
 .rpt-sort select { min-width: 140px; }
 
 .rpt-history { margin-bottom: 18px; }
+.rpt-history .rk-hd { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 6px 16px; }
 .rpt-history thead th { font-size: 0.68rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
 .rpt-history tbody tr:hover td { background: color-mix(in srgb, var(--accent) 4%, transparent); }
 .rpt-file { display: flex; align-items: center; gap: 12px; }
