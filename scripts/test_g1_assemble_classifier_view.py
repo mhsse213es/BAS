@@ -38,7 +38,7 @@ class TestAssemble(unittest.TestCase):
     def test_inlines_sources_in_sorted_path_order(self):
         d = web({**BASE, "src/b.js": "function b() {}\n", "src/a.js": "function a() {}\n", "src/core/z.js": "function z() {}\n"})
         out = v.assemble(d)
-        self.assertIn("<script>\nfunction a() {}\nfunction b() {}\nfunction z() {}\n</script>", out)
+        self.assertIn("<script>\n//g1-module: a.js\nfunction a() {}\n//g1-module: b.js\nfunction b() {}\n//g1-module: core/z.js\nfunction z() {}\n</script>", out)
         self.assertNotIn("%%APP_JS%%", out)
 
     def test_is_byte_identical_across_runs_and_uses_lf(self):

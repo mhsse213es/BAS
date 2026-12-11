@@ -48,6 +48,7 @@ Output: security/g1/G1_INNERHTML_SINK_INVENTORY.csv (+ .json), and a category
 count summary printed to stdout.
 """
 import csv
+import functools
 import hashlib
 import json
 import re
@@ -860,6 +861,148 @@ def call_arg_spans(src, open_idx):
         i += 1
     return None
 
+# ── Helpers that write an argument into the page ────────────────────────────
+# `function put(id, html) { el.innerHTML = html; }` says nothing about what reaches the page; its CALLS do. Such a helper
+# is a "forwarder": every call to it is a sink whose right-hand side is the forwarded argument.
+NAMED_FUNC_RE = re.compile(
+    r"(?<![\w$.])(?:function\s+([A-Za-z_$][\w$]*)\s*\(([^()]*)\)"
+    r"|(?:var|let|const)\s+([A-Za-z_$][\w$]*)\s*=\s*(?:function\s*)?\(([^()]*)\)\s*(?:=>)?)\s*\{")
+MODULE_MARK_RE = re.compile(r"^//g1-module: (.+)$", re.M)
+
+def _matching_brace(src, open_idx):
+    """Index of the '}' closing the '{' at src[open_idx]; len(src) when it cannot be found."""
+    depth, i, quote = 0, open_idx, None
+    while i < len(src):
+        c = src[i]
+        if quote:
+            if c == "\\":
+                i += 2
+                continue
+            if c == quote:
+                quote = None
+            i += 1
+            continue
+        nxt = skip_comment(src, i)
+        if nxt is None:
+            nxt = skip_regex_literal(src, i)
+        if nxt is not None:
+            i = nxt
+            continue
+        if c in "'\"`":
+            quote = c
+        elif c == "{":
+            depth += 1
+        elif c == "}":
+            depth -= 1
+            if depth == 0:
+                return i
+        i += 1
+    return len(src)
+
+def _plus_terms(expr):
+    """Top-level `+` terms of expr, or None when it cannot be split with certainty."""
+    expr = strip_enclosing_parens(expr)
+    terms, depth, start, quote, i = [], 0, 0, None, 0
+    while i < len(expr):
+        c = expr[i]
+        if quote:
+            if c == "\\":
+                i += 2
+                continue
+            if c == quote:
+                quote = None
+        elif c in "'\"":
+            quote = c
+        elif c == "`" or (c == "/" and expr[i + 1:i + 2] in ("/", "*")):
+            return None
+        elif c in "([{":
+            depth += 1
+        elif c in ")]}":
+            depth -= 1
+        elif c == "+" and depth == 0:
+            terms.append(expr[start:i].strip())
+            start = i + 1
+        i += 1
+    terms.append(expr[start:].strip())
+    return terms
+
+def _forwarded_param(rhs, params):
+    """The parameter rhs passes straight through (alone, or between fixed strings), else None."""
+    terms = _plus_terms(rhs)
+    if terms is None:
+        return None
+    used = {t for t in terms if t in params}
+    if len(used) != 1 or any(t not in params and not is_pure_string_literal(t) for t in terms):
+        return None
+    return used.pop()
+
+def _named_functions():
+    out = []
+    for m in NAMED_FUNC_RE.finditer(text):
+        name = m.group(1) or m.group(3)
+        raw = m.group(2) if m.group(1) else m.group(4)
+        params = [p.split("=")[0].strip() for p in (raw or "").split(",") if p.strip()]
+        out.append((name, params, m.start(), _matching_brace(text, m.end() - 1)))
+    return out
+
+def _module_at(marks, pos):
+    name = ""
+    for start, mod in marks:
+        if start > pos:
+            break
+        name = mod
+    return name
+
+def _in_comment(pos):
+    """True when pos sits in a // or /* */ comment that opens on its own line, or on a ' * ' continuation line."""
+    before = text[text.rfind("\n", 0, pos) + 1:pos]
+    code = re.sub(r"'(?:\\.|[^'\\])*'|\"(?:\\.|[^\"\\])*\"", "''", before)
+    code = re.sub(r"/\*.*?\*/", "", code)
+    return "//" in code or "/*" in code or code.lstrip().startswith("*")
+
+def forwarder_call_sinks(direct):
+    """Sinks for the calls of every forwarder, following helpers that hand their parameter to another forwarder."""
+    functions = _named_functions()
+    marks = [(m.start(), m.group(1).strip()) for m in MODULE_MARK_RE.finditer(text)]
+    defines = {(_module_at(marks, start), name) for name, _p, start, _e in functions}
+    found, done = {}, set()
+    queue = [(pos, rhs) for pos, _op, _lhs, rhs, readable in direct if readable]
+    while queue:
+        pos, rhs = queue.pop()
+        holders = [f for f in functions if f[2] < pos < f[3] and _forwarded_param(rhs, f[1])]
+        if not holders:
+            continue
+        name, params, start, _end = max(holders, key=lambda f: f[2])
+        k = params.index(_forwarded_param(rhs, params))
+        home = _module_at(marks, start)
+        if (home, name, k) in done:
+            continue
+        done.add((home, name, k))
+        for m in re.finditer(r"(?<![\w$.])(?<!function )" + re.escape(name) + r"\s*\(", text):
+            module = _module_at(marks, m.start())
+            if _in_comment(m.start()):
+                continue
+            if module != home and (module, name) in defines:
+                continue  # that module's own function of the same name
+            paren = m.end() - 1
+            spans = call_arg_spans(text, paren)
+            if spans is not None:
+                if len(spans) <= k:
+                    continue
+                arg = text[spans[k][0]:spans[k][1]].strip()
+                target = ", ".join(text[s:e].strip() for i, (s, e) in enumerate(spans) if i != k)
+                readable = True
+            else:
+                raw_start = skip_ws(text, m.end())
+                arg = text[raw_start:find_rhs_end(text, raw_start)].strip()
+                target, readable = arg.split(",")[0], False
+            target = re.sub(r"\s+", " ", target)[:80]
+            found[(m.start(), name)] = (m.start(), "call:" + name, target, arg, readable)
+            if readable:
+                queue.append((m.start(), arg))
+    return list(found.values())
+
+@functools.lru_cache(maxsize=None)  # the tracer asks once per sink; the view does not change
 def iter_sinks():
     """Every place the view parses a string as HTML, in source order, as
     (pos, op, lhs, rhs, readable): `X.innerHTML = / +=` (op '=' / '+=') and `X.insertAdjacentHTML(position, html)`
@@ -879,6 +1022,7 @@ def iter_sinks():
         else:
             raw_start = skip_ws(text, m.end())
             found.append((m.start(), INSERT_OP, lhs, text[raw_start:find_rhs_end(text, raw_start)].strip(), False))
+    found.extend(forwarder_call_sinks(found))
     return sorted(found, key=lambda s: s[0])
 
 def find_sinks():
