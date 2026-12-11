@@ -1,207 +1,196 @@
 line,function,original_category,resolved_category,notes,rhs
-5064,loadADCoverage,indirect_builder,escaped,failureHtml() @L4778 (scope-resolved): 1 return(s) -> escaped,"failureHtml('AD coverage', (e && e.failure) || { kind: 'error' }, 'loadADCoverage')"
-5190,renderFilters,indirect_builder,unescaped_html,pfSet() @L5180 (scope-resolved): 1 return(s) -> unescaped_html,"'<div class=""adc-filters"">' +
+5162,loadADCoverage,indirect_builder,escaped,failureHtml() @L4876 (scope-resolved): 1 return(s) -> escaped,"failureHtml('AD coverage', (e && e.failure) || { kind: 'error' }, 'loadADCoverage')"
+5288,renderFilters,indirect_builder,unescaped_html,pfSet() @L5278 (scope-resolved): 1 return(s) -> unescaped_html,"'<div class=""adc-filters"">' +
     '<div class=""adc-frow""><span class=""adc-flbl"">Family</span><div class=""adc-chips"">' + pfSet('family', M.familyOptions(caps), _adFilter.family) + '</div></div>' +
     "
-6311,loadAgtOverview,indirect_builder,unescaped_html,overviewHtml() @L6224 (scope-resolved): 2 return(s) -> unescaped_html,overviewHtml(a)
-6312,loadAgtOverview,indirect_builder,escaped,tabFail() @L6185 (scope-resolved): 1 return(s) -> escaped,tabFail(e)
-6368,loadAgtScenarios,indirect_builder,escaped,tabFail() @L6185 (scope-resolved): 1 return(s) -> escaped,tabFail(e)
-6553,loadAgtHealth,indirect_builder,escaped,tabFail() @L6185 (scope-resolved): 1 return(s) -> escaped,tabFail(e)
-6563,loadAgtRisk,indirect_builder,escaped,tabFail() @L6185 (scope-resolved): 1 return(s) -> escaped,tabFail(e)
-6643,renderAgtRisk,indirect_variable,unescaped_html,7 assignment(s) to 'h' inside renderAgtRisk() @L6593 (scope-resolved) -> unescaped_html,h
-6694,loadAgtAttackPath,indirect_builder,escaped,tabFail() @L6185 (scope-resolved): 1 return(s) -> escaped,tabFail(e)
-6887,renderComplianceReport,indirect_builder,partial_escaped,grid(): no declaration found anywhere in file; kpi() @L4695 (scope-resolved): 1 return(s) -> partial_escaped,"grid(4, [
-    kpi({ label: 'Resisted', value: resisted, sub: 'Every mapped technique ran; none succeeded', icon: 'ok', tone: 'ok' }),
-    kpi({ label: 'Failed', value: failed, sub: 'At least one execu"
-7162,setAgentsViewRich,indirect_builder,unescaped_text,agentRiskInsightsHtml() @L7115 (scope-resolved): 4 return(s) -> unescaped_text,agentRiskInsightsHtml((d && d.agents) || [])
-7486,paintAgentTable,indirect_builder,escaped,emptyHtml() @L7475 (scope-resolved): 1 return(s) -> escaped,"'<div class=""agt-empty"">' + emptyHtml(ctx.filtering) + '</div>'"
-7490,paintAgentTable,indirect_builder,partial_escaped,skeletonHtml() @L7458 (scope-resolved): 1 return(s) -> partial_escaped,skeletonHtml()
-9071,paintAll,indirect_builder,partial_escaped,allJobsRows() @L9041 (scope-resolved): 5 return(s) -> partial_escaped,allJobsRows()
-9144,renderDetail,indirect_variable,indirect_builder,8 assignment(s) to 'html' inside renderDetail() @L9136 (scope-resolved) -> indirect_builder,html
-9153,renderDetail,indirect_variable,indirect_builder,8 assignment(s) to 'html' inside renderDetail() @L9136 (scope-resolved) -> indirect_builder,html
-9192,apiInvFilter,indirect_builder,unescaped_html,opsBody() @L9175 (scope-resolved): 2 return(s) -> unescaped_html,opsBody()
-9246,refreshJobs,indirect_builder,partial_escaped,jobsRows() @L9212 (scope-resolved): 4 return(s) -> partial_escaped,jobsRows()
-9270,apiInvJobsMore,indirect_builder,partial_escaped,jobsRows() @L9212 (scope-resolved): 4 return(s) -> partial_escaped,jobsRows()
-9317,apiInvImport,indirect_variable,escaped,2 assignment(s) to 'html' inside apiInvImport() @L9299 (scope-resolved) -> escaped,html
-9382,apiInvPlanBinding,indirect_builder,partial_escaped,planHtml() @L9348 (scope-resolved): 4 return(s) -> partial_escaped,"err ? '<p class=""ai-err"">' + x(err) + '</p>' : planHtml(r)"
-9383,apiInvPlanBinding,indirect_builder,escaped,failText() @L9362 (scope-resolved): 1 return(s) -> escaped,"'<p class=""ai-err"">' + failText(e) + '</p>'"
-9398,apiInvSaveBinding,indirect_variable,indirect_builder,1 assignment(s) to 'html' inside apiInvSaveBinding() @L9387 (scope-resolved) -> indirect_builder,html
-9399,apiInvSaveBinding,indirect_builder,escaped,failText() @L9362 (scope-resolved): 1 return(s) -> escaped,"'<p class=""ai-err"">' + failText(e) + '</p>'"
-9427,apiInvRunBound,indirect_builder,escaped,failText() @L9362 (scope-resolved): 1 return(s) -> escaped,"'<p class=""ai-err"">' + failText(e) + '</p>'"
-9448,tick,indirect_builder,partial_escaped,jobHtml() @L9460 (scope-resolved): 2 return(s) -> partial_escaped,jobHtml(j)
-9454,tick,indirect_builder,escaped,failText() @L9362 (scope-resolved): 1 return(s) -> escaped,"'<p class=""ai-err"">Lost contact with the server: ' + failText(e) + '</p>'"
-9511,wmsg,indirect_variable,unclear,"no assignment to 'html' found inside its real enclosing function (wmsg() @L9511, scope-resolved by position) -- likely a function parameter, needs a caller-level trace",html
-9670,apiInvSaveSchedule,indirect_builder,escaped,failText() @L9362 (scope-resolved): 1 return(s) -> escaped,"'<p class=""ai-err"">' + failText(e) + '</p>'"
-9786,execUnavailable,indirect_builder,escaped,failureHtml() @L4778 (scope-resolved): 1 return(s) -> escaped,"failureHtml('the executive dashboard', fail, 'loadExecDashboard')"
-9986,dispatchAPCollect,indirect_builder,unescaped_html,_apStep() @L9947 (scope-resolved): 1 return(s) -> unescaped_html; _apTimestamp() @L9954 (scope-resolved): 1 return(s) -> unescaped_text,"_apStep('done', 'Collection started for ' + x(agentLabel) + ' at ' + _apTimestamp(),
+5938,renderAdversaryLibrary,indirect_builder,escaped,noMatch() @L5461 (scope-resolved): 1 return(s) -> escaped,"noMatch('threat actors', [q, sq].filter(Boolean).join(' '))"
+6424,loadAgtOverview,indirect_builder,unescaped_html,overviewHtml() @L6337 (scope-resolved): 2 return(s) -> unescaped_html,overviewHtml(a)
+6425,loadAgtOverview,indirect_builder,escaped,tabFail() @L6298 (scope-resolved): 1 return(s) -> escaped,tabFail(e)
+6481,loadAgtScenarios,indirect_builder,escaped,tabFail() @L6298 (scope-resolved): 1 return(s) -> escaped,tabFail(e)
+6666,loadAgtHealth,indirect_builder,escaped,tabFail() @L6298 (scope-resolved): 1 return(s) -> escaped,tabFail(e)
+6676,loadAgtRisk,indirect_builder,escaped,tabFail() @L6298 (scope-resolved): 1 return(s) -> escaped,tabFail(e)
+6756,renderAgtRisk,indirect_variable,unescaped_html,7 assignment(s) to 'h' inside renderAgtRisk() @L6706 (scope-resolved) -> unescaped_html,h
+6807,loadAgtAttackPath,indirect_builder,escaped,tabFail() @L6298 (scope-resolved): 1 return(s) -> escaped,tabFail(e)
+7000,renderComplianceReport,indirect_builder,unclear,grid(): no declaration found anywhere in file,"grid(4, [
+    g1safe({ label: 'Resisted', value: resisted, sub: 'Every mapped technique ran; none succeeded', icon: 'ok', tone: 'ok' }),
+    g1safe({ label: 'Failed', value: failed, sub: 'At least one"
+7362,setAgentsViewRich,indirect_builder,unescaped_text,agentRiskInsightsHtml() @L7315 (scope-resolved): 4 return(s) -> unescaped_text,agentRiskInsightsHtml((d && d.agents) || [])
+7686,paintAgentTable,indirect_builder,escaped,emptyHtml() @L7675 (scope-resolved): 1 return(s) -> escaped,"'<div class=""agt-empty"">' + emptyHtml(ctx.filtering) + '</div>'"
+7690,paintAgentTable,indirect_builder,partial_escaped,skeletonHtml() @L7658 (scope-resolved): 1 return(s) -> partial_escaped,skeletonHtml()
+9511,paintAll,indirect_builder,partial_escaped,allJobsRows() @L9481 (scope-resolved): 5 return(s) -> partial_escaped,allJobsRows()
+9584,renderDetail,indirect_variable,indirect_builder,8 assignment(s) to 'html' inside renderDetail() @L9576 (scope-resolved) -> indirect_builder,html
+9593,renderDetail,indirect_variable,indirect_builder,8 assignment(s) to 'html' inside renderDetail() @L9576 (scope-resolved) -> indirect_builder,html
+9632,apiInvFilter,indirect_builder,unescaped_html,opsBody() @L9615 (scope-resolved): 2 return(s) -> unescaped_html,opsBody()
+9686,refreshJobs,indirect_builder,partial_escaped,jobsRows() @L9652 (scope-resolved): 4 return(s) -> partial_escaped,jobsRows()
+9710,apiInvJobsMore,indirect_builder,partial_escaped,jobsRows() @L9652 (scope-resolved): 4 return(s) -> partial_escaped,jobsRows()
+9757,apiInvImport,indirect_variable,escaped,2 assignment(s) to 'html' inside apiInvImport() @L9739 (scope-resolved) -> escaped,html
+9822,apiInvPlanBinding,indirect_builder,partial_escaped,planHtml() @L9788 (scope-resolved): 4 return(s) -> partial_escaped,"err ? '<p class=""ai-err"">' + x(err) + '</p>' : planHtml(r)"
+9823,apiInvPlanBinding,indirect_builder,escaped,failText() @L9802 (scope-resolved): 1 return(s) -> escaped,"'<p class=""ai-err"">' + failText(e) + '</p>'"
+9838,apiInvSaveBinding,indirect_variable,indirect_builder,1 assignment(s) to 'html' inside apiInvSaveBinding() @L9827 (scope-resolved) -> indirect_builder,html
+9839,apiInvSaveBinding,indirect_builder,escaped,failText() @L9802 (scope-resolved): 1 return(s) -> escaped,"'<p class=""ai-err"">' + failText(e) + '</p>'"
+9867,apiInvRunBound,indirect_builder,escaped,failText() @L9802 (scope-resolved): 1 return(s) -> escaped,"'<p class=""ai-err"">' + failText(e) + '</p>'"
+9888,tick,indirect_builder,partial_escaped,jobHtml() @L9900 (scope-resolved): 2 return(s) -> partial_escaped,jobHtml(j)
+9894,tick,indirect_builder,escaped,failText() @L9802 (scope-resolved): 1 return(s) -> escaped,"'<p class=""ai-err"">Lost contact with the server: ' + failText(e) + '</p>'"
+9951,wmsg,indirect_variable,unclear,"no assignment to 'html' found inside its real enclosing function (wmsg() @L9951, scope-resolved by position) -- likely a function parameter, needs a caller-level trace",html
+10110,apiInvSaveSchedule,indirect_builder,escaped,failText() @L9802 (scope-resolved): 1 return(s) -> escaped,"'<p class=""ai-err"">' + failText(e) + '</p>'"
+10226,execUnavailable,indirect_builder,escaped,failureHtml() @L4876 (scope-resolved): 1 return(s) -> escaped,"failureHtml('the executive dashboard', fail, 'loadExecDashboard')"
+10426,dispatchAPCollect,indirect_builder,unescaped_html,_apStep() @L10387 (scope-resolved): 1 return(s) -> unescaped_html; _apTimestamp() @L10394 (scope-resolved): 1 return(s) -> unescaped_text,"_apStep('done', 'Collection started for ' + x(agentLabel) + ' at ' + _apTimestamp(),
         targets.length + ' target' + (targets.length === 1 ? '' : 's') + ' queued — job ' + (r.job ? r.job.id.slice"
-10655,agentsUnavailable,indirect_builder,escaped,failureHtml() @L4778 (scope-resolved): 1 return(s) -> escaped,"failureHtml('agents', fail, 'loadAgents')"
-10756,renderAgentInsights,indirect_builder,indirect_builder,agentInsightsHtml() @L7070 (scope-resolved): 1 return(s) -> indirect_builder,"agentInsightsHtml(state.agents, state.agentTotals)"
-10758,renderAgentInsights,indirect_builder,unescaped_text,agentOperationalHtml() @L7081 (scope-resolved): 3 return(s) -> unescaped_text,"agentOperationalHtml(state.agents, state.agentTotals)"
-11296,scenariosUnavailable,indirect_builder,escaped,failureHtml() @L4778 (scope-resolved): 1 return(s) -> escaped,"failureHtml('scenarios', fail, 'loadScenarios')"
-11338,approveForLocalUse,indirect_builder,partial_escaped,approveSummaryHTML() @L11347 (scope-resolved): 2 return(s) -> partial_escaped,approveSummaryHTML(d)
-11548,paintScenarios,indirect_builder,unclear,scnCatsHtml(): no declaration found anywhere in file,"scnCatsHtml(rows, view)"
-11553,paintScenarios,indirect_builder,unclear,scnToolbarHtml(): no declaration found anywhere in file,scnToolbarHtml(special)
-11840,attackPathUnavailable,indirect_builder,escaped,failureHtml() @L4778 (scope-resolved): 1 return(s) -> escaped,"failureHtml('attack-path data', fail, 'loadAttackPath')"
-11886,loadLicenseInfo,indirect_builder,escaped,failureHtml() @L4778 (scope-resolved): 1 return(s) -> escaped,"failureHtml('the license', lfail, 'loadLicenseInfo')"
-11956,loadBackups,indirect_builder,escaped,failureHtml() @L4778 (scope-resolved): 1 return(s) -> escaped,"failureHtml('backups', bfail, 'loadBackups')"
-12078,fetchAuditPage,indirect_builder,escaped,failureHtml() @L4778 (scope-resolved): 1 return(s) -> escaped,"'<tr><td colspan=""6"">' + failureHtml('audit logs', afail, 'loadAuditLogs') + '</td></tr>'"
-12555,renderCARotation,indirect_variable,escaped,4 assignment(s) to 'html' inside renderCARotation() @L12541 (scope-resolved) -> escaped,html
-12664,campaignsUnavailable,indirect_builder,escaped,failureHtml() @L4778 (scope-resolved): 1 return(s) -> escaped,"failureHtml('campaigns', fail, 'loadCampaigns')"
-12681,renderCampaignToolbar,indirect_builder,unescaped_html,seg() @L4732 (scope-resolved): 1 return(s) -> unescaped_html,"list.length ? seg(chips, CAMPAIGN_TAB, 'setCampaignTab') : ''"
-12835,kvRow,indirect_variable,escaped,3 assignment(s) to 'foot' inside openCampaignDetail() @L12758 (scope-resolved) -> escaped,foot
-12867,rowf,indirect_builder,unescaped_html,hdr() @L12859 (scope-resolved): 1 return(s) -> unescaped_html,"hdr('Recommended next steps') + '<div class=""tiny muted"">No open findings for this campaign.</div>'"
-12950,openCampaignLaunch,indirect_variable,static,2 assignment(s) to 'opts' inside openCampaignLaunch() @L12922 (scope-resolved) -> static,opts
-13669,renderResult,indirect_variable,escaped,4 assignment(s) to 'html' inside renderResult() @L13659 (scope-resolved) -> escaped,html
-14000,loadCalderaStatus,indirect_variable,static,3 assignment(s) to 'dot' inside loadCalderaStatus() @L13976 (scope-resolved) -> static,dot
-14083,openConfirmDiffModal,indirect_variable,unclear,"no assignment to 'diffHtml' found inside its real enclosing function (openConfirmDiffModal() @L14080, scope-resolved by position) -- likely a function parameter, needs a caller-level trace",diffHtml
-14494,covAnalyticsUnavailable,indirect_builder,escaped,failureHtml() @L4778 (scope-resolved): 1 return(s) -> escaped,"failureHtml('coverage analytics', fail, 'loadCoverageAnalytics')"
-14600,renderCoverageAnalytics,indirect_builder,unescaped_html,g1card(): no declaration found anywhere in file; tableWrap() @L14537 (scope-resolved): 1 return(s) -> unescaped_html,"g1card('Biggest gaps, fix these first', gp.length ? tableWrap([['Technique'], ['Tactic'], ['Coverage'], ['Result']], gp.map(function(g) {
+11095,agentsUnavailable,indirect_builder,escaped,failureHtml() @L4876 (scope-resolved): 1 return(s) -> escaped,"failureHtml('agents', fail, 'loadAgents')"
+11196,renderAgentInsights,indirect_builder,indirect_builder,agentInsightsHtml() @L7270 (scope-resolved): 1 return(s) -> indirect_builder,"agentInsightsHtml(state.agents, state.agentTotals)"
+11198,renderAgentInsights,indirect_builder,unescaped_text,agentOperationalHtml() @L7281 (scope-resolved): 3 return(s) -> unescaped_text,"agentOperationalHtml(state.agents, state.agentTotals)"
+11736,scenariosUnavailable,indirect_builder,escaped,failureHtml() @L4876 (scope-resolved): 1 return(s) -> escaped,"failureHtml('scenarios', fail, 'loadScenarios')"
+11778,approveForLocalUse,indirect_builder,partial_escaped,approveSummaryHTML() @L11787 (scope-resolved): 2 return(s) -> partial_escaped,approveSummaryHTML(d)
+11988,paintScenarios,indirect_builder,unclear,scnCatsHtml(): no declaration found anywhere in file,"scnCatsHtml(rows, view)"
+11993,paintScenarios,indirect_builder,unclear,scnToolbarHtml(): no declaration found anywhere in file,scnToolbarHtml(special)
+12303,attackPathUnavailable,indirect_builder,escaped,failureHtml() @L4876 (scope-resolved): 1 return(s) -> escaped,"failureHtml('attack-path data', fail, 'loadAttackPath')"
+12349,loadLicenseInfo,indirect_builder,escaped,failureHtml() @L4876 (scope-resolved): 1 return(s) -> escaped,"failureHtml('the license', lfail, 'loadLicenseInfo')"
+12419,loadBackups,indirect_builder,escaped,failureHtml() @L4876 (scope-resolved): 1 return(s) -> escaped,"failureHtml('backups', bfail, 'loadBackups')"
+12541,fetchAuditPage,indirect_builder,escaped,failureHtml() @L4876 (scope-resolved): 1 return(s) -> escaped,"'<tr><td colspan=""6"">' + failureHtml('audit logs', afail, 'loadAuditLogs') + '</td></tr>'"
+13018,renderCARotation,indirect_variable,escaped,4 assignment(s) to 'html' inside renderCARotation() @L13004 (scope-resolved) -> escaped,html
+13128,campaignsUnavailable,indirect_builder,escaped,failureHtml() @L4876 (scope-resolved): 1 return(s) -> escaped,"failureHtml('campaigns', fail, 'loadCampaigns')"
+13299,kvRow,indirect_variable,escaped,3 assignment(s) to 'foot' inside openCampaignDetail() @L13222 (scope-resolved) -> escaped,foot
+13331,rowf,indirect_builder,unescaped_html,hdr() @L13323 (scope-resolved): 1 return(s) -> unescaped_html,"hdr('Recommended next steps') + '<div class=""tiny muted"">No open findings for this campaign.</div>'"
+13414,openCampaignLaunch,indirect_variable,static,2 assignment(s) to 'opts' inside openCampaignLaunch() @L13386 (scope-resolved) -> static,opts
+14133,renderResult,indirect_variable,escaped,4 assignment(s) to 'html' inside renderResult() @L14123 (scope-resolved) -> escaped,html
+14464,loadCalderaStatus,indirect_variable,static,3 assignment(s) to 'dot' inside loadCalderaStatus() @L14440 (scope-resolved) -> static,dot
+14547,openConfirmDiffModal,indirect_variable,unclear,"no assignment to 'diffHtml' found inside its real enclosing function (openConfirmDiffModal() @L14544, scope-resolved by position) -- likely a function parameter, needs a caller-level trace",diffHtml
+14958,covAnalyticsUnavailable,indirect_builder,escaped,failureHtml() @L4876 (scope-resolved): 1 return(s) -> escaped,"failureHtml('coverage analytics', fail, 'loadCoverageAnalytics')"
+15064,renderCoverageAnalytics,indirect_builder,unescaped_html,g1card(): no declaration found anywhere in file; tableWrap() @L15001 (scope-resolved): 1 return(s) -> unescaped_html,"g1card('Biggest gaps, fix these first', gp.length ? tableWrap([['Technique'], ['Tactic'], ['Coverage'], ['Result']], gp.map(function(g) {
         return '<tr class=""cov-row"" tabindex=""0""' + x('click',"
-14634,renderPrivilegeCoverage,indirect_builder,unescaped_html,g1card(): no declaration found anywhere in file; tableWrap() @L14537 (scope-resolved): 1 return(s) -> unescaped_html,"'<div class=""rk-grid g2"">' +
+15098,renderPrivilegeCoverage,indirect_builder,unescaped_html,g1card(): no declaration found anywhere in file; tableWrap() @L15001 (scope-resolved): 1 return(s) -> unescaped_html,"'<div class=""rk-grid g2"">' +
     g1card('Privilege tier coverage', '<div class=""cov-tiers"">' + tierRings + '</div>' +
       tableWrap([['Tier'], ['Attempted', 'u-center'], ['Prevented', 'u-center'], ["
-14668,utlUnavailable,indirect_builder,escaped,failureHtml() @L4778 (scope-resolved): 1 return(s) -> escaped,"'<tr><td colspan=""9"">' + failureHtml('the technique library', fail, 'loadUnifiedTechniques') + '</td></tr>'"
-14771,threatExposureUnavailable,indirect_builder,unclear,failureHtml() @L4778 (scope-resolved): 1 return(s) -> escaped; g1card(): no declaration found anywhere in file,"g1card('Tracked threats', failureHtml('threat exposure', fail, 'loadThreatExposure'))"
-14772,threatExposureUnavailable,indirect_builder,unclear,failureHtml() @L4778 (scope-resolved): 1 return(s) -> escaped; g1card(): no declaration found anywhere in file,"g1card('Live Threat Coverage', failureHtml('threat exposure', fail, 'loadThreatExposure'))"
-14870,cell,indirect_variable,unclear,"no assignment to 'html' found inside its real enclosing function (cell() @L14870, scope-resolved by position) -- likely a function parameter, needs a caller-level trace",html
-15482,cell,indirect_variable,unclear,"no assignment to 'html' found inside its real enclosing function (cell() @L15482, scope-resolved by position) -- likely a function parameter, needs a caller-level trace",html
-15745,openDrawer,indirect_variable,unclear,"no assignment to 'bodyHtml' found inside its real enclosing function (openDrawer() @L15741, scope-resolved by position) -- likely a function parameter, needs a caller-level trace",bodyHtml
-16155,renderDBSim,indirect_variable,unescaped_html,10 assignment(s) to 'body' inside renderDBSim() @L16142 (scope-resolved) -> unescaped_html,body
-17000,loadRuns,indirect_builder,escaped,queueError() @L16974 (scope-resolved): 1 return(s) -> escaped,"queueError('Could not load runs', e.message || 'unknown error', 'loadVerificationTab')"
-17081,vfLoadQueue,indirect_builder,escaped,queueError() @L16974 (scope-resolved): 1 return(s) -> escaped,"queueError('Could not load verifications', e.message || 'unknown error', 'vfLoadQueue')"
-17180,vfPaintHost,indirect_builder,partial_escaped,skeletonHtml() @L7458 (scope-resolved): 1 return(s) -> partial_escaped,skeletonHtml()
-17908,set,indirect_variable,unclear,"no assignment to 'h' found inside its real enclosing function (set() @L17908, scope-resolved by position) -- likely a function parameter, needs a caller-level trace",h
-18011,count,indirect_builder,unescaped_html,covSegHtml() @L10765 (scope-resolved): 1 return(s) -> unescaped_html,"covSegHtml(items, EMAIL_CAMPAIGNS_TAB, 'setEmailCampaignsTab', count)"
-18133,count,indirect_builder,unescaped_html,covSegHtml() @L10765 (scope-resolved): 1 return(s) -> unescaped_html,"covSegHtml(items, EMAIL_RUNS_TAB, 'setEmailRunsTab', count)"
-18704,_renderVexPreviewList,indirect_builder,unescaped_html,_renderVexPreviewSection() @L18709 (scope-resolved): 4 return(s) -> unescaped_html,"_renderVexPreviewSection('art', 'ART', artFiltered, _vexPreviewArtCollapsed) +
+15132,utlUnavailable,indirect_builder,escaped,failureHtml() @L4876 (scope-resolved): 1 return(s) -> escaped,"'<tr><td colspan=""9"">' + failureHtml('the technique library', fail, 'loadUnifiedTechniques') + '</td></tr>'"
+15235,threatExposureUnavailable,indirect_builder,unclear,failureHtml() @L4876 (scope-resolved): 1 return(s) -> escaped; g1card(): no declaration found anywhere in file,"g1card('Tracked threats', failureHtml('threat exposure', fail, 'loadThreatExposure'))"
+15236,threatExposureUnavailable,indirect_builder,unclear,failureHtml() @L4876 (scope-resolved): 1 return(s) -> escaped; g1card(): no declaration found anywhere in file,"g1card('Live Threat Coverage', failureHtml('threat exposure', fail, 'loadThreatExposure'))"
+15334,cell,indirect_variable,unclear,"no assignment to 'html' found inside its real enclosing function (cell() @L15334, scope-resolved by position) -- likely a function parameter, needs a caller-level trace",html
+15946,cell,indirect_variable,unclear,"no assignment to 'html' found inside its real enclosing function (cell() @L15946, scope-resolved by position) -- likely a function parameter, needs a caller-level trace",html
+16209,openDrawer,indirect_variable,unclear,"no assignment to 'bodyHtml' found inside its real enclosing function (openDrawer() @L16205, scope-resolved by position) -- likely a function parameter, needs a caller-level trace",bodyHtml
+16560,put,indirect_variable,unclear,"no assignment to 'html' found inside its real enclosing function (put() @L16560, scope-resolved by position) -- likely a function parameter, needs a caller-level trace",html
+17648,loadRuns,indirect_builder,escaped,queueError() @L17622 (scope-resolved): 1 return(s) -> escaped,"queueError('Could not load runs', e.message || 'unknown error', 'loadVerificationTab')"
+17729,vfLoadQueue,indirect_builder,escaped,queueError() @L17622 (scope-resolved): 1 return(s) -> escaped,"queueError('Could not load verifications', e.message || 'unknown error', 'vfLoadQueue')"
+17828,vfPaintHost,indirect_builder,partial_escaped,skeletonHtml() @L7658 (scope-resolved): 1 return(s) -> partial_escaped,skeletonHtml()
+18556,set,indirect_variable,unclear,"no assignment to 'h' found inside its real enclosing function (set() @L18556, scope-resolved by position) -- likely a function parameter, needs a caller-level trace",h
+18659,count,indirect_builder,unescaped_html,covSegHtml() @L11205 (scope-resolved): 1 return(s) -> unescaped_html,"covSegHtml(items, EMAIL_CAMPAIGNS_TAB, 'setEmailCampaignsTab', count)"
+18781,count,indirect_builder,unescaped_html,covSegHtml() @L11205 (scope-resolved): 1 return(s) -> unescaped_html,"covSegHtml(items, EMAIL_RUNS_TAB, 'setEmailRunsTab', count)"
+19352,_renderVexPreviewList,indirect_builder,unescaped_html,_renderVexPreviewSection() @L19357 (scope-resolved): 4 return(s) -> unescaped_html,"_renderVexPreviewSection('art', 'ART', artFiltered, _vexPreviewArtCollapsed) +
     _renderVexPreviewSection('caldera', 'Caldera', calderaFiltered, _vexPreviewCalderaCollapsed)"
-19508,fmt,indirect_variable,unescaped_html,16 assignment(s) to 'html' inside renderEvidencePanel() @L19246 (scope-resolved) -> unescaped_html,html
-19925,usersUnavailable,indirect_builder,escaped,failureHtml() @L4778 (scope-resolved): 1 return(s) -> escaped,"failureHtml('users', fail, 'loadUsers')"
-20021,dashUnavailable,indirect_builder,escaped,failureHtml() @L4778 (scope-resolved): 1 return(s) -> escaped,"failureHtml('the dashboard data', fail, 'loadDashboard')"
-20422,paint,indirect_builder,unescaped_html,skeleton() @L20306 (scope-resolved): 2 return(s) -> unescaped_html,"skeleton(kind, mode)"
-20451,setExError,indirect_builder,escaped,failureHtml() @L4778 (scope-resolved): 1 return(s) -> escaped,"failureHtml('exercise data', fail && typeof fail === 'object' ? fail : { kind: 'error' }, 'loadExercisesTab')"
-20486,setExPlansError,indirect_builder,escaped,failureHtml() @L4778 (scope-resolved): 1 return(s) -> escaped,"failureHtml('exercise plans', fail && typeof fail === 'object' ? fail : { kind: 'error' }, 'loadExercisesTab')"
-20817,renderExfilChainPanel,indirect_builder,unescaped_text,exfilChainHTML() @L20788 (scope-resolved): 1 return(s) -> partial_escaped; exfilChainModel() @L20760 (scope-resolved): 2 return(s) -> unescaped_text,exfilChainHTML(exfilChainModel(report))
-21045,paintTable,indirect_builder,unescaped_html,expFilterOpts() @L32374 (scope-resolved): 1 return(s) -> unescaped_text; seg() @L4732 (scope-resolved): 1 return(s) -> unescaped_html,"seg(expFilterOpts(ASSETS), FILTER, 'setExposureFilter')"
-21095,renderUnavailable,indirect_builder,unclear,failureHtml() @L4778 (scope-resolved): 1 return(s) -> escaped; g1card(): no declaration found anywhere in file; noteHtml() @L21002 (scope-resolved): 1 return(s) -> escaped,"g1card(TITLE, failureHtml('exposure assets', fail, 'loadExposureAssets'), { actions: noteHtml() })"
-21122,loadExposureAssets,indirect_builder,unclear,g1card(): no declaration found anywhere in file; noteHtml() @L21002 (scope-resolved): 1 return(s) -> escaped,"g1card(TITLE, '<div class=""empty"">Loading…</div>', { flush: true, actions: noteHtml() })"
-21131,loadExposureAssets,indirect_builder,unclear,g1card(): no declaration found anywhere in file; noteHtml() @L21002 (scope-resolved): 1 return(s) -> escaped,"g1card(TITLE, g1safe('path', 'No assets found', 'Enroll an agent or run attack-path collection.'), { actions: noteHtml() })"
-21134,loadExposureAssets,indirect_builder,partial_escaped,skeletonHtml() @L7458 (scope-resolved): 1 return(s) -> partial_escaped,skeletonHtml()
-21138,loadExposureAssets,indirect_builder,unescaped_html,chartsHtml() @L21107 (scope-resolved): 2 return(s) -> unescaped_html,chartsHtml()
-21261,openExposureDetail,indirect_variable,indirect_builder,8 assignment(s) to 'h' inside openExposureDetail() @L21197 (scope-resolved) -> indirect_builder,h
-21350,renderFactoryHealthKpis,indirect_builder,unclear,grid(): no declaration found anywhere in file; tileHtml() @L7045 (scope-resolved): 1 return(s) -> escaped,"'<h4 class=""sec-label"">Throughput and quality</h4>' + grid(3, M.kpiTiles(r).map(function(t) {
+20156,fmt,indirect_variable,unescaped_html,16 assignment(s) to 'html' inside renderEvidencePanel() @L19894 (scope-resolved) -> unescaped_html,html
+20573,usersUnavailable,indirect_builder,escaped,failureHtml() @L4876 (scope-resolved): 1 return(s) -> escaped,"failureHtml('users', fail, 'loadUsers')"
+20669,dashUnavailable,indirect_builder,escaped,failureHtml() @L4876 (scope-resolved): 1 return(s) -> escaped,"failureHtml('the dashboard data', fail, 'loadDashboard')"
+21070,paint,indirect_builder,unescaped_html,skeleton() @L20954 (scope-resolved): 2 return(s) -> unescaped_html,"skeleton(kind, mode)"
+21099,setExError,indirect_builder,escaped,failureHtml() @L4876 (scope-resolved): 1 return(s) -> escaped,"failureHtml('exercise data', fail && typeof fail === 'object' ? fail : { kind: 'error' }, 'loadExercisesTab')"
+21134,setExPlansError,indirect_builder,escaped,failureHtml() @L4876 (scope-resolved): 1 return(s) -> escaped,"failureHtml('exercise plans', fail && typeof fail === 'object' ? fail : { kind: 'error' }, 'loadExercisesTab')"
+21465,renderExfilChainPanel,indirect_builder,unescaped_text,exfilChainHTML() @L21436 (scope-resolved): 1 return(s) -> partial_escaped; exfilChainModel() @L21408 (scope-resolved): 2 return(s) -> unescaped_text,exfilChainHTML(exfilChainModel(report))
+21743,renderUnavailable,indirect_builder,unclear,failureHtml() @L4876 (scope-resolved): 1 return(s) -> escaped; g1card(): no declaration found anywhere in file; noteHtml() @L21650 (scope-resolved): 1 return(s) -> escaped,"g1card(TITLE, failureHtml('exposure assets', fail, 'loadExposureAssets'), { actions: noteHtml() })"
+21770,loadExposureAssets,indirect_builder,unclear,g1card(): no declaration found anywhere in file; noteHtml() @L21650 (scope-resolved): 1 return(s) -> escaped,"g1card(TITLE, '<div class=""empty"">Loading…</div>', { flush: true, actions: noteHtml() })"
+21779,loadExposureAssets,indirect_builder,unclear,g1card(): no declaration found anywhere in file; noteHtml() @L21650 (scope-resolved): 1 return(s) -> escaped,"g1card(TITLE, g1safe('path', 'No assets found', 'Enroll an agent or run attack-path collection.'), { actions: noteHtml() })"
+21782,loadExposureAssets,indirect_builder,partial_escaped,skeletonHtml() @L7658 (scope-resolved): 1 return(s) -> partial_escaped,skeletonHtml()
+21786,loadExposureAssets,indirect_builder,unescaped_html,chartsHtml() @L21755 (scope-resolved): 2 return(s) -> unescaped_html,chartsHtml()
+21909,openExposureDetail,indirect_variable,indirect_builder,8 assignment(s) to 'h' inside openExposureDetail() @L21845 (scope-resolved) -> indirect_builder,h
+21998,renderFactoryHealthKpis,indirect_builder,unclear,grid(): no declaration found anywhere in file; tileHtml() @L7245 (scope-resolved): 1 return(s) -> escaped,"'<h4 class=""sec-label"">Throughput and quality</h4>' + grid(3, M.kpiTiles(r).map(function(t) {
     if (t.value == null && t.m) return tileHtml({ label: t.label, value: 'NO DATA', caption: (t.m && t.m.r"
-21362,renderFactoryHealthTiles,indirect_builder,unclear,grid(): no declaration found anywhere in file; metricTile() @L21316 (scope-resolved): 2 return(s) -> indirect_builder,"grid(3, [
+22010,renderFactoryHealthTiles,indirect_builder,unclear,grid(): no declaration found anywhere in file; metricTile() @L21964 (scope-resolved): 2 return(s) -> indirect_builder,"grid(3, [
     metricTile('Threats processed', r.threatsProcessed, formatCount, 'layers', { tone: 'accent', caption: M.tileCaption('threats', r, now) }),
     metricTile('Published content', r.published"
-21480,renderFactoryHealthIngestion,indirect_builder,partial_escaped,skeletonHtml() @L7458 (scope-resolved): 1 return(s) -> partial_escaped,skeletonHtml(M.sourceCounts(srcs))
-21663,renderFactoryHealthTrends,indirect_builder,indirect_builder,trendCard() @L21654 (scope-resolved): 2 return(s) -> indirect_builder,"trendCard('Threats processed per day', r.trends.threatsProcessedByDay)"
-21664,renderFactoryHealthTrends,indirect_builder,indirect_builder,trendCard() @L21654 (scope-resolved): 2 return(s) -> indirect_builder,"trendCard('Threat to content time per day', r.trends.tcvByDay)"
-22055,loadSLAReport,indirect_builder,escaped,failureHtml() @L4778 (scope-resolved): 1 return(s) -> escaped,"failureHtml('the SLA report', fail, 'loadSLAReport')"
-22060,loadSLAReport,indirect_variable,indirect_variable,1 assignment(s) to 'SLA_EMPTY_HTML' inside loadSLAReport() @L22046 (scope-resolved) -> indirect_variable,SLA_EMPTY_HTML
-22099,renderFindingsFailure,indirect_builder,escaped,failureHtml() @L4778 (scope-resolved): 1 return(s) -> escaped,"'<tr><td colspan=""10"">' + failureHtml('findings', fail, 'loadFindings') + '</td></tr>'"
-22104,renderFindingsTiles,indirect_builder,partial_escaped,kpi() @L4695 (scope-resolved): 1 return(s) -> partial_escaped,"kpi({ label: 'Open findings', value: s.open, sub: 'of ' + s.total + ' total', icon: 'alert', tone: s.open ? 'bad' : 'ok' }) +
-    kpi({ label: 'Attack surface age', value: s.open ? s.maxAge + ' days' "
-22161,renderFindingsTabs,indirect_builder,unescaped_html,searchBox(): no declaration found anywhere in file; seg() @L4732 (scope-resolved): 1 return(s) -> unescaped_html,"searchBox('findings-search', 'Search findings, assets, IDs...', 'setFindingSearch') + seg(M.sevOptions(), FINDING_SEV, 'setFindingSev') + '<span class=""fnd-count muted"" id=""findings-count""></span>'"
-22390,remUnavailable,indirect_builder,escaped,failureHtml() @L4778 (scope-resolved): 1 return(s) -> escaped,"failureHtml('remediations', fail, 'loadRemediations')"
-22395,renderRemTiles,indirect_builder,partial_escaped,kpi() @L4695 (scope-resolved): 1 return(s) -> partial_escaped,"kpi({ label: 'Open remediations', value: t.open, sub: 'prioritized fixes', icon: 'wrench', tone: t.open ? 'accent' : 'ok' }) +
-    kpi({ label: 'Affected findings', value: t.findings, sub: 'closed if "
-23511,repaint,indirect_variable,partial_escaped,10 assignment(s) to 'html' inside repaint() @L23484 (scope-resolved) -> partial_escaped,html
-23774,initiativesUnavailable,indirect_builder,escaped,failureHtml() @L4778 (scope-resolved): 1 return(s) -> escaped,"failureHtml('initiatives', fail, 'loadInitiatives')"
-23832,renderInitiativesFilters,indirect_builder,unescaped_html,seg() @L4732 (scope-resolved): 1 return(s) -> unescaped_html,"all.length ? seg([
-      { id: 'active', label: 'Active', count: c.active }, { id: 'closed', label: 'Closed', count: c.closed },
-      { id: 'archived', label: 'Archived', count: c.archived }, { id: '"
-23949,renderInitiativeDrawer,indirect_variable,escaped,5 assignment(s) to 'foot' inside renderInitiativeDrawer() @L23910 (scope-resolved) -> escaped,foot
-24287,paintGrid,indirect_builder,unclear,filterBar(): no declaration found anywhere in file; searchBox(): no declaration found anywhere in file,"filterBar(searchBox('int-q', 'Search integrations...', 'intQuery'), '<span id=""int-chips""></span>')"
-24291,paintGrid,indirect_builder,escaped,chipsHtml() @L24270 (scope-resolved): 1 return(s) -> escaped,chipsHtml()
-24307,paintIntegrationsView,indirect_builder,escaped,failureHtml() @L4778 (scope-resolved): 1 return(s) -> escaped,"failureHtml('connectors', bad, 'loadIntegrations')"
-24351,paintTaxii,indirect_builder,escaped,taxiiBody() @L24332 (scope-resolved): 4 return(s) -> escaped,taxiiBody()
-24397,paint,indirect_builder,unescaped_text,integrationsInsightsHtml() @L24380 (scope-resolved): 4 return(s) -> unescaped_text,"integrationsInsightsHtml(itsm, epp)"
-25415,renderIOCAnalyticsTiles,indirect_builder,partial_escaped,grid(): no declaration found anywhere in file; kpi() @L4695 (scope-resolved): 1 return(s) -> partial_escaped,"grid(4, M.analyticsTiles(result).map(function(t) { return kpi(t); }))"
-25435,renderIOCInsights,indirect_builder,unclear,g1card(): no declaration found anywhere in file,"'<div class=""rk-grid ioc-side"">' + g1card('Indicator types', chips) + g1card('Sightings by type', sightBody) + '</div>'"
-25436,renderIOCInsights,indirect_builder,partial_escaped,chartSlot() @L4283 (scope-resolved): 1 return(s) -> partial_escaped; g1card(): no declaration found anywhere in file; grid(): no declaration found anywhere in file,"grid(2, [
+22128,renderFactoryHealthIngestion,indirect_builder,partial_escaped,skeletonHtml() @L7658 (scope-resolved): 1 return(s) -> partial_escaped,skeletonHtml(M.sourceCounts(srcs))
+22311,renderFactoryHealthTrends,indirect_builder,indirect_builder,trendCard() @L22302 (scope-resolved): 2 return(s) -> indirect_builder,"trendCard('Threats processed per day', r.trends.threatsProcessedByDay)"
+22312,renderFactoryHealthTrends,indirect_builder,indirect_builder,trendCard() @L22302 (scope-resolved): 2 return(s) -> indirect_builder,"trendCard('Threat to content time per day', r.trends.tcvByDay)"
+22703,loadSLAReport,indirect_builder,escaped,failureHtml() @L4876 (scope-resolved): 1 return(s) -> escaped,"failureHtml('the SLA report', fail, 'loadSLAReport')"
+22708,loadSLAReport,indirect_variable,indirect_variable,1 assignment(s) to 'SLA_EMPTY_HTML' inside loadSLAReport() @L22694 (scope-resolved) -> indirect_variable,SLA_EMPTY_HTML
+22747,renderFindingsFailure,indirect_builder,escaped,failureHtml() @L4876 (scope-resolved): 1 return(s) -> escaped,"'<tr><td colspan=""10"">' + failureHtml('findings', fail, 'loadFindings') + '</td></tr>'"
+23038,remUnavailable,indirect_builder,escaped,failureHtml() @L4876 (scope-resolved): 1 return(s) -> escaped,"failureHtml('remediations', fail, 'loadRemediations')"
+24159,repaint,indirect_variable,partial_escaped,10 assignment(s) to 'html' inside repaint() @L24132 (scope-resolved) -> partial_escaped,html
+24422,initiativesUnavailable,indirect_builder,escaped,failureHtml() @L4876 (scope-resolved): 1 return(s) -> escaped,"failureHtml('initiatives', fail, 'loadInitiatives')"
+24597,renderInitiativeDrawer,indirect_variable,escaped,5 assignment(s) to 'foot' inside renderInitiativeDrawer() @L24558 (scope-resolved) -> escaped,foot
+24935,paintGrid,indirect_builder,unclear,filterBar(): no declaration found anywhere in file,"filterBar(g1safe('int-q', 'Search integrations...', 'intQuery'), '<span id=""int-chips""></span>')"
+24939,paintGrid,indirect_builder,escaped,chipsHtml() @L24918 (scope-resolved): 1 return(s) -> escaped,chipsHtml()
+24955,paintIntegrationsView,indirect_builder,escaped,failureHtml() @L4876 (scope-resolved): 1 return(s) -> escaped,"failureHtml('connectors', bad, 'loadIntegrations')"
+24999,paintTaxii,indirect_builder,escaped,taxiiBody() @L24980 (scope-resolved): 4 return(s) -> escaped,taxiiBody()
+25045,paint,indirect_builder,unescaped_text,integrationsInsightsHtml() @L25028 (scope-resolved): 4 return(s) -> unescaped_text,"integrationsInsightsHtml(itsm, epp)"
+26083,renderIOCInsights,indirect_builder,unclear,g1card(): no declaration found anywhere in file,"'<div class=""rk-grid ioc-side"">' + g1card('Indicator types', chips) + g1card('Sightings by type', sightBody) + '</div>'"
+26084,renderIOCInsights,indirect_builder,partial_escaped,chartSlot() @L4381 (scope-resolved): 1 return(s) -> partial_escaped; g1card(): no declaration found anywhere in file; grid(): no declaration found anywhere in file,"grid(2, [
     g1card('By type', chartSlot({ type: 'donut', h: 160, legendRight: true, centerSub: 'indicators', segments: M.donutSegments(M.typeCounts(_iocRegistryRows), IOC_PALETTE, 7, '#64748b') })),"
-25857,renderK8sSummary,indirect_builder,partial_escaped,chartSlot() @L4283 (scope-resolved): 1 return(s) -> partial_escaped; g1card(): no declaration found anywhere in file,"g1card('Runs by state', chartSlot({ type: 'donut', segments: segs, center: String(c.total), centerSub: 'runs', legend: true, h: 140 }))"
-25900,setHost,indirect_variable,unclear,"no assignment to 'html' found inside its real enclosing function (setHost() @L25898, scope-resolved by position) -- likely a function parameter, needs a caller-level trace",html
-26044,paintDrawer,indirect_builder,unescaped_text,drawerBody() @L26018 (scope-resolved): 3 return(s) -> unescaped_text,drawerBody(r)
-27018,loadOpenAEVConfig,indirect_builder,escaped,failureHtml() @L4778 (scope-resolved): 1 return(s) -> escaped,"failureHtml('OpenAEV settings', cfail, null)"
-27173,openOpenAEVDetail,indirect_builder,partial_escaped,scenarioDetailHtml() @L20605 (scope-resolved): 2 return(s) -> partial_escaped,"scenarioDetailHtml(id, d, ROLE === 'admin')"
-27279,openExerciseDetail,indirect_builder,partial_escaped,execDetailHtml() @L20587 (scope-resolved): 2 return(s) -> indirect_variable; purpleDebriefHtml() @L27242 (scope-resolved): 3 return(s) -> partial_escaped,"execDetailHtml(id, d, { purpleHtml: purpleDebriefHtml(purple), phishingHtml: phishingHtml })"
-27408,renderAttackPath,indirect_builder,unescaped_html,apRichBody() @L32342 (scope-resolved): 6 return(s) -> unescaped_html,"apRichBody(d, corr)"
-27777,openPageHelp,indirect_builder,unescaped_text,helpHtml() @L27750 (scope-resolved): 3 return(s) -> indirect_variable; titleOf() @L27740 (scope-resolved): 1 return(s) -> unescaped_text,"'<aside class=""ph-panel"" role=""dialog"" aria-modal=""true"" aria-labelledby=""ph-title"">' + helpHtml(tab, titleOf(tab)) + '</aside>'"
-28618,renderRecError,indirect_builder,partial_escaped,cardOpen() @L28604 (scope-resolved): 1 return(s) -> partial_escaped; failureHtml() @L4778 (scope-resolved): 1 return(s) -> escaped,"cardOpen(failureHtml('recommendations', f, 'loadRecommendations'))"
-28760,showRecommendations,indirect_builder,partial_escaped,cardOpen() @L28604 (scope-resolved): 1 return(s) -> partial_escaped,"cardOpen(g1safe('technique', 'No recommendations yet', 'Seed ATT&CK/ART content to rank techniques.'))"
-28762,showRecommendations,indirect_builder,partial_escaped,skeletonHtml() @L7458 (scope-resolved): 1 return(s) -> partial_escaped,skeletonHtml()
-28769,showRecommendations,indirect_builder,escaped,suggestHtml() @L28775 (scope-resolved): 2 return(s) -> escaped,list.length ? suggestHtml((data && data.suggestedScenario) || null) : ''
-28771,showRecommendations,indirect_builder,unescaped_text,recSummary() @L32649 (scope-resolved): 11 return(s) -> unescaped_text,"recSummary(list, null, true)"
-29294,runsUnavailable,indirect_builder,escaped,failureHtml() @L4778 (scope-resolved): 1 return(s) -> escaped,"'<tr><td colspan=""12"">' + failureHtml('scenario runs', fail, 'loadRuns') + '</td></tr>'"
-29376,byStartedAtDesc,indirect_builder,unclear,no callable name found in rhs,allEntries.map(function(e) { return e.html; }).join('')
-29506,renderRunMode,indirect_variable,escaped,2 assignment(s) to 'osMismatchMsg' inside renderRunMode() @L29443 (scope-resolved) -> escaped,osMismatchMsg
-29538,renderRunMode,indirect_variable,unescaped_html,2 assignment(s) to 'warnText' inside renderRunMode() @L29443 (scope-resolved) -> unescaped_html,warnText
-29553,renderRunMode,indirect_variable,escaped,2 assignment(s) to 'osMismatchMsg' inside renderRunMode() @L29443 (scope-resolved) -> escaped,osMismatchMsg
-29861,row,indirect_variable,unescaped_html,3 assignment(s) to 'html' inside renderWizardReview() @L29764 (scope-resolved) -> unescaped_html,html
-30371,renderModalSelection,indirect_variable,indirect_variable,1 assignment(s) to 'cached' inside renderModalSelection() @L30272 (scope-resolved) -> indirect_variable,cached
-31181,viewRunResults,indirect_variable,escaped,2 assignment(s) to 'actionsHtml' inside viewRunResults() @L31041 (scope-resolved) -> escaped,actionsHtml
-31663,soonPanel,indirect_builder,partial_escaped,renderRunReportExtra() @L39932 (scope-resolved): 5 return(s) -> partial_escaped,renderRunReportExtra(rep)
-31665,soonPanel,indirect_builder,unescaped_html,renderRunFindings() @L40228 (scope-resolved): 3 return(s) -> unescaped_html,renderRunFindings(rep)
-31667,soonPanel,indirect_builder,unescaped_html,renderRunRecommendations() @L40255 (scope-resolved): 3 return(s) -> unescaped_html,renderRunRecommendations(rep)
-31682,soonPanel,indirect_builder,unescaped_html,renderAttackFlow() @L39808 (scope-resolved): 6 return(s) -> unescaped_html,"renderAttackFlow(af.nodes || [], af.summary || {})"
-31691,soonPanel,indirect_builder,unescaped_html,renderVariantCoverage() @L39600 (scope-resolved): 11 return(s) -> unescaped_html,renderVariantCoverage(cov)
-31720,soonPanel,indirect_variable,static,1 assignment(s) to 'notReady' inside viewRunResults() @L31041 (scope-resolved) -> static,notReady
-31722,soonPanel,indirect_variable,static,1 assignment(s) to 'notReady' inside viewRunResults() @L31041 (scope-resolved) -> static,notReady
-31724,soonPanel,indirect_variable,static,1 assignment(s) to 'notReady' inside viewRunResults() @L31041 (scope-resolved) -> static,notReady
-32989,put,indirect_variable,unclear,"no assignment to 'html' found inside its real enclosing function (put() @L32989, scope-resolved by position) -- likely a function parameter, needs a caller-level trace",html
-33113,paintHistoryError,indirect_builder,escaped,failureHtml() @L4778 (scope-resolved): 1 return(s) -> escaped,"'<tr><td colspan=""6"">' + failureHtml('report history', fail || { kind: 'error' }, 'loadReports') + '</td></tr>'"
-33448,paintResultsExtras,indirect_builder,indirect_builder,overviewExtra() @L33331 (scope-resolved): 2 return(s) -> indirect_builder,overviewExtra(steps)
-33453,paintResultsExtras,indirect_builder,indirect_builder,historyHtml() @L33341 (scope-resolved): 2 return(s) -> indirect_builder,"historyHtml(R.scoreHistory(runs, run, 7))"
-33911,renderFilters,indirect_builder,escaped,optionsHtml() @L33902 (scope-resolved): 1 return(s) -> escaped,"optionsHtml('All statuses', M.statusOptions(lastRuns), F.status)"
-33912,renderFilters,indirect_builder,unescaped_text,agents() @L33842 (scope-resolved): 1 return(s) -> unescaped_text; optionsHtml() @L33902 (scope-resolved): 1 return(s) -> escaped,"optionsHtml('All targets', M.targetOptions(lastRuns, agents()), F.target)"
-33919,refreshLive,indirect_builder,unescaped_text,agents() @L33842 (scope-resolved): 1 return(s) -> unescaped_text; inFlightHtml() @L33875 (scope-resolved): 3 return(s) -> unescaped_text,"inFlightHtml(lastRuns, F, agents())"
-33933,renderRunsSummary,indirect_builder,unescaped_html,chartsHtml() @L21107 (scope-resolved): 2 return(s) -> unescaped_html,chartsHtml(lastRuns)
-34270,renderRwEfficacyPanel,indirect_builder,unescaped_text,rwEfficacyHTML() @L34225 (scope-resolved): 1 return(s) -> partial_escaped; rwEfficacyModel() @L34178 (scope-resolved): 4 return(s) -> unescaped_text,rwEfficacyHTML(rwEfficacyModel(report))
-34664,schedUnavailable,indirect_builder,escaped,failureHtml() @L4778 (scope-resolved): 1 return(s) -> escaped,"'<tr><td colspan=""10"">' + failureHtml('scheduled assessments', fail, 'loadScheduledAssessments') + '</td></tr>'"
-34801,renderSchedSummary,indirect_builder,unescaped_text,grid(): no declaration found anywhere in file; kpi() @L4695 (scope-resolved): 1 return(s) -> partial_escaped; scheduleName() @L34755 (scope-resolved): 2 return(s) -> unescaped_text,"'<div class=""sched-tiles"">' + grid(4, [
-    kpi({ label: 'Active schedules', value: sm.enabled, sub: 'of ' + sm.total + ' defined', icon: 'clock', tone: 'ok' }),
-    kpi({ label: 'Cancelled', value: s"
-34819,renderSchedWeek,indirect_builder,unclear,g1card(): no declaration found anywhere in file,"g1card('Next 7 days', body, { sub: plan.planned + (plan.planned === 1 ? ' run' : ' runs') + ' planned · your local time', cls: 'sched-week-card' })"
-34831,renderSchedFilters,indirect_builder,unescaped_html,seg() @L4732 (scope-resolved): 1 return(s) -> unescaped_html,"SCHED.schedules.length ? seg(opts, F.status, 'setSchedFilter') : ''"
-35030,paintSchedDrawer,indirect_builder,unescaped_text,drawerBody() @L26018 (scope-resolved): 3 return(s) -> unescaped_text,drawerBody(sch)
-35353,renderSchedModeRecurrencePane,indirect_variable,static,2 assignment(s) to 'opts' inside renderSchedModeRecurrencePane() @L35345 (scope-resolved) -> static,opts
-36037,paintDrawer,indirect_builder,escaped,headHtml() @L36026 (scope-resolved): 1 return(s) -> escaped,headHtml(s)
-36038,paintDrawer,indirect_builder,partial_escaped,bodyHtml() @L36000 (scope-resolved): 1 return(s) -> partial_escaped,bodyHtml(s)
-36039,paintDrawer,indirect_builder,partial_escaped,approveBtnFor(): no declaration found anywhere in file; footHtml() @L36006 (scope-resolved): 2 return(s) -> partial_escaped,"footHtml(s, approveBtnFor ? approveBtnFor(s) : '')"
-36071,loadRuns,indirect_builder,partial_escaped,historyTab() @L35987 (scope-resolved): 4 return(s) -> partial_escaped,historyTab(s)
-36072,loadRuns,indirect_builder,escaped,relHtml() @L35933 (scope-resolved): 2 return(s) -> escaped,relHtml(s)
-36077,loadRuns,indirect_builder,partial_escaped,historyTab() @L35987 (scope-resolved): 4 return(s) -> partial_escaped,historyTab(s)
-36445,paintList,indirect_builder,unescaped_text,techniqueListHtml() @L36422 (scope-resolved): 3 return(s) -> unescaped_text,"techniqueListHtml(_idx, q)"
-36493,openTechniqueDetail,indirect_builder,partial_escaped,techniqueDetailHtml() @L36455 (scope-resolved): 6 return(s) -> partial_escaped,"techniqueDetailHtml(e, _idx && _idx.users[id])"
-36512,setHTML,indirect_variable,unclear,"no assignment to 'html' found inside its real enclosing function (setHTML() @L36512, scope-resolved by position) -- likely a function parameter, needs a caller-level trace",html
-36873,setUsersRows,indirect_builder,unescaped_html,skeleton() @L20306 (scope-resolved): 2 return(s) -> unescaped_html,skeleton(mode)
-36934,put,indirect_variable,unclear,sink is at module scope; not traced by this pass,html
-37213,mountHero,indirect_builder,unescaped_html,pageHeroHtml() @L37183 (scope-resolved): 3 return(s) -> unescaped_html,pageHeroHtml(cfg)
-37405,maybeShowLicenseGraceModal,indirect_builder,partial_escaped,_licenseBannerHTML() @L37338 (scope-resolved): 1 return(s) -> partial_escaped,"'<div class=""g1-s-fd040b75"">' +
+26505,renderK8sSummary,indirect_builder,partial_escaped,chartSlot() @L4381 (scope-resolved): 1 return(s) -> partial_escaped; g1card(): no declaration found anywhere in file,"g1card('Runs by state', chartSlot({ type: 'donut', segments: segs, center: String(c.total), centerSub: 'runs', legend: true, h: 140 }))"
+26548,setHost,indirect_variable,unclear,"no assignment to 'html' found inside its real enclosing function (setHost() @L26546, scope-resolved by position) -- likely a function parameter, needs a caller-level trace",html
+26692,paintDrawer,indirect_builder,unescaped_text,drawerBody() @L26666 (scope-resolved): 3 return(s) -> unescaped_text,drawerBody(r)
+27666,loadOpenAEVConfig,indirect_builder,escaped,failureHtml() @L4876 (scope-resolved): 1 return(s) -> escaped,"failureHtml('OpenAEV settings', cfail, null)"
+27821,openOpenAEVDetail,indirect_builder,partial_escaped,scenarioDetailHtml() @L21253 (scope-resolved): 2 return(s) -> partial_escaped,"scenarioDetailHtml(id, d, ROLE === 'admin')"
+27927,openExerciseDetail,indirect_builder,partial_escaped,execDetailHtml() @L21235 (scope-resolved): 2 return(s) -> indirect_variable; purpleDebriefHtml() @L27890 (scope-resolved): 3 return(s) -> partial_escaped,"execDetailHtml(id, d, { purpleHtml: purpleDebriefHtml(purple), phishingHtml: phishingHtml })"
+28056,renderAttackPath,indirect_builder,unescaped_html,apRichBody() @L33201 (scope-resolved): 6 return(s) -> unescaped_html,"apRichBody(d, corr)"
+28425,openPageHelp,indirect_builder,unescaped_text,helpHtml() @L28398 (scope-resolved): 3 return(s) -> indirect_variable; titleOf() @L28388 (scope-resolved): 1 return(s) -> unescaped_text,"'<aside class=""ph-panel"" role=""dialog"" aria-modal=""true"" aria-labelledby=""ph-title"">' + helpHtml(tab, titleOf(tab)) + '</aside>'"
+29286,renderRecError,indirect_builder,partial_escaped,cardOpen() @L29272 (scope-resolved): 1 return(s) -> partial_escaped; failureHtml() @L4876 (scope-resolved): 1 return(s) -> escaped,"cardOpen(failureHtml('recommendations', f, 'loadRecommendations'))"
+29428,showRecommendations,indirect_builder,partial_escaped,cardOpen() @L29272 (scope-resolved): 1 return(s) -> partial_escaped,"cardOpen(g1safe('technique', 'No recommendations yet', 'Seed ATT&CK/ART content to rank techniques.'))"
+29430,showRecommendations,indirect_builder,partial_escaped,skeletonHtml() @L7658 (scope-resolved): 1 return(s) -> partial_escaped,skeletonHtml()
+29437,showRecommendations,indirect_builder,escaped,suggestHtml() @L29443 (scope-resolved): 2 return(s) -> escaped,list.length ? suggestHtml((data && data.suggestedScenario) || null) : ''
+29439,showRecommendations,indirect_builder,unescaped_text,recSummary() @L33508 (scope-resolved): 11 return(s) -> unescaped_text,"recSummary(list, null, true)"
+29962,runsUnavailable,indirect_builder,escaped,failureHtml() @L4876 (scope-resolved): 1 return(s) -> escaped,"'<tr><td colspan=""12"">' + failureHtml('scenario runs', fail, 'loadRuns') + '</td></tr>'"
+30044,byStartedAtDesc,indirect_builder,unclear,no callable name found in rhs,allEntries.map(function(e) { return e.html; }).join('')
+30174,renderRunMode,indirect_variable,escaped,2 assignment(s) to 'osMismatchMsg' inside renderRunMode() @L30111 (scope-resolved) -> escaped,osMismatchMsg
+30206,renderRunMode,indirect_variable,unescaped_html,2 assignment(s) to 'warnText' inside renderRunMode() @L30111 (scope-resolved) -> unescaped_html,warnText
+30221,renderRunMode,indirect_variable,escaped,2 assignment(s) to 'osMismatchMsg' inside renderRunMode() @L30111 (scope-resolved) -> escaped,osMismatchMsg
+30529,row,indirect_variable,unescaped_html,3 assignment(s) to 'html' inside renderWizardReview() @L30432 (scope-resolved) -> unescaped_html,html
+31039,renderModalSelection,indirect_variable,indirect_variable,1 assignment(s) to 'cached' inside renderModalSelection() @L30940 (scope-resolved) -> indirect_variable,cached
+31849,viewRunResults,indirect_variable,escaped,2 assignment(s) to 'actionsHtml' inside viewRunResults() @L31709 (scope-resolved) -> escaped,actionsHtml
+32331,soonPanel,indirect_builder,partial_escaped,renderRunReportExtra() @L40810 (scope-resolved): 5 return(s) -> partial_escaped,renderRunReportExtra(rep)
+32333,soonPanel,indirect_builder,unescaped_html,renderRunFindings() @L41106 (scope-resolved): 3 return(s) -> unescaped_html,renderRunFindings(rep)
+32335,soonPanel,indirect_builder,unescaped_html,renderRunRecommendations() @L41133 (scope-resolved): 3 return(s) -> unescaped_html,renderRunRecommendations(rep)
+32358,soonPanel,indirect_builder,unescaped_html,renderAttackFlow() @L40686 (scope-resolved): 6 return(s) -> unescaped_html,"renderAttackFlow(af.nodes || [], af.summary || {})"
+32367,soonPanel,indirect_builder,unescaped_html,renderVariantCoverage() @L40478 (scope-resolved): 11 return(s) -> unescaped_html,renderVariantCoverage(cov)
+32396,soonPanel,indirect_variable,static,1 assignment(s) to 'notReady' inside viewRunResults() @L31709 (scope-resolved) -> static,notReady
+32398,soonPanel,indirect_variable,static,1 assignment(s) to 'notReady' inside viewRunResults() @L31709 (scope-resolved) -> static,notReady
+32400,soonPanel,indirect_variable,static,1 assignment(s) to 'notReady' inside viewRunResults() @L31709 (scope-resolved) -> static,notReady
+33848,put,indirect_variable,unclear,"no assignment to 'html' found inside its real enclosing function (put() @L33848, scope-resolved by position) -- likely a function parameter, needs a caller-level trace",html
+33972,paintHistoryError,indirect_builder,escaped,failureHtml() @L4876 (scope-resolved): 1 return(s) -> escaped,"'<tr><td colspan=""6"">' + failureHtml('report history', fail || { kind: 'error' }, 'loadReports') + '</td></tr>'"
+34307,paintResultsExtras,indirect_builder,indirect_builder,overviewExtra() @L34190 (scope-resolved): 2 return(s) -> indirect_builder,overviewExtra(steps)
+34312,paintResultsExtras,indirect_builder,indirect_builder,historyHtml() @L34200 (scope-resolved): 2 return(s) -> indirect_builder,"historyHtml(R.scoreHistory(runs, run, 7))"
+34770,renderFilters,indirect_builder,escaped,optionsHtml() @L34761 (scope-resolved): 1 return(s) -> escaped,"optionsHtml('All statuses', M.statusOptions(lastRuns), F.status)"
+34771,renderFilters,indirect_builder,unescaped_text,agents() @L34701 (scope-resolved): 1 return(s) -> unescaped_text; optionsHtml() @L34761 (scope-resolved): 1 return(s) -> escaped,"optionsHtml('All targets', M.targetOptions(lastRuns, agents()), F.target)"
+34778,refreshLive,indirect_builder,unescaped_text,agents() @L34701 (scope-resolved): 1 return(s) -> unescaped_text; inFlightHtml() @L34734 (scope-resolved): 3 return(s) -> unescaped_text,"inFlightHtml(lastRuns, F, agents())"
+34792,renderRunsSummary,indirect_builder,unescaped_html,chartsHtml() @L21755 (scope-resolved): 2 return(s) -> unescaped_html,chartsHtml(lastRuns)
+35129,renderRwEfficacyPanel,indirect_builder,unescaped_text,rwEfficacyHTML() @L35084 (scope-resolved): 1 return(s) -> partial_escaped; rwEfficacyModel() @L35037 (scope-resolved): 4 return(s) -> unescaped_text,rwEfficacyHTML(rwEfficacyModel(report))
+35523,schedUnavailable,indirect_builder,escaped,failureHtml() @L4876 (scope-resolved): 1 return(s) -> escaped,"'<tr><td colspan=""10"">' + failureHtml('scheduled assessments', fail, 'loadScheduledAssessments') + '</td></tr>'"
+35660,renderSchedSummary,indirect_builder,unescaped_text,grid(): no declaration found anywhere in file; scheduleName() @L35614 (scope-resolved): 2 return(s) -> unescaped_text,"'<div class=""sched-tiles"">' + grid(4, [
+    g1safe({ label: 'Active schedules', value: sm.enabled, sub: 'of ' + sm.total + ' defined', icon: 'clock', tone: 'ok' }),
+    g1safe({ label: 'Cancelled', va"
+35678,renderSchedWeek,indirect_builder,unclear,g1card(): no declaration found anywhere in file,"g1card('Next 7 days', body, { sub: plan.planned + (plan.planned === 1 ? ' run' : ' runs') + ' planned · your local time', cls: 'sched-week-card' })"
+35889,paintSchedDrawer,indirect_builder,unescaped_text,drawerBody() @L26666 (scope-resolved): 3 return(s) -> unescaped_text,drawerBody(sch)
+36212,renderSchedModeRecurrencePane,indirect_variable,static,2 assignment(s) to 'opts' inside renderSchedModeRecurrencePane() @L36204 (scope-resolved) -> static,opts
+36896,paintDrawer,indirect_builder,escaped,headHtml() @L36885 (scope-resolved): 1 return(s) -> escaped,headHtml(s)
+36897,paintDrawer,indirect_builder,partial_escaped,bodyHtml() @L36859 (scope-resolved): 1 return(s) -> partial_escaped,bodyHtml(s)
+36898,paintDrawer,indirect_builder,partial_escaped,approveBtnFor(): no declaration found anywhere in file; footHtml() @L36865 (scope-resolved): 2 return(s) -> partial_escaped,"footHtml(s, approveBtnFor ? approveBtnFor(s) : '')"
+36930,loadRuns,indirect_builder,partial_escaped,historyTab() @L36846 (scope-resolved): 4 return(s) -> partial_escaped,historyTab(s)
+36931,loadRuns,indirect_builder,escaped,relHtml() @L36792 (scope-resolved): 2 return(s) -> escaped,relHtml(s)
+36936,loadRuns,indirect_builder,partial_escaped,historyTab() @L36846 (scope-resolved): 4 return(s) -> partial_escaped,historyTab(s)
+37304,paintList,indirect_builder,unescaped_text,techniqueListHtml() @L37281 (scope-resolved): 3 return(s) -> unescaped_text,"techniqueListHtml(_idx, q)"
+37352,openTechniqueDetail,indirect_builder,partial_escaped,techniqueDetailHtml() @L37314 (scope-resolved): 6 return(s) -> partial_escaped,"techniqueDetailHtml(e, _idx && _idx.users[id])"
+37371,setHTML,indirect_variable,unclear,"no assignment to 'html' found inside its real enclosing function (setHTML() @L37371, scope-resolved by position) -- likely a function parameter, needs a caller-level trace",html
+37732,setUsersRows,indirect_builder,unescaped_html,skeleton() @L20954 (scope-resolved): 2 return(s) -> unescaped_html,skeleton(mode)
+37793,put,indirect_variable,unclear,sink is at module scope; not traced by this pass,html
+38073,mountHero,indirect_builder,unescaped_html,pageHeroHtml() @L38043 (scope-resolved): 3 return(s) -> unescaped_html,pageHeroHtml(cfg)
+38266,maybeShowLicenseGraceModal,indirect_builder,partial_escaped,_licenseBannerHTML() @L38199 (scope-resolved): 1 return(s) -> partial_escaped,"'<div class=""g1-s-fd040b75"">' +
       _licenseBannerHTML(info) +
       '<div class=""g1-s-39cd98a9""><button id=""license-grace-modal-dismiss"" class=""g1-s-08ac4010"">Dismiss</button></div>' +
     '</div>'"
-38182,paintHost,indirect_builder,partial_escaped,skeletonHtml() @L7458 (scope-resolved): 1 return(s) -> partial_escaped,skeletonHtml()
-38271,loadCoverageMatrix,indirect_builder,unescaped_html,summaryHtml() @L38106 (scope-resolved): 3 return(s) -> unescaped_html,summaryHtml()
-38272,loadCoverageMatrix,indirect_builder,partial_escaped,filtersHtml() @L38117 (scope-resolved): 1 return(s) -> partial_escaped,filtersHtml()
-38399,loadThreatIntelConfig,indirect_builder,escaped,failureHtml() @L4778 (scope-resolved): 1 return(s) -> escaped,"failureHtml(TI_CONNECTOR_LABELS[name] + ' settings', cfail, null)"
-38694,loadConnectorStatus,indirect_builder,escaped,failureHtml() @L4778 (scope-resolved): 1 return(s) -> escaped,"failureHtml('connector status', sfail, 'loadConnectorStatus')"
-38745,loadARTContentStatus,indirect_builder,escaped,failureHtml() @L4778 (scope-resolved): 1 return(s) -> escaped,"failureHtml('ART content status', afail, 'loadARTContentStatus')"
-39235,paintTable,indirect_builder,unescaped_html,seg() @L4732 (scope-resolved): 1 return(s) -> unescaped_html; tierOpts() @L39184 (scope-resolved): 2 return(s) -> unescaped_text,"seg(tierOpts(), TIER, 'setThreatPriorityTier')"
-39292,renderUnavailable,indirect_builder,unclear,failureHtml() @L4778 (scope-resolved): 1 return(s) -> escaped; g1card(): no declaration found anywhere in file,"g1card(TITLE, failureHtml('threat actors', fail, 'loadThreatPriorityActors'))"
-39348,loadThreatPriorityActors,indirect_builder,indirect_builder,tilesHtml() @L8409 (scope-resolved): 1 return(s) -> indirect_builder,tilesHtml()
-39349,loadThreatPriorityActors,indirect_builder,partial_escaped,skeletonHtml() @L7458 (scope-resolved): 1 return(s) -> partial_escaped,skeletonHtml()
-39353,loadThreatPriorityActors,indirect_builder,unescaped_html,chartsHtml() @L21107 (scope-resolved): 2 return(s) -> unescaped_html,chartsHtml()
-39470,renderDetail,indirect_variable,indirect_builder,9 assignment(s) to 'h' inside renderDetail() @L39453 (scope-resolved) -> indirect_builder,h
-40342,loadVariantStats,indirect_builder,escaped,failureHtml() @L4778 (scope-resolved): 1 return(s) -> escaped,"failureHtml('variant statistics', fail, 'loadVariantStats')"
-40347,loadVariantStats,indirect_builder,partial_escaped,executions(): no declaration found anywhere in file; grid(): no declaration found anywhere in file; var(): no declaration found anywhere in file; vexStatCard() @L40361 (scope-resolved): 1 return(s) -> partial_escaped,"grid(4, [
+39060,paintHost,indirect_builder,partial_escaped,skeletonHtml() @L7658 (scope-resolved): 1 return(s) -> partial_escaped,skeletonHtml()
+39149,loadCoverageMatrix,indirect_builder,unescaped_html,summaryHtml() @L38984 (scope-resolved): 3 return(s) -> unescaped_html,summaryHtml()
+39150,loadCoverageMatrix,indirect_builder,partial_escaped,filtersHtml() @L38995 (scope-resolved): 1 return(s) -> partial_escaped,filtersHtml()
+39277,loadThreatIntelConfig,indirect_builder,escaped,failureHtml() @L4876 (scope-resolved): 1 return(s) -> escaped,"failureHtml(TI_CONNECTOR_LABELS[name] + ' settings', cfail, null)"
+39572,loadConnectorStatus,indirect_builder,escaped,failureHtml() @L4876 (scope-resolved): 1 return(s) -> escaped,"failureHtml('connector status', sfail, 'loadConnectorStatus')"
+39623,loadARTContentStatus,indirect_builder,escaped,failureHtml() @L4876 (scope-resolved): 1 return(s) -> escaped,"failureHtml('ART content status', afail, 'loadARTContentStatus')"
+40170,renderUnavailable,indirect_builder,unclear,failureHtml() @L4876 (scope-resolved): 1 return(s) -> escaped; g1card(): no declaration found anywhere in file,"g1card(TITLE, failureHtml('threat actors', fail, 'loadThreatPriorityActors'))"
+40226,loadThreatPriorityActors,indirect_builder,indirect_builder,tilesHtml() @L8849 (scope-resolved): 1 return(s) -> indirect_builder,tilesHtml()
+40227,loadThreatPriorityActors,indirect_builder,partial_escaped,skeletonHtml() @L7658 (scope-resolved): 1 return(s) -> partial_escaped,skeletonHtml()
+40231,loadThreatPriorityActors,indirect_builder,unescaped_html,chartsHtml() @L21755 (scope-resolved): 2 return(s) -> unescaped_html,chartsHtml()
+40348,renderDetail,indirect_variable,indirect_builder,9 assignment(s) to 'h' inside renderDetail() @L40331 (scope-resolved) -> indirect_builder,h
+40676,loadVariantMatrix,indirect_variable,partial_escaped,1 assignment(s) to 'html' inside loadVariantMatrix() @L40634 (scope-resolved) -> partial_escaped,html
+41220,loadVariantStats,indirect_builder,escaped,failureHtml() @L4876 (scope-resolved): 1 return(s) -> escaped,"failureHtml('variant statistics', fail, 'loadVariantStats')"
+41225,loadVariantStats,indirect_builder,unclear,executions(): no declaration found anywhere in file; grid(): no declaration found anywhere in file; var(): no declaration found anywhere in file; vexStatCard() @L41239 (scope-resolved): 1 return(s) -> escaped,"grid(4, [
       vexStatCard('Executed Variants',     s.executedVariants,       'var(--accent)', null,
         'How many individual variant executions (encoding \xd7 privilege \xd7 context combinations"
-40412,populateVexAgents,indirect_variable,escaped,1 assignment(s) to 'opts' inside populateVexAgents() @L40399 (scope-resolved) -> escaped,opts
-40414,populateVexAgents,indirect_variable,escaped,1 assignment(s) to 'opts' inside populateVexAgents() @L40399 (scope-resolved) -> escaped,opts
-40449,populateVexTechniques,indirect_variable,unescaped_html,2 assignment(s) to 'tacOpts' inside populateVexTechniques() @L40426 (scope-resolved) -> unescaped_html,tacOpts
-40875,loadVariantCoverage,indirect_variable,escaped,3 assignment(s) to 'html' inside loadVariantCoverage() @L40844 (scope-resolved) -> escaped,html
-41252,renderVariantRun,indirect_variable,partial_escaped,26 assignment(s) to 'wrapperHtml' inside renderVariantRun() @L41176 (scope-resolved) -> partial_escaped,wrapperHtml
+41290,populateVexAgents,indirect_variable,escaped,1 assignment(s) to 'opts' inside populateVexAgents() @L41277 (scope-resolved) -> escaped,opts
+41292,populateVexAgents,indirect_variable,escaped,1 assignment(s) to 'opts' inside populateVexAgents() @L41277 (scope-resolved) -> escaped,opts
+41327,populateVexTechniques,indirect_variable,unescaped_html,2 assignment(s) to 'tacOpts' inside populateVexTechniques() @L41304 (scope-resolved) -> unescaped_html,tacOpts
+41753,loadVariantCoverage,indirect_variable,escaped,3 assignment(s) to 'html' inside loadVariantCoverage() @L41722 (scope-resolved) -> escaped,html
+42130,renderVariantRun,indirect_variable,partial_escaped,26 assignment(s) to 'wrapperHtml' inside renderVariantRun() @L42054 (scope-resolved) -> partial_escaped,wrapperHtml
