@@ -1,6 +1,17 @@
 [
  {
-  "line": 4512,
+  "line": 3496,
+  "function": "(module scope)",
+  "target": "title, onConfirm",
+  "op": "call:openConfirmDiffModal",
+  "rhs": "diffHtml",
+  "rhs_sha": "2da3370e4143",
+  "rhs_len": 8,
+  "category": "indirect_variable",
+  "data_source_tags": ""
+ },
+ {
+  "line": 4515,
   "function": "drawChart",
   "target": "el",
   "op": "=",
@@ -11,7 +22,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 5162,
+  "line": 5178,
   "function": "loadADCoverage",
   "target": "if (list) list",
   "op": "=",
@@ -22,7 +33,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 5223,
+  "line": 5239,
   "function": "renderDisclaimer",
   "target": "el",
   "op": "=",
@@ -33,7 +44,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 5236,
+  "line": 5252,
   "function": "renderSummary",
   "target": "el",
   "op": "=",
@@ -44,7 +55,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 5243,
+  "line": 5259,
   "function": "renderCharts",
   "target": "el",
   "op": "=",
@@ -55,7 +66,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 5249,
+  "line": 5265,
   "function": "renderCharts",
   "target": "el",
   "op": "=",
@@ -66,7 +77,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 5288,
+  "line": 5304,
   "function": "renderFilters",
   "target": "el",
   "op": "=",
@@ -77,7 +88,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 5321,
+  "line": 5337,
   "function": "renderList",
   "target": "el",
   "op": "=",
@@ -88,7 +99,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 5354,
+  "line": 5370,
   "function": "renderList",
   "target": "el",
   "op": "=",
@@ -99,7 +110,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 5522,
+  "line": 5540,
   "function": "renderTemplateGrid",
   "target": "grid",
   "op": "=",
@@ -110,7 +121,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 5575,
+  "line": 5593,
   "function": "openTmplRun",
   "target": "if (srcsEl) srcsEl",
   "op": "=",
@@ -121,7 +132,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 5629,
+  "line": 5647,
   "function": "renderTmplAgentList",
   "target": "list",
   "op": "=",
@@ -132,7 +143,7 @@
   "data_source_tags": "agent"
  },
  {
-  "line": 5631,
+  "line": 5649,
   "function": "renderTmplAgentList",
   "target": "list",
   "op": "=",
@@ -143,7 +154,7 @@
   "data_source_tags": "agent"
  },
  {
-  "line": 5684,
+  "line": 5702,
   "function": "renderGroupCheckboxList",
   "target": "list",
   "op": "=",
@@ -154,7 +165,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 5692,
+  "line": 5710,
   "function": "renderGroupCheckboxList",
   "target": "list",
   "op": "=",
@@ -165,7 +176,18 @@
   "data_source_tags": ""
  },
  {
-  "line": 5734,
+  "line": 5720,
+  "function": "renderTmplGroupList",
+  "target": "'tmpl-run-group-list', '_tmplGroupSel', renderTmplGroupSummary, 'tmplGroupChange",
+  "op": "call:renderGroupCheckboxList",
+  "rhs": "'tiny muted'",
+  "rhs_sha": "581cc6bc681e",
+  "rhs_len": 12,
+  "category": "static",
+  "data_source_tags": ""
+ },
+ {
+  "line": 5752,
   "function": "renderTmplWarn",
   "target": "warn",
   "op": "=",
@@ -176,7 +198,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 5736,
+  "line": 5754,
   "function": "renderTmplWarn",
   "target": "warn",
   "op": "=",
@@ -187,20 +209,9 @@
   "data_source_tags": ""
  },
  {
-  "line": 5738,
+  "line": 5756,
   "function": "renderTmplWarn",
   "target": "warn",
-  "op": "=",
-  "rhs": "''",
-  "rhs_sha": "6f49cdbd80e1",
-  "rhs_len": 2,
-  "category": "static_empty",
-  "data_source_tags": ""
- },
- {
-  "line": 5765,
-  "function": "renderTmplOSCompat",
-  "target": "warnEl",
   "op": "=",
   "rhs": "''",
   "rhs_sha": "6f49cdbd80e1",
@@ -220,7 +231,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 5800,
+  "line": 5801,
   "function": "renderTmplOSCompat",
   "target": "warnEl",
   "op": "=",
@@ -231,7 +242,18 @@
   "data_source_tags": ""
  },
  {
-  "line": 5810,
+  "line": 5818,
+  "function": "renderTmplOSCompat",
+  "target": "warnEl",
+  "op": "=",
+  "rhs": "''",
+  "rhs_sha": "6f49cdbd80e1",
+  "rhs_len": 2,
+  "category": "static_empty",
+  "data_source_tags": ""
+ },
+ {
+  "line": 5828,
   "function": "renderTmplOSCompat",
   "target": "warnEl",
   "op": "=",
@@ -242,7 +264,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 5819,
+  "line": 5837,
   "function": "renderTmplOSCompat",
   "target": "warnEl",
   "op": "=",
@@ -253,7 +275,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 5938,
+  "line": 5956,
   "function": "renderAdversaryLibrary",
   "target": "grid",
   "op": "=",
@@ -264,7 +286,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 5942,
+  "line": 5960,
   "function": "renderAdversaryLibrary",
   "target": "grid",
   "op": "=",
@@ -275,7 +297,7 @@
   "data_source_tags": "user_created_name"
  },
  {
-  "line": 5969,
+  "line": 5987,
   "function": "openAdvDrawer",
   "target": "abEl",
   "op": "=",
@@ -286,7 +308,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 5972,
+  "line": 5990,
   "function": "openAdvDrawer",
   "target": "runWrap",
   "op": "=",
@@ -297,7 +319,7 @@
   "data_source_tags": "user_created_name"
  },
  {
-  "line": 5981,
+  "line": 5999,
   "function": "openAdvDrawer",
   "target": "abEl",
   "op": "=",
@@ -308,7 +330,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 5986,
+  "line": 6004,
   "function": "openAdvDrawer",
   "target": "abEl",
   "op": "=",
@@ -319,7 +341,7 @@
   "data_source_tags": "user_created_name"
  },
  {
-  "line": 6005,
+  "line": 6023,
   "function": "openAdvDrawer",
   "target": "abEl",
   "op": "=",
@@ -330,7 +352,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 6024,
+  "line": 6042,
   "function": "openAdvRunModal",
   "target": "agSel",
   "op": "=",
@@ -341,7 +363,7 @@
   "data_source_tags": "agent"
  },
  {
-  "line": 6049,
+  "line": 6067,
   "function": "renderAdvRunWarn",
   "target": "warn",
   "op": "=",
@@ -352,7 +374,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 6055,
+  "line": 6073,
   "function": "renderAdvRunWarn",
   "target": "warn",
   "op": "=",
@@ -363,7 +385,18 @@
   "data_source_tags": ""
  },
  {
-  "line": 6416,
+  "line": 6276,
+  "function": "askSure",
+  "target": "title, go, { sub: 'Review before you continue.', confirmLabel: label, danger: tr",
+  "op": "call:openConfirmDiffModal",
+  "rhs": "(warning ? '<p class=\"ag-sure-warn\">' + x(warning) + '</p>' : '') + '<div class=\"ag-sure-reason\"><span class=\"muted\">Reason</span><b>' + x(reason) + '</b></div>'",
+  "rhs_sha": "320080a498a9",
+  "rhs_len": 161,
+  "category": "escaped",
+  "data_source_tags": ""
+ },
+ {
+  "line": 6437,
   "function": "loadAgtOverview",
   "target": "pane",
   "op": "=",
@@ -374,7 +407,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 6420,
+  "line": 6441,
   "function": "loadAgtOverview",
   "target": "pane",
   "op": "=",
@@ -385,7 +418,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 6424,
+  "line": 6445,
   "function": "loadAgtOverview",
   "target": "pane",
   "op": "=",
@@ -396,7 +429,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 6425,
+  "line": 6446,
   "function": "loadAgtOverview",
   "target": "pane",
   "op": "=",
@@ -407,7 +440,18 @@
   "data_source_tags": ""
  },
  {
-  "line": 6450,
+  "line": 6457,
+  "function": "setAgentState",
+  "target": "labels[newState] || 'Change agent state', function() { apicallOk('/api/agents/' ",
+  "op": "call:openConfirmDiffModal",
+  "rhs": "'<p class=\"ag-sure-warn\">' + x(warn[newState] || 'Set agent state to ' + newState + '?') + '</p>'",
+  "rhs_sha": "0c76ec3d259b",
+  "rhs_len": 97,
+  "category": "escaped",
+  "data_source_tags": ""
+ },
+ {
+  "line": 6471,
   "function": "loadAgtScenarios",
   "target": "pane",
   "op": "=",
@@ -418,7 +462,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 6454,
+  "line": 6475,
   "function": "loadAgtScenarios",
   "target": "pane",
   "op": "=",
@@ -429,7 +473,7 @@
   "data_source_tags": "agent"
  },
  {
-  "line": 6471,
+  "line": 6492,
   "function": "loadAgtScenarios",
   "target": "pane",
   "op": "=",
@@ -440,7 +484,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 6481,
+  "line": 6502,
   "function": "loadAgtScenarios",
   "target": "pane",
   "op": "=",
@@ -451,7 +495,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 6569,
+  "line": 6590,
   "function": "loadAgtLogs",
   "target": "pane",
   "op": "=",
@@ -462,7 +506,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 6574,
+  "line": 6595,
   "function": "loadAgtLogs",
   "target": "pane",
   "op": "=",
@@ -473,7 +517,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 6651,
+  "line": 6672,
   "function": "loadAgtHealth",
   "target": "pane",
   "op": "=",
@@ -484,7 +528,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 6664,
+  "line": 6685,
   "function": "loadAgtHealth",
   "target": "pane",
   "op": "=",
@@ -495,7 +539,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 6666,
+  "line": 6687,
   "function": "loadAgtHealth",
   "target": "pane",
   "op": "=",
@@ -506,7 +550,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 6673,
+  "line": 6694,
   "function": "loadAgtRisk",
   "target": "if (panel) panel",
   "op": "=",
@@ -517,7 +561,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 6676,
+  "line": 6697,
   "function": "loadAgtRisk",
   "target": "if (panel) panel",
   "op": "=",
@@ -528,7 +572,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 6756,
+  "line": 6777,
   "function": "renderAgtRisk",
   "target": "panel",
   "op": "=",
@@ -539,7 +583,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 6762,
+  "line": 6783,
   "function": "loadAgtAttackPath",
   "target": "pane",
   "op": "=",
@@ -550,7 +594,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 6766,
+  "line": 6787,
   "function": "loadAgtAttackPath",
   "target": "pane",
   "op": "=",
@@ -561,7 +605,7 @@
   "data_source_tags": "agent"
  },
  {
-  "line": 6797,
+  "line": 6818,
   "function": "loadAgtAttackPath",
   "target": "pane",
   "op": "=",
@@ -572,7 +616,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 6807,
+  "line": 6828,
   "function": "loadAgtAttackPath",
   "target": "pane",
   "op": "=",
@@ -583,7 +627,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 6914,
+  "line": 6935,
   "function": "initComplianceTab",
   "target": "fwSel",
   "op": "=",
@@ -594,7 +638,7 @@
   "data_source_tags": "user_created_name"
  },
  {
-  "line": 6918,
+  "line": 6939,
   "function": "initComplianceTab",
   "target": "fwSel",
   "op": "=",
@@ -605,7 +649,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 6925,
+  "line": 6946,
   "function": "initComplianceTab",
   "target": "agSel",
   "op": "=",
@@ -616,7 +660,7 @@
   "data_source_tags": "agent"
  },
  {
-  "line": 6977,
+  "line": 6998,
   "function": "renderComplianceReport",
   "target": "document.getElementById('cmp-header-area')",
   "op": "=",
@@ -627,7 +671,7 @@
   "data_source_tags": "agent,user_created_name"
  },
  {
-  "line": 7000,
+  "line": 7021,
   "function": "renderComplianceReport",
   "target": "document.getElementById('cmp-kpi-area')",
   "op": "=",
@@ -638,7 +682,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 7009,
+  "line": 7030,
   "function": "renderComplianceReport",
   "target": "document.getElementById('cmp-domain-area')",
   "op": "=",
@@ -649,7 +693,7 @@
   "data_source_tags": "user_created_name"
  },
  {
-  "line": 7029,
+  "line": 7050,
   "function": "renderControlsTable",
   "target": "document.getElementById('cmp-controls-body')",
   "op": "=",
@@ -660,7 +704,7 @@
   "data_source_tags": "user_created_name"
  },
  {
-  "line": 7060,
+  "line": 7081,
   "function": "renderControlsTable",
   "target": "document.getElementById('cmp-controls-body')",
   "op": "=",
@@ -671,7 +715,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 7362,
+  "line": 7387,
   "function": "setAgentsViewRich",
   "target": "el",
   "op": "=",
@@ -682,7 +726,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 7363,
+  "line": 7388,
   "function": "setAgentsViewRich",
   "target": "el",
   "op": "=",
@@ -693,7 +737,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 7686,
+  "line": 7713,
   "function": "paintAgentTable",
   "target": "mount",
   "op": "=",
@@ -704,7 +748,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 7690,
+  "line": 7717,
   "function": "paintAgentTable",
   "target": "mount",
   "op": "=",
@@ -715,7 +759,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 7707,
+  "line": 7734,
   "function": "paint",
   "target": "document.getElementById('agt-thead')",
   "op": "=",
@@ -726,7 +770,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 7713,
+  "line": 7740,
   "function": "paint",
   "target": "tbody",
   "op": "=",
@@ -737,7 +781,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 7722,
+  "line": 7749,
   "function": "paint",
   "target": "menu",
   "op": "=",
@@ -748,7 +792,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 7735,
+  "line": 7762,
   "function": "paint",
   "target": "pager",
   "op": "=",
@@ -759,7 +803,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 7742,
+  "line": 7769,
   "function": "paint",
   "target": "if (!list.length) emp",
   "op": "=",
@@ -770,7 +814,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 9421,
+  "line": 9454,
   "function": "loadApiInventory",
   "target": "host",
   "op": "=",
@@ -781,7 +825,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 9448,
+  "line": 9481,
   "function": "renderTargets",
   "target": "host",
   "op": "=",
@@ -792,7 +836,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 9460,
+  "line": 9493,
   "function": "renderTargets",
   "target": "host",
   "op": "=",
@@ -803,7 +847,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 9511,
+  "line": 9544,
   "function": "paintAll",
   "target": "if (host) host",
   "op": "=",
@@ -814,7 +858,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 9579,
+  "line": 9612,
   "function": "renderDetail",
   "target": "host",
   "op": "=",
@@ -825,7 +869,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 9584,
+  "line": 9617,
   "function": "renderDetail",
   "target": "host",
   "op": "=",
@@ -836,7 +880,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 9593,
+  "line": 9626,
   "function": "renderDetail",
   "target": "host",
   "op": "=",
@@ -847,7 +891,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 9632,
+  "line": 9665,
   "function": "apiInvFilter",
   "target": "if (host) host",
   "op": "=",
@@ -858,7 +902,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 9686,
+  "line": 9719,
   "function": "refreshJobs",
   "target": "if (host) host",
   "op": "=",
@@ -869,7 +913,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 9710,
+  "line": 9743,
   "function": "apiInvJobsMore",
   "target": "if (host) host",
   "op": "=",
@@ -880,7 +924,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 9744,
+  "line": 9777,
   "function": "apiInvImport",
   "target": "if (out) out",
   "op": "=",
@@ -891,7 +935,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 9747,
+  "line": 9780,
   "function": "apiInvImport",
   "target": "if (out) out",
   "op": "=",
@@ -902,7 +946,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 9757,
+  "line": 9790,
   "function": "apiInvImport",
   "target": "if (o2) o2",
   "op": "=",
@@ -913,7 +957,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 9759,
+  "line": 9792,
   "function": "apiInvImport",
   "target": "if (out) out",
   "op": "=",
@@ -924,7 +968,7 @@
   "data_source_tags": "error_message"
  },
  {
-  "line": 9768,
+  "line": 9801,
   "function": "apiInvDrift",
   "target": "out",
   "op": "=",
@@ -935,7 +979,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 9772,
+  "line": 9805,
   "function": "apiInvDrift",
   "target": "out",
   "op": "=",
@@ -946,7 +990,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 9775,
+  "line": 9808,
   "function": "apiInvDrift",
   "target": "out",
   "op": "=",
@@ -957,7 +1001,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 9779,
+  "line": 9812,
   "function": "apiInvDrift",
   "target": "out",
   "op": "=",
@@ -968,7 +1012,7 @@
   "data_source_tags": "error_message"
  },
  {
-  "line": 9813,
+  "line": 9846,
   "function": "apiInvPlanBinding",
   "target": "out",
   "op": "=",
@@ -979,7 +1023,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 9816,
+  "line": 9849,
   "function": "apiInvPlanBinding",
   "target": "out",
   "op": "=",
@@ -990,7 +1034,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 9822,
+  "line": 9855,
   "function": "apiInvPlanBinding",
   "target": "out",
   "op": "=",
@@ -1001,7 +1045,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 9823,
+  "line": 9856,
   "function": "apiInvPlanBinding",
   "target": "out",
   "op": "=",
@@ -1012,7 +1056,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 9832,
+  "line": 9865,
   "function": "apiInvSaveBinding",
   "target": "out",
   "op": "=",
@@ -1023,7 +1067,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 9835,
+  "line": 9868,
   "function": "apiInvSaveBinding",
   "target": "out",
   "op": "=",
@@ -1034,7 +1078,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 9838,
+  "line": 9871,
   "function": "apiInvSaveBinding",
   "target": "if (o2) o2",
   "op": "=",
@@ -1045,7 +1089,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 9839,
+  "line": 9872,
   "function": "apiInvSaveBinding",
   "target": "out",
   "op": "=",
@@ -1056,7 +1100,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 9860,
+  "line": 9893,
   "function": "apiInvRunBound",
   "target": "out",
   "op": "=",
@@ -1067,7 +1111,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 9861,
+  "line": 9894,
   "function": "apiInvRunBound",
   "target": "out",
   "op": "=",
@@ -1078,7 +1122,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 9862,
+  "line": 9895,
   "function": "apiInvRunBound",
   "target": "out",
   "op": "=",
@@ -1089,7 +1133,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 9865,
+  "line": 9898,
   "function": "apiInvRunBound",
   "target": "out",
   "op": "=",
@@ -1100,7 +1144,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 9867,
+  "line": 9900,
   "function": "apiInvRunBound",
   "target": "out",
   "op": "=",
@@ -1111,7 +1155,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 9887,
+  "line": 9920,
   "function": "tick",
   "target": "out",
   "op": "=",
@@ -1122,7 +1166,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 9888,
+  "line": 9921,
   "function": "tick",
   "target": "out",
   "op": "=",
@@ -1133,7 +1177,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 9890,
+  "line": 9923,
   "function": "tick",
   "target": "out",
   "op": "+=",
@@ -1144,7 +1188,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 9894,
+  "line": 9927,
   "function": "tick",
   "target": "if (out && S.polls[outId] === token) out",
   "op": "=",
@@ -1155,7 +1199,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 9951,
+  "line": 9984,
   "function": "wmsg",
   "target": "if (o) o",
   "op": "=",
@@ -1166,7 +1210,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 9965,
+  "line": 9998,
   "function": "apiInvWriteOp",
   "target": "params",
   "op": "=",
@@ -1177,7 +1221,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 9970,
+  "line": 10003,
   "function": "apiInvWriteOp",
   "target": "read",
   "op": "=",
@@ -1188,7 +1232,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 9982,
+  "line": 10015,
   "function": "apiInvWriteSync",
   "target": "owner",
   "op": "=",
@@ -1199,7 +1243,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 9986,
+  "line": 10019,
   "function": "apiInvWriteSync",
   "target": "list",
   "op": "=",
@@ -1210,7 +1254,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 9988,
+  "line": 10021,
   "function": "apiInvWriteSync",
   "target": "list",
   "op": "=",
@@ -1221,7 +1265,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 9989,
+  "line": 10022,
   "function": "apiInvWriteSync",
   "target": "list",
   "op": "=",
@@ -1232,7 +1276,117 @@
   "data_source_tags": ""
  },
  {
-  "line": 10096,
+  "line": 10042,
+  "function": "apiInvWriteApply",
+  "target": "",
+  "op": "call:wmsg",
+  "rhs": "'<p class=\"ai-err\">' + x(built.error) + '</p>'",
+  "rhs_sha": "6dd1c990015a",
+  "rhs_len": 46,
+  "category": "escaped",
+  "data_source_tags": ""
+ },
+ {
+  "line": 10044,
+  "function": "apiInvWriteApply",
+  "target": "",
+  "op": "call:wmsg",
+  "rhs": "'<p class=\"ai-err\">' + x(cur.error) + '</p>'",
+  "rhs_sha": "67b9aa98e799",
+  "rhs_len": 44,
+  "category": "escaped",
+  "data_source_tags": ""
+ },
+ {
+  "line": 10046,
+  "function": "apiInvWriteApply",
+  "target": "",
+  "op": "call:wmsg",
+  "rhs": "'<p class=\"ai-err\">' + x(merged.error) + '</p>'",
+  "rhs_sha": "ddca8f744e7f",
+  "rhs_len": 47,
+  "category": "escaped",
+  "data_source_tags": ""
+ },
+ {
+  "line": 10048,
+  "function": "apiInvWriteApply",
+  "target": "",
+  "op": "call:wmsg",
+  "rhs": "'<p class=\"ai-ok\">' + (merged.replaced ? 'Replaced the matching object in the test data.' : 'Added to the test data.') + ' It is not saved yet: use Preview to check it and Save to store it.</p>'",
+  "rhs_sha": "5efe7479fb17",
+  "rhs_len": 194,
+  "category": "escaped",
+  "data_source_tags": "api_response"
+ },
+ {
+  "line": 10054,
+  "function": "apiInvWriteClear",
+  "target": "",
+  "op": "call:wmsg",
+  "rhs": "''",
+  "rhs_sha": "6f49cdbd80e1",
+  "rhs_len": 2,
+  "category": "static_empty",
+  "data_source_tags": ""
+ },
+ {
+  "line": 10060,
+  "function": "apiInvWriteEdit",
+  "target": "",
+  "op": "call:wmsg",
+  "rhs": "'<p class=\"ai-err\">' + x(cur.error) + '</p>'",
+  "rhs_sha": "67b9aa98e799",
+  "rhs_len": 44,
+  "category": "escaped",
+  "data_source_tags": ""
+ },
+ {
+  "line": 10066,
+  "function": "apiInvWriteEdit",
+  "target": "",
+  "op": "call:wmsg",
+  "rhs": "'<p class=\"ai-err\">' + x(w.operation) + ' is not a PUT or PATCH operation in the current inventory, so the form cannot edit it. Edit the JSON above.</p>'",
+  "rhs_sha": "1a303e7e44eb",
+  "rhs_len": 153,
+  "category": "escaped",
+  "data_source_tags": ""
+ },
+ {
+  "line": 10078,
+  "function": "set",
+  "target": "",
+  "op": "call:wmsg",
+  "rhs": "'<p class=\"ai-note\">Loaded. Change what you need and choose Add to test data to replace it.</p>'",
+  "rhs_sha": "cfe3643d8a95",
+  "rhs_len": 96,
+  "category": "static",
+  "data_source_tags": ""
+ },
+ {
+  "line": 10083,
+  "function": "apiInvWriteRemove",
+  "target": "",
+  "op": "call:wmsg",
+  "rhs": "'<p class=\"ai-err\">' + x(cur.error) + '</p>'",
+  "rhs_sha": "67b9aa98e799",
+  "rhs_len": 44,
+  "category": "escaped",
+  "data_source_tags": ""
+ },
+ {
+  "line": 10085,
+  "function": "apiInvWriteRemove",
+  "target": "",
+  "op": "call:wmsg",
+  "rhs": "'<p class=\"ai-note\">Removed from the test data. Not saved yet.</p>'",
+  "rhs_sha": "f8cff5709f91",
+  "rhs_len": 67,
+  "category": "static",
+  "data_source_tags": "api_response"
+ },
+ {
+  "line": 10129,
   "function": "apiInvSaveSchedule",
   "target": "out",
   "op": "=",
@@ -1243,7 +1397,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 10100,
+  "line": 10133,
   "function": "apiInvSaveSchedule",
   "target": "out",
   "op": "=",
@@ -1254,7 +1408,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 10106,
+  "line": 10139,
   "function": "apiInvSaveSchedule",
   "target": "out",
   "op": "=",
@@ -1265,7 +1419,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 10110,
+  "line": 10143,
   "function": "apiInvSaveSchedule",
   "target": "out",
   "op": "=",
@@ -1276,7 +1430,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 10134,
+  "line": 10168,
   "function": "apLoad",
   "target": "if (body && !quiet) body",
   "op": "=",
@@ -1287,7 +1441,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 10169,
+  "line": 10203,
   "function": "apLoad",
   "target": "if (body && !quiet) body",
   "op": "=",
@@ -1298,7 +1452,7 @@
   "data_source_tags": "error_message"
  },
  {
-  "line": 10226,
+  "line": 10260,
   "function": "execUnavailable",
   "target": "if (k) k",
   "op": "=",
@@ -1309,7 +1463,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 10347,
+  "line": 10381,
   "function": "fill",
   "target": "sel",
   "op": "=",
@@ -1320,7 +1474,7 @@
   "data_source_tags": "agent"
  },
  {
-  "line": 10371,
+  "line": 10405,
   "function": "apDiscoverSubnet",
   "target": "btn",
   "op": "=",
@@ -1331,7 +1485,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 10381,
+  "line": 10415,
   "function": "apDiscoverSubnet",
   "target": "btn",
   "op": "=",
@@ -1342,7 +1496,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 10426,
+  "line": 10460,
   "function": "dispatchAPCollect",
   "target": "tl",
   "op": "=",
@@ -1353,7 +1507,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 10530,
+  "line": 10564,
   "function": "_apRenderJobState",
   "target": "tl",
   "op": "=",
@@ -1364,7 +1518,18 @@
   "data_source_tags": ""
  },
  {
-  "line": 10638,
+  "line": 10587,
+  "function": "_apCancelJob",
+  "target": "'Cancel this collection?', function() { apicallOk('/api/attackpath/jobs/' + jobI",
+  "op": "call:openConfirmDiffModal",
+  "rhs": "'<p class=\"exd-desc\">The agent will finish any probe already in progress, but no results will be stored and the current graph stays as it is.</p>'",
+  "rhs_sha": "dc8505253256",
+  "rhs_len": 146,
+  "category": "static",
+  "data_source_tags": ""
+ },
+ {
+  "line": 10672,
   "function": "_apOnCollected",
   "target": "tl",
   "op": "=",
@@ -1375,7 +1540,7 @@
   "data_source_tags": "api_response"
  },
  {
-  "line": 10683,
+  "line": 10717,
   "function": "openAPAssets",
   "target": "document.getElementById('ap-assets-body')",
   "op": "=",
@@ -1386,7 +1551,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 10688,
+  "line": 10722,
   "function": "openAPAssets",
   "target": "document.getElementById('ap-assets-body')",
   "op": "=",
@@ -1397,7 +1562,7 @@
   "data_source_tags": "error_message"
  },
  {
-  "line": 10695,
+  "line": 10729,
   "function": "renderAPAssets",
   "target": "tb",
   "op": "=",
@@ -1408,7 +1573,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 10698,
+  "line": 10732,
   "function": "renderAPAssets",
   "target": "tb",
   "op": "=",
@@ -1419,7 +1584,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 10869,
+  "line": 10903,
   "function": "renderAgentGroupTree",
   "target": "root",
   "op": "=",
@@ -1430,7 +1595,7 @@
   "data_source_tags": "agent"
  },
  {
-  "line": 10913,
+  "line": 10947,
   "function": "openAgentGroupMenu",
   "target": "m",
   "op": "=",
@@ -1441,7 +1606,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 11014,
+  "line": 11048,
   "function": "openGroupPicker",
   "target": "document.getElementById('gp-select')",
   "op": "=",
@@ -1452,7 +1617,18 @@
   "data_source_tags": ""
  },
  {
-  "line": 11093,
+  "line": 11087,
+  "function": "deleteAgentGroupConfirm",
+  "target": "'Delete group', function() { fetch('/api/agent-groups/' + groupId, { method: 'DE",
+  "op": "call:openConfirmDiffModal",
+  "rhs": "'<p class=\"ag-sure-warn\">Delete the group \"' + x(nm) + '\"? Its agents are not removed.</p>'",
+  "rhs_sha": "7fba9dcdf5ea",
+  "rhs_len": 91,
+  "category": "escaped",
+  "data_source_tags": ""
+ },
+ {
+  "line": 11127,
   "function": "agentsUnavailable",
   "target": "if (ins) ins",
   "op": "=",
@@ -1463,7 +1639,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 11095,
+  "line": 11129,
   "function": "agentsUnavailable",
   "target": "if (mount) mount",
   "op": "=",
@@ -1474,7 +1650,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 11135,
+  "line": 11169,
   "function": "renderLegacyMigrationPanel",
   "target": "el",
   "op": "=",
@@ -1485,7 +1661,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 11136,
+  "line": 11170,
   "function": "renderLegacyMigrationPanel",
   "target": "el",
   "op": "=",
@@ -1496,7 +1672,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 11196,
+  "line": 11230,
   "function": "renderAgentInsights",
   "target": "if (el) el",
   "op": "=",
@@ -1507,7 +1683,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 11198,
+  "line": 11232,
   "function": "renderAgentInsights",
   "target": "if (op) op",
   "op": "=",
@@ -1518,7 +1694,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 11221,
+  "line": 11255,
   "function": "renderAgentToolbar",
   "target": "el",
   "op": "=",
@@ -1529,7 +1705,40 @@
   "data_source_tags": ""
  },
  {
-  "line": 11736,
+  "line": 11276,
+  "function": "toggleFleetTrayIcon",
+  "target": "hide ? 'Hide the tray icon' : 'Show the tray icon', function() { putTrayIcon('/a",
+  "op": "call:openConfirmDiffModal",
+  "rhs": "'<p class=\"ag-sure-warn\">' + x(fleetTrayConfirm(hide)) + '</p>'",
+  "rhs_sha": "25fe8fe92f8b",
+  "rhs_len": 63,
+  "category": "escaped",
+  "data_source_tags": ""
+ },
+ {
+  "line": 11298,
+  "function": "revokeAgentBinary",
+  "target": "'Revoke this agent binary', function() { apicall('/api/agent-binaries/revocation",
+  "op": "call:openConfirmDiffModal",
+  "rhs": "'<p class=\"ag-sure-warn\">Every agent running this exact binary will be quarantined and stop receiving scenarios until it runs a current signed release.</p>'",
+  "rhs_sha": "943a2256c577",
+  "rhs_len": 156,
+  "category": "static",
+  "data_source_tags": ""
+ },
+ {
+  "line": 11309,
+  "function": "unrevokeAgentBinary",
+  "target": "'Un-revoke this agent binary', function() { apicall('/api/agent-binaries/revocat",
+  "op": "call:openConfirmDiffModal",
+  "rhs": "'<p class=\"ag-sure-warn\">The binary is trusted again if it is a current or previous signed release. Agents quarantined because of the revocation stay quarantined until you restore each one.</p>'",
+  "rhs_sha": "e16335f6f4da",
+  "rhs_len": 194,
+  "category": "static",
+  "data_source_tags": ""
+ },
+ {
+  "line": 11770,
   "function": "scenariosUnavailable",
   "target": "if (grid) grid",
   "op": "=",
@@ -1540,7 +1749,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 11772,
+  "line": 11806,
   "function": "approveForLocalUse",
   "target": "body",
   "op": "=",
@@ -1551,7 +1760,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 11778,
+  "line": 11812,
   "function": "approveForLocalUse",
   "target": "body",
   "op": "=",
@@ -1562,7 +1771,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 11783,
+  "line": 11817,
   "function": "approveForLocalUse",
   "target": "body",
   "op": "=",
@@ -1573,7 +1782,7 @@
   "data_source_tags": "error_message"
  },
  {
-  "line": 11941,
+  "line": 11975,
   "function": "paintProductFilter",
   "target": "sel",
   "op": "=",
@@ -1584,7 +1793,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 11969,
+  "line": 12003,
   "function": "paintScenarios",
   "target": "cats",
   "op": "=",
@@ -1595,7 +1804,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 11970,
+  "line": 12004,
   "function": "paintScenarios",
   "target": "tools",
   "op": "=",
@@ -1606,7 +1815,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 11971,
+  "line": 12005,
   "function": "paintScenarios",
   "target": "grid",
   "op": "=",
@@ -1617,7 +1826,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 11988,
+  "line": 12022,
   "function": "paintScenarios",
   "target": "cats",
   "op": "=",
@@ -1628,7 +1837,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 11993,
+  "line": 12027,
   "function": "paintScenarios",
   "target": "tools",
   "op": "=",
@@ -1639,7 +1848,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 11996,
+  "line": 12030,
   "function": "paintScenarios",
   "target": "grid",
   "op": "=",
@@ -1650,7 +1859,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 12006,
+  "line": 12040,
   "function": "paintScenarios",
   "target": "grid",
   "op": "=",
@@ -1661,7 +1870,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 12009,
+  "line": 12043,
   "function": "paintScenarios",
   "target": "foot",
   "op": "=",
@@ -1672,7 +1881,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 12142,
+  "line": 12176,
   "function": "renderPhishingLibrary",
   "target": "grid",
   "op": "=",
@@ -1683,7 +1892,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 12175,
+  "line": 12209,
   "function": "paintPhishingRuns",
   "target": "box",
   "op": "=",
@@ -1694,7 +1903,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 12176,
+  "line": 12210,
   "function": "paintPhishingRuns",
   "target": "box",
   "op": "=",
@@ -1705,7 +1914,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 12177,
+  "line": 12211,
   "function": "paintPhishingRuns",
   "target": "box",
   "op": "=",
@@ -1716,7 +1925,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 12178,
+  "line": 12212,
   "function": "paintPhishingRuns",
   "target": "box",
   "op": "=",
@@ -1727,7 +1936,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 12303,
+  "line": 12337,
   "function": "attackPathUnavailable",
   "target": "if (body) body",
   "op": "=",
@@ -1738,7 +1947,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 12346,
+  "line": 12381,
   "function": "loadLicenseInfo",
   "target": "wrap",
   "op": "=",
@@ -1749,7 +1958,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 12349,
+  "line": 12384,
   "function": "loadLicenseInfo",
   "target": "if (li) li",
   "op": "=",
@@ -1760,7 +1969,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 12349,
+  "line": 12384,
   "function": "loadLicenseInfo",
   "target": "wrap",
   "op": "=",
@@ -1771,7 +1980,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 12356,
+  "line": 12391,
   "function": "loadLicenseInfo",
   "target": "wrap",
   "op": "=",
@@ -1782,7 +1991,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 12372,
+  "line": 12407,
   "function": "loadLicenseInfo",
   "target": "wrap",
   "op": "=",
@@ -1793,7 +2002,7 @@
   "data_source_tags": "error_message"
  },
  {
-  "line": 12419,
+  "line": 12454,
   "function": "loadBackups",
   "target": "if (wrap) wrap",
   "op": "=",
@@ -1804,7 +2013,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 12420,
+  "line": 12455,
   "function": "loadBackups",
   "target": "if (bt) bt",
   "op": "=",
@@ -1815,7 +2024,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 12421,
+  "line": 12456,
   "function": "loadBackups",
   "target": "if (bi) bi",
   "op": "=",
@@ -1826,7 +2035,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 12428,
+  "line": 12463,
   "function": "loadBackups",
   "target": "if (wrap) wrap",
   "op": "=",
@@ -1837,7 +2046,7 @@
   "data_source_tags": "error_message"
  },
  {
-  "line": 12436,
+  "line": 12471,
   "function": "renderBackupStatusCard",
   "target": "wrap",
   "op": "=",
@@ -1848,7 +2057,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 12442,
+  "line": 12477,
   "function": "renderBackupStatusCard",
   "target": "wrap",
   "op": "=",
@@ -1859,7 +2068,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 12461,
+  "line": 12496,
   "function": "renderBackupJobsTable",
   "target": "tbody",
   "op": "=",
@@ -1870,7 +2079,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 12464,
+  "line": 12499,
   "function": "renderBackupJobsTable",
   "target": "tbody",
   "op": "=",
@@ -1881,7 +2090,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 12515,
+  "line": 12550,
   "function": "prepareRestore",
   "target": "wrap",
   "op": "=",
@@ -1892,7 +2101,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 12516,
+  "line": 12551,
   "function": "prepareRestore",
   "target": "wrap",
   "op": "=",
@@ -1903,7 +2112,7 @@
   "data_source_tags": "api_response"
  },
  {
-  "line": 12541,
+  "line": 12576,
   "function": "fetchAuditPage",
   "target": "if (fb) fb",
   "op": "=",
@@ -1914,7 +2123,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 12542,
+  "line": 12577,
   "function": "fetchAuditPage",
   "target": "if (ai) ai",
   "op": "=",
@@ -1925,7 +2134,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 12554,
+  "line": 12589,
   "function": "fetchAuditPage",
   "target": "tbody",
   "op": "=",
@@ -1936,7 +2145,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 12556,
+  "line": 12591,
   "function": "fetchAuditPage",
   "target": "tbody",
   "op": "=",
@@ -1947,7 +2156,7 @@
   "data_source_tags": "agent,user_created_name"
  },
  {
-  "line": 12612,
+  "line": 12647,
   "function": "fetchAuditPage",
   "target": "if (tbody) tbody",
   "op": "=",
@@ -1958,7 +2167,7 @@
   "data_source_tags": "telemetry_log"
  },
  {
-  "line": 12836,
+  "line": 12874,
   "function": "renderBlackouts",
   "target": "body",
   "op": "=",
@@ -1969,7 +2178,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 12840,
+  "line": 12878,
   "function": "renderBlackouts",
   "target": "body",
   "op": "=",
@@ -1980,7 +2189,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 12843,
+  "line": 12881,
   "function": "renderBlackouts",
   "target": "body",
   "op": "=",
@@ -1991,7 +2200,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 13018,
+  "line": 13058,
   "function": "renderCARotation",
   "target": "el",
   "op": "=",
@@ -2002,7 +2211,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 13128,
+  "line": 13170,
   "function": "campaignsUnavailable",
   "target": "body",
   "op": "=",
@@ -2013,7 +2222,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 13145,
+  "line": 13187,
   "function": "renderCampaignToolbar",
   "target": "if (el) el",
   "op": "=",
@@ -2024,7 +2233,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 13183,
+  "line": 13225,
   "function": "renderCampaignRows",
   "target": "body",
   "op": "=",
@@ -2035,7 +2244,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 13187,
+  "line": 13229,
   "function": "renderCampaignRows",
   "target": "emp",
   "op": "=",
@@ -2046,7 +2255,7 @@
   "data_source_tags": "agent"
  },
  {
-  "line": 13194,
+  "line": 13236,
   "function": "renderCampaignRows",
   "target": "emp",
   "op": "=",
@@ -2057,7 +2266,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 13195,
+  "line": 13237,
   "function": "renderCampaignRows",
   "target": "body",
   "op": "=",
@@ -2068,7 +2277,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 13272,
+  "line": 13314,
   "function": "kvRow",
   "target": "document.getElementById('cmp-drawer-body')",
   "op": "=",
@@ -2079,7 +2288,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 13299,
+  "line": 13341,
   "function": "kvRow",
   "target": "document.getElementById('cmp-drawer-foot')",
   "op": "=",
@@ -2090,7 +2299,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 13331,
+  "line": 13373,
   "function": "rowf",
   "target": "el",
   "op": "=",
@@ -2101,7 +2310,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 13334,
+  "line": 13376,
   "function": "rowf",
   "target": "el",
   "op": "=",
@@ -2112,7 +2321,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 13348,
+  "line": 13390,
   "function": "stopCampaign",
   "target": "foot",
   "op": "insertAdjacentHTML",
@@ -2123,7 +2332,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 13391,
+  "line": 13433,
   "function": "openCampaignLaunch",
   "target": "document.getElementById('cmp-scenario')",
   "op": "=",
@@ -2134,7 +2343,7 @@
   "data_source_tags": "scenario,user_created_name"
  },
  {
-  "line": 13393,
+  "line": 13435,
   "function": "openCampaignLaunch",
   "target": "document.getElementById('cmp-scenario-preview')",
   "op": "=",
@@ -2145,7 +2354,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 13407,
+  "line": 13449,
   "function": "openCampaignLaunch",
   "target": "document.getElementById('cmp-filter-env')",
   "op": "=",
@@ -2156,7 +2365,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 13414,
+  "line": 13456,
   "function": "openCampaignLaunch",
   "target": "typeSel",
   "op": "=",
@@ -2167,7 +2376,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 13422,
+  "line": 13464,
   "function": "openCampaignLaunch",
   "target": "groupSel",
   "op": "=",
@@ -2178,7 +2387,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 13449,
+  "line": 13491,
   "function": "cmpOnGroupChange",
   "target": "document.getElementById('cmp-group-preview')",
   "op": "=",
@@ -2189,7 +2398,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 13449,
+  "line": 13491,
   "function": "cmpOnGroupChange",
   "target": "document.getElementById('cmp-exclusions')",
   "op": "=",
@@ -2200,7 +2409,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 13464,
+  "line": 13506,
   "function": "renderCampaignGroupPreview",
   "target": "document.getElementById('cmp-group-preview')",
   "op": "=",
@@ -2211,7 +2420,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 13467,
+  "line": 13509,
   "function": "renderCampaignGroupPreview",
   "target": "document.getElementById('cmp-exclusions')",
   "op": "=",
@@ -2222,7 +2431,7 @@
   "data_source_tags": "agent"
  },
  {
-  "line": 13539,
+  "line": 13581,
   "function": "setCampaignSource",
   "target": "document.getElementById('cmp-scenario-preview')",
   "op": "=",
@@ -2233,7 +2442,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 13567,
+  "line": 13609,
   "function": "selectTIPack",
   "target": "info",
   "op": "=",
@@ -2244,7 +2453,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 13576,
+  "line": 13618,
   "function": "selectTIPack",
   "target": "info",
   "op": "=",
@@ -2255,7 +2464,7 @@
   "data_source_tags": "user_created_name"
  },
  {
-  "line": 13584,
+  "line": 13626,
   "function": "selectTIPack",
   "target": "info",
   "op": "=",
@@ -2266,7 +2475,7 @@
   "data_source_tags": "api_response"
  },
  {
-  "line": 13620,
+  "line": 13662,
   "function": "_applyGeneratedTIScenario",
   "target": "el",
   "op": "=",
@@ -2277,7 +2486,18 @@
   "data_source_tags": ""
  },
  {
-  "line": 13651,
+  "line": 13672,
+  "function": "loadKEVPack",
+  "target": "'Create the KEV Exposure Pack?', function() { apicall('/api/scenarios', { method",
+  "op": "call:openConfirmDiffModal",
+  "rhs": "'<p class=\"tiny\">' + x(msg) + '</p>'",
+  "rhs_sha": "33b5f65c38c4",
+  "rhs_len": 36,
+  "category": "escaped",
+  "data_source_tags": ""
+ },
+ {
+  "line": 13693,
   "function": "_selectCmpScenario",
   "target": "document.getElementById('cmp-scenario')",
   "op": "=",
@@ -2288,7 +2508,7 @@
   "data_source_tags": "scenario,user_created_name"
  },
  {
-  "line": 13663,
+  "line": 13705,
   "function": "cmpOnExistingScenarioChange",
   "target": "el",
   "op": "=",
@@ -2299,7 +2519,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 13665,
+  "line": 13707,
   "function": "cmpOnExistingScenarioChange",
   "target": "el",
   "op": "=",
@@ -2310,7 +2530,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 13669,
+  "line": 13711,
   "function": "cmpOnExistingScenarioChange",
   "target": "el",
   "op": "=",
@@ -2321,7 +2541,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 13711,
+  "line": 13753,
   "function": "renderCampaignTargets",
   "target": "document.getElementById('cmp-targets')",
   "op": "=",
@@ -2332,7 +2552,7 @@
   "data_source_tags": "agent"
  },
  {
-  "line": 13973,
+  "line": 14018,
   "function": "loadCloudScenarios",
   "target": "if (host) host",
   "op": "=",
@@ -2343,7 +2563,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 13985,
+  "line": 14030,
   "function": "loadCloudScenarios",
   "target": "if (host) host",
   "op": "=",
@@ -2354,7 +2574,7 @@
   "data_source_tags": "error_message"
  },
  {
-  "line": 13999,
+  "line": 14044,
   "function": "renderChips",
   "target": "host",
   "op": "=",
@@ -2365,7 +2585,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 14013,
+  "line": 14058,
   "function": "renderCards",
   "target": "host",
   "op": "=",
@@ -2376,7 +2596,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 14015,
+  "line": 14060,
   "function": "renderCards",
   "target": "host",
   "op": "=",
@@ -2387,7 +2607,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 14016,
+  "line": 14061,
   "function": "renderCards",
   "target": "host",
   "op": "=",
@@ -2398,7 +2618,7 @@
   "data_source_tags": "user_created_name"
  },
  {
-  "line": 14047,
+  "line": 14092,
   "function": "populateScenarioSelect",
   "target": "sel",
   "op": "=",
@@ -2409,7 +2629,7 @@
   "data_source_tags": "user_created_name"
  },
  {
-  "line": 14120,
+  "line": 14165,
   "function": "renderResultPending",
   "target": "if (out) out",
   "op": "=",
@@ -2420,7 +2640,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 14133,
+  "line": 14178,
   "function": "renderResult",
   "target": "out",
   "op": "=",
@@ -2431,7 +2651,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 14139,
+  "line": 14184,
   "function": "renderResultError",
   "target": "if (out) out",
   "op": "=",
@@ -2442,7 +2662,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 14162,
+  "line": 14207,
   "function": "cloudSubmitDiscovery",
   "target": "if (out) out",
   "op": "=",
@@ -2453,7 +2673,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 14178,
+  "line": 14223,
   "function": "loadCloudRuns",
   "target": "host",
   "op": "=",
@@ -2464,7 +2684,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 14183,
+  "line": 14228,
   "function": "loadCloudRuns",
   "target": "host",
   "op": "=",
@@ -2475,7 +2695,7 @@
   "data_source_tags": "error_message"
  },
  {
-  "line": 14200,
+  "line": 14245,
   "function": "renderRunsTable",
   "target": "host",
   "op": "=",
@@ -2486,7 +2706,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 14212,
+  "line": 14257,
   "function": "renderRunsTable",
   "target": "host",
   "op": "=",
@@ -2497,7 +2717,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 14450,
+  "line": 14497,
   "function": "loadCalderaStatus",
   "target": "document.getElementById('cs-caldera-status')",
   "op": "=",
@@ -2508,7 +2728,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 14451,
+  "line": 14498,
   "function": "loadCalderaStatus",
   "target": "if (ins) ins",
   "op": "=",
@@ -2519,7 +2739,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 14464,
+  "line": 14511,
   "function": "loadCalderaStatus",
   "target": "document.getElementById('cs-caldera-status')",
   "op": "=",
@@ -2530,7 +2750,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 14491,
+  "line": 14538,
   "function": "loadCalderaStatus",
   "target": "document.getElementById('cs-caldera-status')",
   "op": "=",
@@ -2541,7 +2761,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 14547,
+  "line": 14594,
   "function": "openConfirmDiffModal",
   "target": "document.getElementById('confirm-diff-body')",
   "op": "=",
@@ -2552,7 +2772,18 @@
   "data_source_tags": ""
  },
  {
-  "line": 14958,
+  "line": 14611,
+  "function": "askText",
+  "target": "title",
+  "op": "call:openConfirmDiffModal",
+  "rhs": "title, body, function() {\n    var raw = String((document.getElementById('ask-input') || {}).value || '');\n    var v = opts.password ? raw : raw.trim();\n    // A typed password must not linger in the (hidden) dialog's DOM after it has been read.\n    if (opts.password) { var pin = document.getElementById('ask-input'); if (pin) pin.value = ''; }\n    if (v && opts.minLength && v.length < opts.minLengt",
+  "rhs_sha": "3df7ab71eed4",
+  "rhs_len": 907,
+  "category": "unclear",
+  "data_source_tags": ""
+ },
+ {
+  "line": 15010,
   "function": "covAnalyticsUnavailable",
   "target": "if (root) root",
   "op": "=",
@@ -2563,7 +2794,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 14959,
+  "line": 15011,
   "function": "covAnalyticsUnavailable",
   "target": "if (el) el",
   "op": "=",
@@ -2574,7 +2805,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 14971,
+  "line": 15023,
   "function": "populateCoverageFilters",
   "target": "scenSel",
   "op": "=",
@@ -2585,7 +2816,7 @@
   "data_source_tags": "user_created_name"
  },
  {
-  "line": 14979,
+  "line": 15031,
   "function": "populateCoverageFilters",
   "target": "agSel",
   "op": "=",
@@ -2596,7 +2827,7 @@
   "data_source_tags": "agent"
  },
  {
-  "line": 15026,
+  "line": 15078,
   "function": "renderCoverageAnalytics",
   "target": "if (root) root",
   "op": "=",
@@ -2607,7 +2838,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 15027,
+  "line": 15079,
   "function": "renderCoverageAnalytics",
   "target": "if (weakest) weakest",
   "op": "=",
@@ -2618,7 +2849,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 15028,
+  "line": 15080,
   "function": "renderCoverageAnalytics",
   "target": "if (gapsEl) gapsEl",
   "op": "=",
@@ -2629,7 +2860,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 15057,
+  "line": 15109,
   "function": "renderCoverageAnalytics",
   "target": "if (root) root",
   "op": "=",
@@ -2640,7 +2871,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 15060,
+  "line": 15112,
   "function": "renderCoverageAnalytics",
   "target": "weakest",
   "op": "=",
@@ -2651,7 +2882,7 @@
   "data_source_tags": "user_created_name"
  },
  {
-  "line": 15064,
+  "line": 15116,
   "function": "renderCoverageAnalytics",
   "target": "gapsEl",
   "op": "=",
@@ -2662,7 +2893,7 @@
   "data_source_tags": "user_created_name"
  },
  {
-  "line": 15079,
+  "line": 15131,
   "function": "renderPrivilegeCoverage",
   "target": "root",
   "op": "=",
@@ -2673,7 +2904,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 15098,
+  "line": 15150,
   "function": "renderPrivilegeCoverage",
   "target": "root",
   "op": "=",
@@ -2684,7 +2915,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 15120,
+  "line": 15172,
   "function": "loadUnifiedTechniques",
   "target": "sel",
   "op": "=",
@@ -2695,7 +2926,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 15132,
+  "line": 15184,
   "function": "utlUnavailable",
   "target": "if (body) body",
   "op": "=",
@@ -2706,7 +2937,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 15175,
+  "line": 15227,
   "function": "cell",
   "target": "if (body) body",
   "op": "=",
@@ -2717,7 +2948,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 15206,
+  "line": 15258,
   "function": "loadCoverage",
   "target": "document.getElementById('cov-matrix')",
   "op": "=",
@@ -2728,7 +2959,7 @@
   "data_source_tags": "error_message"
  },
  {
-  "line": 15235,
+  "line": 15287,
   "function": "threatExposureUnavailable",
   "target": "if (body) body",
   "op": "=",
@@ -2739,7 +2970,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 15236,
+  "line": 15288,
   "function": "threatExposureUnavailable",
   "target": "if (live) live",
   "op": "=",
@@ -2750,7 +2981,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 15244,
+  "line": 15296,
   "function": "renderThreatExposure",
   "target": "body",
   "op": "=",
@@ -2761,7 +2992,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 15245,
+  "line": 15297,
   "function": "renderThreatExposure",
   "target": "if (live) live",
   "op": "=",
@@ -2772,7 +3003,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 15253,
+  "line": 15305,
   "function": "renderThreatExposure",
   "target": "body",
   "op": "=",
@@ -2783,7 +3014,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 15255,
+  "line": 15307,
   "function": "renderThreatExposure",
   "target": "live",
   "op": "=",
@@ -2794,7 +3025,7 @@
   "data_source_tags": "user_created_name"
  },
  {
-  "line": 15263,
+  "line": 15315,
   "function": "renderCovMatrix",
   "target": "document.getElementById('cov-matrix')",
   "op": "=",
@@ -2805,7 +3036,7 @@
   "data_source_tags": "user_created_name"
  },
  {
-  "line": 15277,
+  "line": 15329,
   "function": "renderCovToolbar",
   "target": "document.getElementById('cov-toolbar')",
   "op": "=",
@@ -2816,7 +3047,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 15314,
+  "line": 15366,
   "function": "list",
   "target": "body",
   "op": "=",
@@ -2827,7 +3058,7 @@
   "data_source_tags": "user_created_name"
  },
  {
-  "line": 15334,
+  "line": 15387,
   "function": "cell",
   "target": "if (el) el",
   "op": "=",
@@ -2838,7 +3069,150 @@
   "data_source_tags": ""
  },
  {
-  "line": 15946,
+  "line": 15390,
+  "function": "renderRangeSeg",
+  "target": "'ed-range-seg'",
+  "op": "call:cell",
+  "rhs": "g1safe(EXEC_RANGES, active, 'setExecRange')",
+  "rhs_sha": "68b3b0a665a0",
+  "rhs_len": 43,
+  "category": "escaped",
+  "data_source_tags": ""
+ },
+ {
+  "line": 15407,
+  "function": "pick",
+  "target": "'ed-kpi-row'",
+  "op": "call:cell",
+  "rhs": "grid(4, [\n    measuredTile('Risk score (lower is better)', 'shield', rk, 'runs'),\n    measuredTile(ex.label || 'Exposure score', 'alert', ex, 'exposure'),\n    measuredTile('Detection coverage', 'mapped', det, 'coverage'),\n    kpiCard('Fleet assets', current.assetCount, pick('assetCount'), 'server', false, 'agents'),\n  ])",
+  "rhs_sha": "045274923fc6",
+  "rhs_len": 322,
+  "category": "indirect_builder",
+  "data_source_tags": ""
+ },
+ {
+  "line": 15417,
+  "function": "renderExecForecast",
+  "target": "'ed-forecast'",
+  "op": "call:cell",
+  "rhs": "g1card('Risk-score forecast', g1safe('trend', 'No forecast data yet'))",
+  "rhs_sha": "b399774d0342",
+  "rhs_len": 70,
+  "category": "escaped",
+  "data_source_tags": ""
+ },
+ {
+  "line": 15431,
+  "function": "renderExecForecast",
+  "target": "'ed-forecast'",
+  "op": "call:cell",
+  "rhs": "'<section class=\"rk-card\"><div class=\"rk-hd\"><h2>Risk-score forecast</h2>' + g1safe(dir.charAt(0).toUpperCase() + dir.slice(1), dirTone(dir)) + '<div class=\"rk-hd-actions\">' + lg + '</div></div>' + body + '</section>'",
+  "rhs_sha": "b08879f88d07",
+  "rhs_len": 217,
+  "category": "partial_escaped",
+  "data_source_tags": ""
+ },
+ {
+  "line": 15438,
+  "function": "renderExecPosture",
+  "target": "'ed-posture'",
+  "op": "call:cell",
+  "rhs": "g1card(title, g1safe('shield', 'No data yet'))",
+  "rhs_sha": "39cdaa5dfba7",
+  "rhs_len": 46,
+  "category": "escaped",
+  "data_source_tags": ""
+ },
+ {
+  "line": 15439,
+  "function": "renderExecPosture",
+  "target": "'ed-posture'",
+  "op": "call:cell",
+  "rhs": "g1card(title, g1safe('shield', 'Not measurable', 'No scored runs in the last 30 days.'), { sub: sub })",
+  "rhs_sha": "2d64880fcf1a",
+  "rhs_len": 102,
+  "category": "escaped",
+  "data_source_tags": ""
+ },
+ {
+  "line": 15453,
+  "function": "renderExecPosture",
+  "target": "'ed-posture'",
+  "op": "call:cell",
+  "rhs": "g1card(title,\n    '<div class=\"dp-posture\"><div class=\"dp-center dp-risk\">' + toneGauge(score, band.tone, band.label + ' risk', 'Risk score, out of 100. Lower is better.') +\n    '<p class=\"muted tiny dp-risk-note\">Average risk score over the last 30 days.</p></div>' +\n    '<div class=\"dp-posture-side\"><div class=\"muted tiny\">Risk score, last 30 days</div>' + trend +\n    '<div class=\"muted tiny dp-",
+  "rhs_sha": "df57abc00c6e",
+  "rhs_len": 483,
+  "category": "unescaped_html",
+  "data_source_tags": ""
+ },
+ {
+  "line": 15462,
+  "function": "renderExecExposure",
+  "target": "'ed-exposure'",
+  "op": "call:cell",
+  "rhs": "g1card('Open exposure windows', g1safe('check', 'No open findings', 'Nothing is currently exposed.'))",
+  "rhs_sha": "fa9502688a9b",
+  "rhs_len": 101,
+  "category": "escaped",
+  "data_source_tags": ""
+ },
+ {
+  "line": 15471,
+  "function": "renderExecExposure",
+  "target": "'ed-exposure'",
+  "op": "call:cell",
+  "rhs": "g1card('Open exposure windows', '<div class=\"tbl-wrap\"><table><thead><tr><th>Finding</th><th>Severity</th><th>Window open</th><th>SLA</th><th>First seen</th></tr></thead><tbody>' + rows + '</tbody></table></div>',\n    { flush: true, sub: exp.openCount + ' open \u00b7 median ' + exp.medianDaysOpen + ' d \u00b7 ' + exp.overThreshold + ' over ' + exp.thresholdDays + ' d' })",
+  "rhs_sha": "1d29e2443a26",
+  "rhs_len": 363,
+  "category": "unescaped_html",
+  "data_source_tags": ""
+ },
+ {
+  "line": 15478,
+  "function": "renderExecChanges",
+  "target": "'ed-changes'",
+  "op": "call:cell",
+  "rhs": "g1card('What changed this period', g1safe('trend', 'No changes to report yet', 'Needs two or more daily snapshots.'), { sub: sub })",
+  "rhs_sha": "aa2ac9914879",
+  "rhs_len": 131,
+  "category": "escaped",
+  "data_source_tags": ""
+ },
+ {
+  "line": 15479,
+  "function": "renderExecChanges",
+  "target": "'ed-changes'",
+  "op": "call:cell",
+  "rhs": "g1card('What changed this period', items.map(function(i) {\n    return '<a class=\"dp-insight rk-click\"' + x('click', 'showTab', i.tab) + '><span class=\"dp-fi tone-accent\">' + g1safe(i.icon) + '</span><div><b>' + x(i.title) + '</b><span>' + x(i.desc) + '</span></div>' + g1safe('chevron') + '</a>';\n  }).join(''), { sub: sub })",
+  "rhs_sha": "26dc04cd008d",
+  "rhs_len": 325,
+  "category": "escaped",
+  "data_source_tags": "user_created_name"
+ },
+ {
+  "line": 15486,
+  "function": "renderExecRisks",
+  "target": "'ed-risks'",
+  "op": "call:cell",
+  "rhs": "g1card('Top business risks', g1safe('check', findings ? 'No open critical or high findings' : 'Loading\u2026'))",
+  "rhs_sha": "1cc347931e66",
+  "rhs_len": 106,
+  "category": "escaped",
+  "data_source_tags": ""
+ },
+ {
+  "line": 15487,
+  "function": "renderExecRisks",
+  "target": "'ed-risks'",
+  "op": "call:cell",
+  "rhs": "g1card('Top business risks', r.map(function(f) {\n    return '<div class=\"rk-check rk-click\"' + x('click', 'openFindingFromDashboard', f.id) + '>' + g1safe(f.severity, sevTone(f.severity)) +\n      '<div class=\"rk-check-t\"><b>' + x(f.techniqueName || f.techniqueId) + '</b><span>' + x((f.controlClass || 'Unclassified') + ' domain') + '</span></div>' + g1safe('chevron') + '</div>';\n  }).join(''), { ac",
+  "rhs_sha": "58e4d19d79c1",
+  "rhs_len": 526,
+  "category": "escaped",
+  "data_source_tags": ""
+ },
+ {
+  "line": 16001,
   "function": "cell",
   "target": "if (el) el",
   "op": "=",
@@ -2847,9 +3221,185 @@
   "rhs_len": 4,
   "category": "indirect_variable",
   "data_source_tags": ""
+ },
+ {
+  "line": 16071,
+  "function": "sevN",
+  "target": "'dop-kpis'",
+  "op": "call:cell",
+  "rhs": "tiles.join('')",
+  "rhs_sha": "fcd7beeab1e8",
+  "rhs_len": 14,
+  "category": "unescaped_text",
+  "data_source_tags": ""
+ },
+ {
+  "line": 16101,
+  "function": "renderCompliance",
+  "target": "'compliance-tiles'",
+  "op": "call:cell",
+  "rhs": "g1card('', g1safe('shield', s ? 'No compliance data yet' : 'Loading compliance scores\u2026', s ? 'Run a scenario to generate scores.' : ''), { cls: 'dp-wide' })",
+  "rhs_sha": "f784a7df3fe7",
+  "rhs_len": 156,
+  "category": "indirect_builder",
+  "data_source_tags": ""
+ },
+ {
+  "line": 16104,
+  "function": "renderCompliance",
+  "target": "'compliance-tiles'",
+  "op": "call:cell",
+  "rhs": "s.slice().sort(function(a, b) { return String(a.shortName).toLowerCase() < String(b.shortName).toLowerCase() ? -1 : 1; }).map(complianceCard).join('')",
+  "rhs_sha": "43f1b13c1752",
+  "rhs_len": 150,
+  "category": "unescaped_text",
+  "data_source_tags": ""
+ },
+ {
+  "line": 16114,
+  "function": "renderActors",
+  "target": "'dop-actors'",
+  "op": "call:cell",
+  "rhs": "emptyCard('Top threat actors', 'users', ti ? 'No prioritised threat actors yet' : 'Loading\u2026', ti ? 'Scores appear once threat-intel connectors have synced.' : '', { actions: head })",
+  "rhs_sha": "56fe5cdf01ad",
+  "rhs_len": 181,
+  "category": "indirect_builder",
+  "data_source_tags": ""
+ },
+ {
+  "line": 16115,
+  "function": "renderActors",
+  "target": "'dop-actors'",
+  "op": "call:cell",
+  "rhs": "g1card('Top threat actors', actors.map(function(a, i) {\n    var hi = a.tier === 'Critical' || a.tier === 'High';\n    var tr = a.trend && a.trend !== 'stable' ? (a.trend === 'rising' || a.trend === 'up' ? '\u25b2 ' : '\u25bc ') + (a.trendDelta ? Math.abs(a.trendDelta) + ' \u00b7 ' : '') + a.trend : (a.trend || '');\n    return '<div class=\"ta-row\"' + x('click', 'openThreatPriorityActor', a.actorName) + '>' +\n     ",
+  "rhs_sha": "976891e68824",
+  "rhs_len": 1735,
+  "category": "unescaped_html",
+  "data_source_tags": "actor"
  },
  {
   "line": 16135,
+  "function": "renderKev",
+  "target": "'dop-kev'",
+  "op": "call:cell",
+  "rhs": "g1card('KEV exposure', g1safe('shield', k ? 'No KEV data yet' : 'Loading\u2026', k ? 'Sync the CISA KEV catalogue in Settings to see exposure.' : '') + btn)",
+  "rhs_sha": "ae4439f47bf9",
+  "rhs_len": 151,
+  "category": "unescaped_text",
+  "data_source_tags": ""
+ },
+ {
+  "line": 16140,
+  "function": "renderKev",
+  "target": "'dop-kev'",
+  "op": "call:cell",
+  "rhs": "g1card('KEV exposure',\n    chartSlot({ type: 'donut', h: 150, center: total, centerSub: 'unique KEV CVEs', segments: [\n      { label: 'Ransomware-linked CVEs', value: rw, color: CHART_COLORS.bad }, { label: 'Other KEV CVEs', value: total - rw, color: CHART_COLORS.info }] }) +\n    '<div class=\"dp-mini2\"><div><span>KEV-linked techniques</span><b>' + x(kevTech) + '</b></div><div><span>Ransomware-link",
+  "rhs_sha": "1f5ea2115f39",
+  "rhs_len": 688,
+  "category": "unescaped_html",
+  "data_source_tags": ""
+ },
+ {
+  "line": 16148,
+  "function": "renderPrevTrend",
+  "target": "'dop-actprev'",
+  "op": "call:cell",
+  "rhs": "emptyCard('Actor activity vs. your prevention', 'trend', r ? 'No data yet' : 'Loading\u2026', r ? 'Needs two or more recorded readiness runs.' : '', {})",
+  "rhs_sha": "fa479903293b",
+  "rhs_len": 147,
+  "category": "indirect_builder",
+  "data_source_tags": ""
+ },
+ {
+  "line": 16149,
+  "function": "renderPrevTrend",
+  "target": "'dop-actprev'",
+  "op": "call:cell",
+  "rhs": "g1card('Actor activity vs. your prevention', chartSlot({ type: 'line', labels: s.labels, h: 130, yMax: 100, suffix: '%', series: [{ name: 'Your prevention', data: s.data, color: CHART_COLORS.ok }] }) +\n    '<div class=\"rk-note\">Unweighted mean of each actor\\'s organisation-level prevention (prevented \u00f7 tested techniques, pooled across agents). The external actor-activity feed is not connected.</di",
+  "rhs_sha": "c7809ba61ae8",
+  "rhs_len": 540,
+  "category": "indirect_builder",
+  "data_source_tags": ""
+ },
+ {
+  "line": 16158,
+  "function": "renderEndpoint",
+  "target": "'dop-ep-link'",
+  "op": "call:cell",
+  "rhs": "agentsLink",
+  "rhs_sha": "ce5c2b8d4290",
+  "rhs_len": 10,
+  "category": "indirect_variable",
+  "data_source_tags": ""
+ },
+ {
+  "line": 16161,
+  "function": "renderEndpoint",
+  "target": "'dop-ep-online'",
+  "op": "call:cell",
+  "rhs": "emptyCard('', 'agents', msg)",
+  "rhs_sha": "fd611c0a1cb7",
+  "rhs_len": 28,
+  "category": "indirect_builder",
+  "data_source_tags": ""
+ },
+ {
+  "line": 16162,
+  "function": "renderEndpoint",
+  "target": "'dop-ep-life'",
+  "op": "call:cell",
+  "rhs": "emptyCard('', 'agents', msg)",
+  "rhs_sha": "fd611c0a1cb7",
+  "rhs_len": 28,
+  "category": "indirect_builder",
+  "data_source_tags": ""
+ },
+ {
+  "line": 16167,
+  "function": "renderEndpoint",
+  "target": "'dop-ep-online'",
+  "op": "call:cell",
+  "rhs": "'<section class=\"rk-card dp-ep\"><div class=\"dp-lbl\">ONLINE / OFFLINE</div><div class=\"dp-ep-body\">' +\n      ring(pct, 76, 7, colorOf(toneOf(pct)), Math.round(pct) + '%') +\n      '<div><div class=\"dp-big\"><span class=\"dp-ok\">' + x(p.onlineAgents) + '</span> / <span class=\"dp-bad\">' + x(p.offlineAgents) + '</span></div><div class=\"muted tiny\">' + x(p.totalAgents) + ' total agents</div></div></div>' ",
+  "rhs_sha": "a2e2a25e9c16",
+  "rhs_len": 481,
+  "category": "partial_escaped",
+  "data_source_tags": ""
+ },
+ {
+  "line": 16171,
+  "function": "renderEndpoint",
+  "target": "'dop-ep-life'",
+  "op": "call:cell",
+  "rhs": "'<section class=\"rk-card dp-ep\"><div class=\"dp-lbl\">LIFECYCLE</div>' + chartSlot({ type: 'donut', h: 150, center: p.activeAgents, centerSub: 'active', segments: [\n      { label: 'Active', value: p.activeAgents, color: CHART_COLORS.ok }, { label: 'Restricted', value: p.restrictedAgents, color: CHART_COLORS.warn },\n      { label: 'Quarantined', value: p.quarantinedAgents, color: CHART_COLORS.bad }, ",
+  "rhs_sha": "d2ef7fd0cac4",
+  "rhs_len": 490,
+  "category": "indirect_builder",
+  "data_source_tags": ""
+ },
+ {
+  "line": 16176,
+  "function": "renderEndpoint",
+  "target": "'dop-ep-groups'",
+  "op": "call:cell",
+  "rhs": "'<section class=\"rk-card dp-ep\"><div class=\"dp-lbl\">HEALTH BY GROUP</div>' + (gh.length ? '<div class=\"dp-pad\">' + g1safe(gh.map(function(g) { return [g.name, g.pct, toneOf(g.pct + 0)]; })) + '</div>' : g1safe('agents', D.agents ? 'No agents yet' : 'Loading\u2026')) + '</section>'",
+  "rhs_sha": "8c004afb56bc",
+  "rhs_len": 276,
+  "category": "escaped",
+  "data_source_tags": "user_created_name"
+ },
+ {
+  "line": 16180,
+  "function": "renderAgentHealth",
+  "target": "'dop-agh'",
+  "op": "call:cell",
+  "rhs": "gh.length ? g1card('Agent health by group', g1safe(gh.map(function(g) { return [g.name, g.pct, g.pct >= 90 ? 'ok' : g.pct >= 75 ? 'warn' : 'bad', g.online + '/' + g.total]; })), { sub: gh.reduce(function(a, g) { return a + g.online; }, 0) + ' of ' + gh.reduce(function(a, g) { return a + g.total; }, 0) + ' agents online' })\n    : emptyCard('Agent health by group', 'agents', D.agents ? 'No agents ye",
+  "rhs_sha": "c3cd4bbcfc01",
+  "rhs_len": 416,
+  "category": "indirect_builder",
+  "data_source_tags": "user_created_name"
+ },
+ {
+  "line": 16190,
   "function": "renderReadiness",
   "target": "pills",
   "op": "=",
@@ -2860,7 +3410,95 @@
   "data_source_tags": ""
  },
  {
-  "line": 16209,
+  "line": 16194,
+  "function": "renderReadiness",
+  "target": "'dop-rt-table'",
+  "op": "call:cell",
+  "rhs": "emptyCard('Threat actor prevention trend', 'trend', m, sub)",
+  "rhs_sha": "d1d24c6468bf",
+  "rhs_len": 59,
+  "category": "indirect_builder",
+  "data_source_tags": ""
+ },
+ {
+  "line": 16195,
+  "function": "renderReadiness",
+  "target": "'dop-rt-bars'",
+  "op": "call:cell",
+  "rhs": "emptyCard('Prevention by actor', 'shield', m, sub)",
+  "rhs_sha": "2460aa3047c6",
+  "rhs_len": 50,
+  "category": "indirect_builder",
+  "data_source_tags": ""
+ },
+ {
+  "line": 16199,
+  "function": "renderReadiness",
+  "target": "'dop-rt-table'",
+  "op": "call:cell",
+  "rhs": "g1card('Threat actor prevention trend', '<div class=\"tbl-wrap\"><table><thead><tr><th>Threat actor</th><th>Prevention</th><th>Trend</th><th>History</th><th class=\"num\">Agents</th></tr></thead><tbody>' +\n    rows.map(function(t) {\n      var d = Math.round(t.preventionDelta || 0);\n      var ch = t.direction === 'up' ? g1safe('\u25b2 +' + Math.abs(d), 'ok') : t.direction === 'down' ? g1safe('\u25bc \u2212' + Math.ab",
+  "rhs_sha": "7f6a7898ea75",
+  "rhs_len": 1129,
+  "category": "unescaped_html",
+  "data_source_tags": ""
+ },
+ {
+  "line": 16208,
+  "function": "renderReadiness",
+  "target": "'dop-rt-bars'",
+  "op": "call:cell",
+  "rhs": "g1card('Prevention by actor', g1safe(rows.map(function(t) { return [t.actorName, t.latestPrevention, toneOf(t.latestPrevention)]; })) + '<div class=\"rk-note\">Organisation-level: prevented \u00f7 tested techniques, pooled across each agent\\'s latest assessment.</div>')",
+  "rhs_sha": "bc936c02372a",
+  "rhs_len": 263,
+  "category": "escaped",
+  "data_source_tags": ""
+ },
+ {
+  "line": 16231,
+  "function": "renderPosture",
+  "target": "'dop-posture'",
+  "op": "call:cell",
+  "rhs": "emptyCard('Posture score', 'shield', D.runs ? 'No scored runs yet' : 'Loading\u2026', D.runs ? 'Run a scenario to compute a prevention score.' : '')",
+  "rhs_sha": "456126eb163e",
+  "rhs_len": 143,
+  "category": "indirect_builder",
+  "data_source_tags": ""
+ },
+ {
+  "line": 16237,
+  "function": "renderPosture",
+  "target": "'dop-posture'",
+  "op": "call:cell",
+  "rhs": "g1card('Posture score', '<div class=\"dp-posture\">' +\n    toneGauge(pw.pct, t, verdict, 'Prevention score, out of 100') +\n    '<div class=\"dp-posture-r\"><div class=\"dp-stats\">' +\n      '<div class=\"dp-stat\"><span class=\"dp-stat-l\">Trend</span><b class=\"dp-stat-v tone-' + tt + '\">' + trendIco + x(pw.trend) + '</b></div>' +\n      '<div class=\"dp-stat\"><span class=\"dp-stat-l\">Target</span><b class=\"dp",
+  "rhs_sha": "b28b8b9d446a",
+  "rhs_len": 664,
+  "category": "unescaped_html",
+  "data_source_tags": ""
+ },
+ {
+  "line": 16246,
+  "function": "renderCE",
+  "target": "'dop-ce'",
+  "op": "call:cell",
+  "rhs": "emptyCard('Control effectiveness', 'shield', D.runs ? 'No run data yet' : 'Loading\u2026')",
+  "rhs_sha": "832a52b1391c",
+  "rhs_len": 85,
+  "category": "indirect_builder",
+  "data_source_tags": ""
+ },
+ {
+  "line": 16253,
+  "function": "renderCE",
+  "target": "'dop-ce'",
+  "op": "call:cell",
+  "rhs": "g1card('Control effectiveness', chartSlot({ type: 'donut', h: 150, center: (e.prevented + e.detected + e.missed) ? Math.round(e.prevented / base * 100) + '%' : '\u2014', centerSub: 'PREVENTED', segments: segs }) +\n    (e.other > 0 ? '<div class=\"tiny muted dp-ce-note\">The centre figure is prevented out of tested results, so it leaves out the ' + e.other + ' not tested. The percentages beside the legend",
+  "rhs_sha": "cfe56557aa94",
+  "rhs_len": 867,
+  "category": "unescaped_html",
+  "data_source_tags": ""
+ },
+ {
+  "line": 16264,
   "function": "openDrawer",
   "target": "b",
   "op": "=",
@@ -2871,7 +3509,337 @@
   "data_source_tags": ""
  },
  {
-  "line": 16560,
+  "line": 16268,
+  "function": "openKevDetail",
+  "target": "'KEV exposure'",
+  "op": "call:openDrawer",
+  "rhs": "g1safe('shield', 'No KEV-linked techniques', 'Sync the CISA KEV catalogue in Settings.')",
+  "rhs_sha": "0edf0f2b129a",
+  "rhs_len": 88,
+  "category": "escaped",
+  "data_source_tags": ""
+ },
+ {
+  "line": 16277,
+  "function": "openKevDetail",
+  "target": "'KEV exposure \u2014 techniques'",
+  "op": "call:openDrawer",
+  "rhs": "body",
+  "rhs_sha": "230d8358dc8e",
+  "rhs_len": 4,
+  "category": "indirect_variable",
+  "data_source_tags": ""
+ },
+ {
+  "line": 16281,
+  "function": "openControlDetail",
+  "target": "'Control effectiveness'",
+  "op": "call:openDrawer",
+  "rhs": "g1safe('shield', 'No run data yet')",
+  "rhs_sha": "856ee52a2158",
+  "rhs_len": 35,
+  "category": "escaped",
+  "data_source_tags": ""
+ },
+ {
+  "line": 16290,
+  "function": "openControlDetail",
+  "target": "'Control effectiveness \u2014 breakdown'",
+  "op": "call:openDrawer",
+  "rhs": "body",
+  "rhs_sha": "230d8358dc8e",
+  "rhs_len": 4,
+  "category": "indirect_variable",
+  "data_source_tags": ""
+ },
+ {
+  "line": 16303,
+  "function": "renderLive",
+  "target": "'dop-live'",
+  "op": "call:cell",
+  "rhs": "'<section class=\"rk-card\"><div class=\"rk-hd\"><h2>' + head + '</h2><div class=\"rk-hd-actions\">' + tab('View all \u2192', 'campaigns') + '</div></div>' + body + '</section>'",
+  "rhs_sha": "5fb1c314bec1",
+  "rhs_len": 166,
+  "category": "partial_escaped",
+  "data_source_tags": ""
+ },
+ {
+  "line": 16308,
+  "function": "renderGaps",
+  "target": "'dop-gaps'",
+  "op": "call:cell",
+  "rhs": "emptyCard('Top exposure gaps', 'check', f ? 'No open findings' : 'Loading\u2026', '', { actions: head })",
+  "rhs_sha": "e803e6280499",
+  "rhs_len": 99,
+  "category": "indirect_builder",
+  "data_source_tags": ""
+ },
+ {
+  "line": 16309,
+  "function": "renderGaps",
+  "target": "'dop-gaps'",
+  "op": "call:cell",
+  "rhs": "g1card('Top exposure gaps', open.map(function(r) {\n    var age = Math.max(0, Math.floor((Date.now() - new Date(r.firstSeen)) / 86400000));\n    return '<div class=\"rk-check rk-click\"' + x('click', 'openFindingFromDashboard', r.id) + '>' + g1safe(r.severity || '\u2014', sevTone(r.severity)) +\n      '<div class=\"rk-check-t\"><b>' + x(r.techniqueName || r.techniqueId) + '</b><span>' + x((r.techniqueId || ''",
+  "rhs_sha": "91fe08089180",
+  "rhs_len": 547,
+  "category": "escaped",
+  "data_source_tags": "agent"
+ },
+ {
+  "line": 16319,
+  "function": "runTable",
+  "target": "id",
+  "op": "call:cell",
+  "rhs": "emptyCard(title, 'play', D.runs ? (emptyMsg || 'No runs yet') : 'Loading\u2026', '', { actions: head })",
+  "rhs_sha": "8505ccb8765c",
+  "rhs_len": 98,
+  "category": "indirect_builder",
+  "data_source_tags": ""
+ },
+ {
+  "line": 16320,
+  "function": "runTable",
+  "target": "id",
+  "op": "call:cell",
+  "rhs": "g1card(title, '<div class=\"tbl-wrap\"><table><thead><tr><th>Run</th><th>Target</th>' + (scored ? '<th>Prevented</th>' : '<th>Status</th>') + '</tr></thead><tbody>' + runs.slice(0, 5).map(function(r) {\n    var paused = r.status === 'running' && r.paused;\n    return '<tr class=\"rk-click\"' + x('click', action, r.id) + '><td><div>' + x(r.name || r.scenarioId) + '</div><div class=\"mono muted tiny\">' + x",
+  "rhs_sha": "b4220262952f",
+  "rhs_len": 830,
+  "category": "escaped",
+  "data_source_tags": "agent,user_created_name"
+ },
+ {
+  "line": 16336,
+  "function": "renderFails",
+  "target": "'dop-fails'",
+  "op": "call:cell",
+  "rhs": "emptyCard('Top failing techniques', 'check', D.runs ? 'No failures recorded' : 'Loading\u2026', D.runs ? 'Every tested technique was prevented.' : '', { actions: head })",
+  "rhs_sha": "1eea70152c36",
+  "rhs_len": 164,
+  "category": "indirect_builder",
+  "data_source_tags": ""
+ },
+ {
+  "line": 16337,
+  "function": "renderFails",
+  "target": "'dop-fails'",
+  "op": "call:cell",
+  "rhs": "g1card('Top failing techniques', '<div class=\"tbl-wrap\"><table><thead><tr><th>Technique</th><th>Failures</th><th>Coverage</th></tr></thead><tbody>' + t.map(function(r) {\n    return '<tr><td><div>' + x(r.name) + '</div><div class=\"mono muted tiny\">' + x(r.id) + '</div></td><td>' + g1safe(r.fail + '\u00d7', 'bad') + '</td>' +\n      '<td class=\"dp-prog\"><div class=\"rk-hbar dp-hb\">' + g1safe(r.pct, toneOf(",
+  "rhs_sha": "6a571038e11a",
+  "rhs_len": 552,
+  "category": "unescaped_html",
+  "data_source_tags": "user_created_name"
+ },
+ {
+  "line": 16344,
+  "function": "renderCovGaps",
+  "target": "'dop-covgaps'",
+  "op": "call:cell",
+  "rhs": "emptyCard('Top coverage gaps', 'check', D.runs ? 'No coverage gaps' : 'Loading\u2026', D.runs ? 'No technique failed in any run.' : '')",
+  "rhs_sha": "e0f5c380f71f",
+  "rhs_len": 130,
+  "category": "indirect_builder",
+  "data_source_tags": ""
+ },
+ {
+  "line": 16345,
+  "function": "renderCovGaps",
+  "target": "'dop-covgaps'",
+  "op": "call:cell",
+  "rhs": "g1card('Top coverage gaps', g1safe(g.map(function(r) { return [r.id + ' ' + r.name, r.pct, toneOf(r.pct)]; })))",
+  "rhs_sha": "d368fa999f18",
+  "rhs_len": 111,
+  "category": "escaped",
+  "data_source_tags": "user_created_name"
+ },
+ {
+  "line": 16351,
+  "function": "renderFlow",
+  "target": "'dop-flow'",
+  "op": "call:cell",
+  "rhs": "emptyCard('Attack flow', 'path', D.runs ? 'No completed runs yet' : 'Loading\u2026')",
+  "rhs_sha": "64f1b5c1436c",
+  "rhs_len": 79,
+  "category": "indirect_builder",
+  "data_source_tags": ""
+ },
+ {
+  "line": 16353,
+  "function": "renderFlow",
+  "target": "'dop-flow'",
+  "op": "call:cell",
+  "rhs": "g1card('Attack flow', chartSlot({ type: 'bar', stacked: true, h: 210, labels: f.map(function(r) { return M.tacticLabel(r.tactic); }), series: [\n    { name: 'Prevented', color: CHART_COLORS.ok, data: f.map(function(r) { return r.prevented; }) },\n    { name: 'Detected', color: CHART_COLORS.info, data: f.map(function(r) { return r.detected; }) },\n    { name: 'Missed', color: CHART_COLORS.bad, data: f",
+  "rhs_sha": "7faa1b1a511a",
+  "rhs_len": 462,
+  "category": "unescaped_text",
+  "data_source_tags": ""
+ },
+ {
+  "line": 16364,
+  "function": "renderRansomwareCard",
+  "target": "'dop-rr'",
+  "op": "call:cell",
+  "rhs": "g1card(title, g1safe('shield', msg, !m || m.phase === 'none' ? 'Run the Ransomware Drill to see your readiness score.' : '') + btn)",
+  "rhs_sha": "1d130a80f6d1",
+  "rhs_len": 131,
+  "category": "unescaped_text",
+  "data_source_tags": ""
+ },
+ {
+  "line": 16373,
+  "function": "renderRansomwareCard",
+  "target": "'dop-rr'",
+  "op": "call:cell",
+  "rhs": "g1card(title, '<div class=\"dp-rr\"><div class=\"dp-rr-s tone-' + m.tone + '\">' + x(m.score) + '<small>/100</small></div><div class=\"muted tiny\">' + x(m.desc) + '</div>' + effLine + '</div>' +\n    m.rows.map(function(r) { return checkRow(r.state, r.title, '', g1safe(r.text, r.state)); }).join('') +\n    (m.gate ? '<div class=\"rk-note dp-bad\">\u26a0 ' + x(m.gate) + '</div>' : '') + btn, { actions: m.label ?",
+  "rhs_sha": "f7972f615921",
+  "rhs_len": 432,
+  "category": "indirect_builder",
+  "data_source_tags": "user_created_name"
+ },
+ {
+  "line": 16379,
+  "function": "renderTactics",
+  "target": "'dop-tactics'",
+  "op": "call:cell",
+  "rhs": "emptyCard('ATT&CK tactic coverage', 'mapped', D.runs ? 'No run data yet' : 'Loading\u2026', '', { actions: head })",
+  "rhs_sha": "6e6523d858c8",
+  "rhs_len": 109,
+  "category": "indirect_builder",
+  "data_source_tags": ""
+ },
+ {
+  "line": 16380,
+  "function": "renderTactics",
+  "target": "'dop-tactics'",
+  "op": "call:cell",
+  "rhs": "g1card('ATT&CK tactic coverage', '<div class=\"dp-2col\">' + t.map(function(r) { return g1safe([[M.tacticLabel(r.tactic), r.pct, toneOf(r.pct)]]); }).join('') + '</div>', { actions: head })",
+  "rhs_sha": "bb59f56e3f6e",
+  "rhs_len": 187,
+  "category": "escaped",
+  "data_source_tags": ""
+ },
+ {
+  "line": 16388,
+  "function": "renderDetDaily",
+  "target": "'dop-det'",
+  "op": "call:cell",
+  "rhs": "emptyCard('Prevented or detected \u2014 last 30 days', 'trend', D.runs ? 'No data yet' : 'Loading\u2026', D.runs ? 'Needs validations on two or more days.' : '')",
+  "rhs_sha": "90c13c2b2ebc",
+  "rhs_len": 151,
+  "category": "indirect_builder",
+  "data_source_tags": ""
+ },
+ {
+  "line": 16391,
+  "function": "renderDetDaily",
+  "target": "'dop-det'",
+  "op": "call:cell",
+  "rhs": "g1card('Prevented or detected \u2014 last 30 days', chartSlot({ type: 'line', h: 190, yMax: 100, suffix: '%', area: true, labels: withData.map(function(d) { return d.label; }),\n      series: [{ name: 'Prevented or detected', data: withData.map(function(d) { return d.rate; }), color: CHART_COLORS.accent }] }),\n      { actions: '<div class=\"legend\"><span class=\"lg\"><i class=\"dl-sw\" data-bg=\"' + CHART_COL",
+  "rhs_sha": "dd68a61d8bfe",
+  "rhs_len": 475,
+  "category": "indirect_builder",
+  "data_source_tags": ""
+ },
+ {
+  "line": 16395,
+  "function": "renderDetDaily",
+  "target": "'dop-daily'",
+  "op": "call:cell",
+  "rhs": "emptyCard('Daily validations', 'play', D.runs ? 'No validations in 30 days' : 'Loading\u2026')",
+  "rhs_sha": "404628e2b528",
+  "rhs_len": 89,
+  "category": "indirect_builder",
+  "data_source_tags": ""
+ },
+ {
+  "line": 16397,
+  "function": "renderDetDaily",
+  "target": "'dop-daily'",
+  "op": "call:cell",
+  "rhs": "g1card('Daily validations', chartSlot({ type: 'bar', stacked: true, h: 190, labels: days.map(function(d) { return d.label; }), series: [\n    { name: 'Prevented', color: CHART_COLORS.ok, data: days.map(function(d) { return d.prevented; }) },\n    { name: 'Detected', color: CHART_COLORS.info, data: days.map(function(d) { return d.detected; }) },\n    { name: 'Missed', color: CHART_COLORS.bad, data: da",
+  "rhs_sha": "962f9300d087",
+  "rhs_len": 464,
+  "category": "indirect_builder",
+  "data_source_tags": ""
+ },
+ {
+  "line": 16407,
+  "function": "renderAlerts",
+  "target": "'dop-alerts'",
+  "op": "call:cell",
+  "rhs": "emptyCard('Recent alerts', 'bell', a ? 'No alerts' : 'Loading\u2026', a ? 'Notifications raised by scheduled assessments appear here.' : '')",
+  "rhs_sha": "b53949ed161a",
+  "rhs_len": 135,
+  "category": "indirect_builder",
+  "data_source_tags": ""
+ },
+ {
+  "line": 16408,
+  "function": "renderAlerts",
+  "target": "'dop-alerts'",
+  "op": "call:cell",
+  "rhs": "g1card('Recent alerts', a.slice(0, 5).map(function(e) {\n    var sev = String(e.Severity || e.severity || 'info').toLowerCase(), ts = new Date(e.Timestamp || e.timestamp).getTime();\n    var t = sev === 'critical' || sev === 'error' ? 'bad' : sev === 'warning' ? 'warn' : 'info';\n    return '<div class=\"dp-feed\"><span class=\"dp-fi tone-' + t + '\">' + g1safe(SEV_ICON[sev] || 'alert') + '</span><div><b",
+  "rhs_sha": "fd18d842bbb4",
+  "rhs_len": 584,
+  "category": "unescaped_html",
+  "data_source_tags": "error_message"
+ },
+ {
+  "line": 16416,
+  "function": "renderActivity",
+  "target": "'dop-activity'",
+  "op": "call:cell",
+  "rhs": "emptyCard('Activity', 'clock', D.runs ? 'No activity yet' : 'Loading\u2026')",
+  "rhs_sha": "152700b9a603",
+  "rhs_len": 71,
+  "category": "indirect_builder",
+  "data_source_tags": ""
+ },
+ {
+  "line": 16417,
+  "function": "renderActivity",
+  "target": "'dop-activity'",
+  "op": "call:cell",
+  "rhs": "g1card('Activity', '<div class=\"dp-feedlist\">' + items.map(function(i) {\n    return '<a class=\"dp-feed rk-click\"' + x('click', i.action, i.arg) + '><span class=\"dp-fi tone-' + i.tone + '\">' + g1safe(i.icon) + '</span><div><b>' + x(i.title) + '</b><span>' + x(i.desc) + '</span></div><time>' + x(M.shortAgo(i.ms)) + '</time></a>';\n  }).join('') + '</div>', { sub: 'newest first' })",
+  "rhs_sha": "916ffad0d453",
+  "rhs_len": 380,
+  "category": "unescaped_html",
+  "data_source_tags": "user_created_name"
+ },
+ {
+  "line": 16433,
+  "function": "renderNext",
+  "target": "'dop-next'",
+  "op": "call:cell",
+  "rhs": "emptyCard('Up next', 'clock', s ? 'Nothing scheduled' : 'Loading\u2026', s ? 'Create a scheduled assessment to see it here.' : '', { actions: head })",
+  "rhs_sha": "a1a7998f6d91",
+  "rhs_len": 144,
+  "category": "indirect_builder",
+  "data_source_tags": ""
+ },
+ {
+  "line": 16434,
+  "function": "renderNext",
+  "target": "'dop-next'",
+  "op": "call:cell",
+  "rhs": "g1card('Up next', act.slice(0, 5).map(function(r) {\n    var gs = (r.GroupIDs || []).length, as = (r.AgentIDs || []).length;\n    var tgt = [gs ? gs + ' group' + (gs === 1 ? '' : 's') : '', as ? as + ' agent' + (as === 1 ? '' : 's') : ''].filter(Boolean).join(' + ') || '\u2014';\n    return '<div class=\"dp-feed dp-next\"><span class=\"dp-fi tone-accent\">' + g1safe('clock') + '</span><div><b>' + x((r.Payload",
+  "rhs_sha": "4a32283c6385",
+  "rhs_len": 649,
+  "category": "escaped",
+  "data_source_tags": ""
+ },
+ {
+  "line": 16451,
+  "function": "renderITSM",
+  "target": "'dash-itsm-tiles'",
+  "op": "call:cell",
+  "rhs": "tiles.join('')",
+  "rhs_sha": "fcd7beeab1e8",
+  "rhs_len": 14,
+  "category": "unescaped_text",
+  "data_source_tags": ""
+ },
+ {
+  "line": 16617,
   "function": "put",
   "target": "if (e) e",
   "op": "=",
@@ -2882,7 +3850,95 @@
   "data_source_tags": ""
  },
  {
-  "line": 16742,
+  "line": 16671,
+  "function": "paintSummary",
+  "target": "'dbsim-summary'",
+  "op": "call:put",
+  "rhs": "'<div class=\"rk-hd\"><h2>Results summary</h2></div>' + failureHtml('the results summary', S.fail.summary, 'refreshDBSimTab')",
+  "rhs_sha": "4e6e4730ddbe",
+  "rhs_len": 123,
+  "category": "indirect_builder",
+  "data_source_tags": ""
+ },
+ {
+  "line": 16673,
+  "function": "paintSummary",
+  "target": "'dbsim-summary'",
+  "op": "call:put",
+  "rhs": "'<div class=\"rk-hd\"><h2>Results summary</h2><span class=\"rk-hd-sub\">latest run of each scenario and target</span></div>' +\n    '<div class=\"dbs-metrics\">' +\n      metric('Prevention blocked', s.preventionBlocked, s.preventionAssessable, 'ok', 'Nothing assessable yet') +\n      metric('Detection caught', s.detectionCaught, s.detectionAssessable, 'info', 'Nothing assessable yet') +\n      '<div class=",
+  "rhs_sha": "83f6a659c941",
+  "rhs_len": 827,
+  "category": "partial_escaped",
+  "data_source_tags": ""
+ },
+ {
+  "line": 16687,
+  "function": "paintClientMode",
+  "target": "'dbsim-client'",
+  "op": "call:put",
+  "rhs": "head + failureHtml('the client mode setting', S.fail.settings, 'refreshDBSimTab')",
+  "rhs_sha": "0886980189e2",
+  "rhs_len": 81,
+  "category": "partial_escaped",
+  "data_source_tags": ""
+ },
+ {
+  "line": 16693,
+  "function": "paintClientMode",
+  "target": "'dbsim-client'",
+  "op": "call:put",
+  "rhs": "head +\n    '<div class=\"dbs-mode ' + (onNow ? 'is-on' : '') + '\"><span class=\"dbs-mode-dot\"></span><div><b>' + (onNow ? 'On' : 'Off') + '</b>' +\n    '<span class=\"muted\">' + (onNow ? 'Client targets with a recent passed identity check can be tested, read-only.' : 'Client targets cannot be tested. This is the default.') + '</span></div>' + ctl + '</div>' +\n    '<p class=\"muted dbs-note\">Client mode",
+  "rhs_sha": "aa1eda357551",
+  "rhs_len": 468,
+  "category": "partial_escaped",
+  "data_source_tags": ""
+ },
+ {
+  "line": 16725,
+  "function": "paintStart",
+  "target": "'dbsim-start'",
+  "op": "call:put",
+  "rhs": "head + '<p class=\"muted dbs-note\">Your role cannot start runs.</p>'",
+  "rhs_sha": "274e4cc6aad3",
+  "rhs_len": 67,
+  "category": "unescaped_html",
+  "data_source_tags": ""
+ },
+ {
+  "line": 16726,
+  "function": "paintStart",
+  "target": "'dbsim-start'",
+  "op": "call:put",
+  "rhs": "head + failureHtml('targets', S.fail.targets, 'refreshDBSimTab')",
+  "rhs_sha": "24fd8c910eb0",
+  "rhs_len": 64,
+  "category": "partial_escaped",
+  "data_source_tags": ""
+ },
+ {
+  "line": 16728,
+  "function": "paintStart",
+  "target": "'dbsim-start'",
+  "op": "call:put",
+  "rhs": "head + g1safe('database', 'No targets yet', M.canManage(ROLE) ? 'Register a database target to test it.' : 'An administrator registers database targets.') +\n      (M.canManage(ROLE) ? '<div class=\"dt-empty-act\"><button type=\"button\" class=\"btn btn-primary btn-sm dbs-w-auto\"' + x('click', 'dbsimOpenRegister') + '>+ Register target</button></div>' : '')",
+  "rhs_sha": "489e9cfc5f60",
+  "rhs_len": 353,
+  "category": "partial_escaped",
+  "data_source_tags": ""
+ },
+ {
+  "line": 16745,
+  "function": "paintStart",
+  "target": "'dbsim-start'",
+  "op": "call:put",
+  "rhs": "head +\n    '<div class=\"dbs-step\"><div class=\"dbs-step-h\"><span class=\"dbs-n\">1</span><b>Target</b></div>' +\n      '<select id=\"dbsim-run-target\" class=\"inp-sm dbs-select\" aria-label=\"Target\"' + x('change', 'dbsimChooseTarget') + '>' + opts + '</select>' + targetFacts(t) + '</div>' +\n    '<div class=\"dbs-step\"><div class=\"dbs-step-h\"><span class=\"dbs-n\">2</span><b>Scenarios</b><span class=\"muted d",
+  "rhs_sha": "df36c6d66c6c",
+  "rhs_len": 1027,
+  "category": "partial_escaped",
+  "data_source_tags": ""
+ },
+ {
+  "line": 16799,
   "function": "paintActive",
   "target": "box",
   "op": "=",
@@ -2893,7 +3949,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 16746,
+  "line": 16803,
   "function": "paintActive",
   "target": "box",
   "op": "=",
@@ -2904,7 +3960,51 @@
   "data_source_tags": ""
  },
  {
-  "line": 16845,
+  "line": 16856,
+  "function": "paintTargets",
+  "target": "'dbsim-targets'",
+  "op": "call:put",
+  "rhs": "head + failureHtml('targets', S.fail.targets, 'refreshDBSimTab')",
+  "rhs_sha": "24fd8c910eb0",
+  "rhs_len": 64,
+  "category": "partial_escaped",
+  "data_source_tags": ""
+ },
+ {
+  "line": 16857,
+  "function": "paintTargets",
+  "target": "'dbsim-targets'",
+  "op": "call:put",
+  "rhs": "head + g1safe('database', 'No targets registered', admin ? 'Register the first database target.' : 'An administrator registers database targets.')",
+  "rhs_sha": "2b586da58656",
+  "rhs_len": 146,
+  "category": "partial_escaped",
+  "data_source_tags": ""
+ },
+ {
+  "line": 16870,
+  "function": "paintTargets",
+  "target": "'dbsim-targets'",
+  "op": "call:put",
+  "rhs": "head + '<div class=\"tbl-wrap\"><table><thead><tr><th>Target</th><th>Host / database</th><th>Agent</th><th>Mode</th><th>Identity</th>' + (admin ? '<th class=\"dbs-acts\">Actions</th>' : '') + '</tr></thead><tbody>' + rows + '</tbody></table></div>'",
+  "rhs_sha": "6d5b3e377e1c",
+  "rhs_len": 244,
+  "category": "partial_escaped",
+  "data_source_tags": ""
+ },
+ {
+  "line": 16889,
+  "function": "dbsimDeleteTarget",
+  "target": "'Delete target', function() { apicallOk('/api/dbsim-targets/' + encodeURICompone",
+  "op": "call:openConfirmDiffModal",
+  "rhs": "'<p class=\"int-sure\">Delete <b>' + x(t ? (t.displayName || t.id) : id) + '</b>? Runs can no longer be started against it.</p>'",
+  "rhs_sha": "0848a68888e5",
+  "rhs_len": 126,
+  "category": "escaped",
+  "data_source_tags": ""
+ },
+ {
+  "line": 16902,
   "function": "regErr",
   "target": "e",
   "op": "=",
@@ -2915,7 +4015,62 @@
   "data_source_tags": ""
  },
  {
-  "line": 17141,
+  "line": 16959,
+  "function": "dbsimToggleClientMode",
+  "target": "'Turn on client read-only mode', function() { setClientMode(true); }, { sub: 'Re",
+  "op": "call:openConfirmDiffModal",
+  "rhs": "'<p class=\"int-sure\">Runs will be allowed against <b>client</b> targets, which are customer databases. Those runs only read. Turn it off again when the assessment is over.</p>'",
+  "rhs_sha": "9e109a49f86c",
+  "rhs_len": 176,
+  "category": "static",
+  "data_source_tags": ""
+ },
+ {
+  "line": 16967,
+  "function": "paintResults",
+  "target": "'dbsim-results'",
+  "op": "call:put",
+  "rhs": "head + '</div>' + failureHtml('run results', S.fail.runs, 'refreshDBSimTab')",
+  "rhs_sha": "5ef6abc43959",
+  "rhs_len": 76,
+  "category": "partial_escaped",
+  "data_source_tags": ""
+ },
+ {
+  "line": 16972,
+  "function": "paintResults",
+  "target": "'dbsim-results'",
+  "op": "call:put",
+  "rhs": "head + g1safe('database', 'No results yet', 'Results appear here when a run finishes.')",
+  "rhs_sha": "7ddf065513bc",
+  "rhs_len": 87,
+  "category": "partial_escaped",
+  "data_source_tags": ""
+ },
+ {
+  "line": 16974,
+  "function": "paintResults",
+  "target": "'dbsim-results'",
+  "op": "call:put",
+  "rhs": "head + g1safe('search', 'No ' + M.resultLabel(S.result).toLowerCase() + ' results', 'Choose another filter.')",
+  "rhs_sha": "013075d59b30",
+  "rhs_len": 109,
+  "category": "partial_escaped",
+  "data_source_tags": ""
+ },
+ {
+  "line": 16983,
+  "function": "paintResults",
+  "target": "'dbsim-results'",
+  "op": "call:put",
+  "rhs": "head + '<div class=\"tbl-wrap\"><table><thead><tr><th>Scenario</th><th>Target</th><th>Result</th><th>When</th><th class=\"dbs-acts\"></th></tr></thead><tbody>' + rows + '</tbody></table></div>'",
+  "rhs_sha": "055ad35b7cd4",
+  "rhs_len": 189,
+  "category": "unescaped_html",
+  "data_source_tags": ""
+ },
+ {
+  "line": 17201,
   "function": "dcLoad",
   "target": "box",
   "op": "=",
@@ -2926,7 +4081,7 @@
   "data_source_tags": "error_message"
  },
  {
-  "line": 17174,
+  "line": 17234,
   "function": "renderList",
   "target": "box",
   "op": "=",
@@ -2937,7 +4092,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 17195,
+  "line": 17255,
   "function": "renderList",
   "target": "box",
   "op": "=",
@@ -2948,7 +4103,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 17226,
+  "line": 17286,
   "function": "renderForm",
   "target": "host",
   "op": "=",
@@ -2959,7 +4114,7 @@
   "data_source_tags": "user_created_name"
  },
  {
-  "line": 17298,
+  "line": 17358,
   "function": "dcCancel",
   "target": "host",
   "op": "=",
@@ -2970,7 +4125,18 @@
   "data_source_tags": ""
  },
  {
-  "line": 17379,
+  "line": 17406,
+  "function": "dcDelete",
+  "target": "'Delete the connector \"' + c.name + '\"?', function() { apicallOk('/api/detectver",
+  "op": "call:openConfirmDiffModal",
+  "rhs": "'<p class=\"tiny\">Runs will no longer be checked against it. Verifications it already recorded are kept.' + (c.autoVerify && c.enabled ? ' It is set to check every finished run automatically.' : '') + '</p>'",
+  "rhs_sha": "d88f61b87f88",
+  "rhs_len": 206,
+  "category": "escaped",
+  "data_source_tags": ""
+ },
+ {
+  "line": 17440,
   "function": "gapLoad",
   "target": "box",
   "op": "=",
@@ -2981,7 +4147,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 17385,
+  "line": 17446,
   "function": "gapLoad",
   "target": "box",
   "op": "=",
@@ -2992,7 +4158,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 17392,
+  "line": 17453,
   "function": "gapLoad",
   "target": "box",
   "op": "=",
@@ -3003,7 +4169,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 17398,
+  "line": 17459,
   "function": "gapLoad",
   "target": "box",
   "op": "=",
@@ -3014,7 +4180,7 @@
   "data_source_tags": "error_message"
  },
  {
-  "line": 17481,
+  "line": 17542,
   "function": "render",
   "target": "box",
   "op": "=",
@@ -3025,7 +4191,18 @@
   "data_source_tags": ""
  },
  {
-  "line": 17634,
+  "line": 17574,
+  "function": "ask",
+  "target": "i === 0 ? 'Start the re-test?' : 'Confirm before continuing', function() { ask(i",
+  "op": "call:openConfirmDiffModal",
+  "rhs": "'<p class=\"tiny\">' + x(steps[i]).replace(/[\\r\\n]+/g, '</p><p class=\"tiny\">') + '</p>'",
+  "rhs_sha": "c1d6ea625d85",
+  "rhs_len": 85,
+  "category": "escaped",
+  "data_source_tags": ""
+ },
+ {
+  "line": 17696,
   "function": "loadRuns",
   "target": "sel",
   "op": "=",
@@ -3036,7 +4213,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 17641,
+  "line": 17703,
   "function": "loadRuns",
   "target": "sel",
   "op": "=",
@@ -3047,7 +4224,7 @@
   "data_source_tags": "agent,user_created_name"
  },
  {
-  "line": 17646,
+  "line": 17708,
   "function": "loadRuns",
   "target": "else if (box && !runs.length) box",
   "op": "=",
@@ -3058,7 +4235,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 17648,
+  "line": 17710,
   "function": "loadRuns",
   "target": "if (box && !VF.runId) box",
   "op": "=",
@@ -3069,7 +4246,7 @@
   "data_source_tags": "error_message"
  },
  {
-  "line": 17724,
+  "line": 17786,
   "function": "vfLoadQueue",
   "target": "box",
   "op": "=",
@@ -3080,7 +4257,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 17725,
+  "line": 17787,
   "function": "vfLoadQueue",
   "target": "box",
   "op": "=",
@@ -3091,7 +4268,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 17729,
+  "line": 17791,
   "function": "vfLoadQueue",
   "target": "box",
   "op": "=",
@@ -3102,7 +4279,7 @@
   "data_source_tags": "error_message"
  },
  {
-  "line": 17757,
+  "line": 17819,
   "function": "vfRenderQueue",
   "target": "box",
   "op": "=",
@@ -3113,7 +4290,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 17765,
+  "line": 17827,
   "function": "vfRenderQueue",
   "target": "box",
   "op": "=",
@@ -3124,7 +4301,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 17825,
+  "line": 17887,
   "function": "vfPaintHost",
   "target": "host",
   "op": "=",
@@ -3135,7 +4312,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 17828,
+  "line": 17890,
   "function": "vfPaintHost",
   "target": "host",
   "op": "=",
@@ -3146,7 +4323,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 17845,
+  "line": 17907,
   "function": "idx",
   "target": "document.getElementById('vf-thead')",
   "op": "=",
@@ -3157,7 +4334,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 17851,
+  "line": 17913,
   "function": "idx",
   "target": "tbody",
   "op": "=",
@@ -3168,7 +4345,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 17860,
+  "line": 17922,
   "function": "idx",
   "target": "menu",
   "op": "=",
@@ -3179,7 +4356,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 17871,
+  "line": 17933,
   "function": "idx",
   "target": "pager",
   "op": "=",
@@ -3190,7 +4367,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 17878,
+  "line": 17940,
   "function": "idx",
   "target": "if (!list.length) emp",
   "op": "=",
@@ -3201,7 +4378,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 17947,
+  "line": 18009,
   "function": "vfPaintFacts",
   "target": "host",
   "op": "=",
@@ -3212,7 +4389,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 17972,
+  "line": 18034,
   "function": "set",
   "target": "host",
   "op": "=",
@@ -3223,7 +4400,7 @@
   "data_source_tags": "api_response"
  },
  {
-  "line": 18011,
+  "line": 18073,
   "function": "vfCloseDetail",
   "target": "if (h) h",
   "op": "=",
@@ -3234,7 +4411,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 18100,
+  "line": 18162,
   "function": "vfLoadEvidence",
   "target": "host",
   "op": "=",
@@ -3245,7 +4422,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 18102,
+  "line": 18164,
   "function": "vfLoadEvidence",
   "target": "host",
   "op": "=",
@@ -3256,7 +4433,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 18111,
+  "line": 18173,
   "function": "vfLoadEvidence",
   "target": "host",
   "op": "=",
@@ -3267,7 +4444,18 @@
   "data_source_tags": "error_message"
  },
  {
-  "line": 18140,
+  "line": 18184,
+  "function": "vfDeleteEvidence",
+  "target": "'Delete this evidence file?', function() { apicallOk('/api/evidence/' + encodeUR",
+  "op": "call:openConfirmDiffModal",
+  "rhs": "'<p class=\"tiny\"><b>' + x(name || 'This file') + '</b> is hidden from the report and from this list. It is retained for audit, so the deletion is recorded.</p>'",
+  "rhs_sha": "11448954d40c",
+  "rhs_len": 160,
+  "category": "escaped",
+  "data_source_tags": ""
+ },
+ {
+  "line": 18202,
   "function": "vfLoadHistory",
   "target": "host",
   "op": "=",
@@ -3278,7 +4466,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 18141,
+  "line": 18203,
   "function": "vfLoadHistory",
   "target": "host",
   "op": "=",
@@ -3289,7 +4477,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 18149,
+  "line": 18211,
   "function": "vfLoadHistory",
   "target": "host",
   "op": "=",
@@ -3300,7 +4488,7 @@
   "data_source_tags": "error_message"
  },
  {
-  "line": 18484,
+  "line": 18549,
   "function": "fail",
   "target": "el",
   "op": "=",
@@ -3311,7 +4499,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 18489,
+  "line": 18554,
   "function": "fail",
   "target": "el",
   "op": "=",
@@ -3322,7 +4510,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 18504,
+  "line": 18569,
   "function": "fail",
   "target": "el",
   "op": "=",
@@ -3333,7 +4521,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 18518,
+  "line": 18583,
   "function": "fail",
   "target": "el",
   "op": "=",
@@ -3344,7 +4532,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 18532,
+  "line": 18597,
   "function": "renderEmailCatalog",
   "target": "el",
   "op": "=",
@@ -3355,7 +4543,7 @@
   "data_source_tags": "user_created_name"
  },
  {
-  "line": 18556,
+  "line": 18621,
   "function": "set",
   "target": "if (e) e",
   "op": "=",
@@ -3366,7 +4554,62 @@
   "data_source_tags": ""
  },
  {
-  "line": 18640,
+  "line": 18624,
+  "function": "set",
+  "target": "'eml-drawer-body'",
+  "op": "call:set",
+  "rhs": "body",
+  "rhs_sha": "230d8358dc8e",
+  "rhs_len": 4,
+  "category": "indirect_variable",
+  "data_source_tags": ""
+ },
+ {
+  "line": 18625,
+  "function": "set",
+  "target": "'eml-drawer-foot'",
+  "op": "call:set",
+  "rhs": "foot || ''",
+  "rhs_sha": "a8137390c4b6",
+  "rhs_len": 10,
+  "category": "unescaped_text",
+  "data_source_tags": ""
+ },
+ {
+  "line": 18642,
+  "function": "renderScenarioDrawer",
+  "target": "sc.id + ' \u2014 ' + sc.name, sc.expectations.length + (sc.expectations.length === 1 ",
+  "op": "call:setDrawer",
+  "rhs": "'<p class=\"muted eml-drawer-p\">Run an individual expectation against the email gateway.</p><h4 class=\"eml-h4\">Checks</h4>' +\n    sc.expectations.map(function(e) {\n      var r = latest[e.id];\n      return '<div class=\"eml-exp\"><div class=\"eml-exp-l\"><span>' + x(e.label) + '</span><span class=\"tiny muted mono\">' + x(e.id) + '</span></div>' +\n        (r ? egStatusBadge(r.status) : '<span class=\"tiny ",
+  "rhs_sha": "57d9fdffca35",
+  "rhs_len": 605,
+  "category": "unescaped_html",
+  "data_source_tags": ""
+ },
+ {
+  "line": 18665,
+  "function": "openEmailCampaignDrawer",
+  "target": "'New Email Campaign', 'Choose a template to launch', CLOSE_BTN",
+  "op": "call:setDrawer",
+  "rhs": "(egCanRun() ? '' : '<p class=\"muted eml-drawer-p\">Your role cannot launch campaigns.</p>') +\n    '<div class=\"eml-tpl-list\">' + CAMPAIGN_CATALOG.map(templateCard).join('') + '</div>'",
+  "rhs_sha": "60dd65464856",
+  "rhs_len": 182,
+  "category": "partial_escaped",
+  "data_source_tags": ""
+ },
+ {
+  "line": 18688,
+  "function": "renderCampaignDrawer",
+  "target": "M.campaignName(c, CAMPAIGN_CATALOG), c.id || id, CLOSE_BTN + (egCanRun() && c.st",
+  "op": "call:setDrawer",
+  "rhs": "body",
+  "rhs_sha": "230d8358dc8e",
+  "rhs_len": 4,
+  "category": "indirect_variable",
+  "data_source_tags": ""
+ },
+ {
+  "line": 18705,
   "function": "renderEmailTabs",
   "target": "el",
   "op": "=",
@@ -3377,7 +4620,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 18648,
+  "line": 18713,
   "function": "renderEmailTabs",
   "target": "t",
   "op": "=",
@@ -3388,7 +4631,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 18659,
+  "line": 18724,
   "function": "count",
   "target": "el",
   "op": "=",
@@ -3399,7 +4642,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 18697,
+  "line": 18762,
   "function": "renderEmailCampaignRows",
   "target": "tb",
   "op": "=",
@@ -3410,7 +4653,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 18700,
+  "line": 18765,
   "function": "renderEmailCampaignRows",
   "target": "tb",
   "op": "=",
@@ -3421,7 +4664,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 18781,
+  "line": 18846,
   "function": "count",
   "target": "el",
   "op": "=",
@@ -3432,7 +4675,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 18794,
+  "line": 18859,
   "function": "loadEmailRuns",
   "target": "tb",
   "op": "=",
@@ -3443,7 +4686,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 18795,
+  "line": 18860,
   "function": "loadEmailRuns",
   "target": "tb",
   "op": "=",
@@ -3454,7 +4697,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 19005,
+  "line": 19072,
   "function": "loadEmTab",
   "target": "summaryEl",
   "op": "=",
@@ -3465,7 +4708,7 @@
   "data_source_tags": "api_response"
  },
  {
-  "line": 19009,
+  "line": 19076,
   "function": "loadEmTab",
   "target": "summaryEl",
   "op": "=",
@@ -3476,7 +4719,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 19027,
+  "line": 19094,
   "function": "loadEmTab",
   "target": "gridEl",
   "op": "=",
@@ -3487,7 +4730,7 @@
   "data_source_tags": "agent,user_created_name"
  },
  {
-  "line": 19104,
+  "line": 19171,
   "function": "openEMSweepModal",
   "target": "sel",
   "op": "=",
@@ -3498,7 +4741,7 @@
   "data_source_tags": "agent"
  },
  {
-  "line": 19119,
+  "line": 19186,
   "function": "renderEMSweepGroupList",
   "target": "list",
   "op": "=",
@@ -3509,7 +4752,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 19122,
+  "line": 19189,
   "function": "renderEMSweepGroupList",
   "target": "list",
   "op": "=",
@@ -3520,7 +4763,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 19314,
+  "line": 19381,
   "function": "renderSweepPreview",
   "target": "filtersEl",
   "op": "=",
@@ -3531,7 +4774,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 19325,
+  "line": 19392,
   "function": "renderSweepPreview",
   "target": "filtersEl",
   "op": "=",
@@ -3542,7 +4785,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 19352,
+  "line": 19419,
   "function": "_renderVexPreviewList",
   "target": "listEl",
   "op": "=",
@@ -3553,7 +4796,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 19495,
+  "line": 19562,
   "function": "_renderEMPreviewList",
   "target": "listEl",
   "op": "=",
@@ -3564,7 +4807,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 19598,
+  "line": 19665,
   "function": "openEMSweepProgress",
   "target": "document.getElementById('em-sweep-progress-actions')",
   "op": "=",
@@ -3575,7 +4818,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 19658,
+  "line": 19725,
   "function": "renderEMSweepProgress",
   "target": "document.getElementById('em-sweep-progress-summary')",
   "op": "=",
@@ -3586,7 +4829,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 19665,
+  "line": 19732,
   "function": "renderEMSweepProgress",
   "target": "document.getElementById('em-sweep-progress-actions')",
   "op": "=",
@@ -3597,7 +4840,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 19678,
+  "line": 19745,
   "function": "renderEMSweepProgress",
   "target": "list",
   "op": "=",
@@ -3608,7 +4851,7 @@
   "data_source_tags": "user_created_name"
  },
  {
-  "line": 20156,
+  "line": 20226,
   "function": "fmt",
   "target": "document.getElementById('evidence-content')",
   "op": "=",
@@ -3619,7 +4862,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 20462,
+  "line": 20532,
   "function": "confirmRun",
   "target": "runBtn",
   "op": "=",
@@ -3630,7 +4873,7 @@
   "data_source_tags": "agent"
  },
  {
-  "line": 20481,
+  "line": 20551,
   "function": "confirmRun",
   "target": "runBtn",
   "op": "=",
@@ -3641,7 +4884,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 20571,
+  "line": 20641,
   "function": "usersUnavailable",
   "target": "if (ins) ins",
   "op": "=",
@@ -3652,7 +4895,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 20573,
+  "line": 20643,
   "function": "usersUnavailable",
   "target": "if (box) box",
   "op": "=",
@@ -3663,7 +4906,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 20669,
+  "line": 20739,
   "function": "dashUnavailable",
   "target": "if (k) k",
   "op": "=",
@@ -3674,7 +4917,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 21021,
+  "line": 21093,
   "function": "paintTable",
   "target": "el(pid(kind, 'thead'))",
   "op": "=",
@@ -3685,7 +4928,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 21028,
+  "line": 21100,
   "function": "paintTable",
   "target": "tbody",
   "op": "=",
@@ -3696,7 +4939,7 @@
   "data_source_tags": "user_created_name"
  },
  {
-  "line": 21041,
+  "line": 21113,
   "function": "paintTable",
   "target": "menu",
   "op": "=",
@@ -3707,7 +4950,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 21052,
+  "line": 21124,
   "function": "paintTable",
   "target": "pager",
   "op": "=",
@@ -3718,7 +4961,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 21059,
+  "line": 21131,
   "function": "paintTable",
   "target": "if (!list.length) emp",
   "op": "=",
@@ -3729,7 +4972,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 21070,
+  "line": 21142,
   "function": "paint",
   "target": "box",
   "op": "=",
@@ -3740,7 +4983,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 21099,
+  "line": 21171,
   "function": "setExError",
   "target": "if (box && ST[kind].rows === null) box",
   "op": "=",
@@ -3751,7 +4994,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 21121,
+  "line": 21193,
   "function": "setExPlans",
   "target": "body",
   "op": "=",
@@ -3762,7 +5005,7 @@
   "data_source_tags": "scenario,openaev,user_created_name"
  },
  {
-  "line": 21134,
+  "line": 21206,
   "function": "setExPlansError",
   "target": "if (body && PLANS === null) body",
   "op": "=",
@@ -3773,7 +5016,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 21331,
+  "line": 21405,
   "function": "loadExecutionPolicyDefault",
   "target": "if (panel) panel",
   "op": "=",
@@ -3784,7 +5027,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 21344,
+  "line": 21418,
   "function": "renderExecutionPolicy",
   "target": "panel",
   "op": "=",
@@ -3795,7 +5038,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 21462,
+  "line": 21537,
   "function": "renderExfilChainPanel",
   "target": "host",
   "op": "=",
@@ -3806,7 +5049,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 21465,
+  "line": 21540,
   "function": "renderExfilChainPanel",
   "target": "host",
   "op": "=",
@@ -3817,7 +5060,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 21468,
+  "line": 21543,
   "function": "renderExfilChainPanel",
   "target": "host",
   "op": "=",
@@ -3828,7 +5071,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 21693,
+  "line": 21770,
   "function": "paintTable",
   "target": "if (segEl) segEl",
   "op": "=",
@@ -3839,7 +5082,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 21701,
+  "line": 21778,
   "function": "paintTable",
   "target": "document.getElementById('exp-thead')",
   "op": "=",
@@ -3850,7 +5093,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 21707,
+  "line": 21784,
   "function": "paintTable",
   "target": "tbody",
   "op": "=",
@@ -3861,7 +5104,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 21715,
+  "line": 21792,
   "function": "paintTable",
   "target": "menu",
   "op": "=",
@@ -3872,7 +5115,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 21726,
+  "line": 21803,
   "function": "paintTable",
   "target": "pager",
   "op": "=",
@@ -3883,7 +5126,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 21733,
+  "line": 21810,
   "function": "paintTable",
   "target": "if (!list.length) emp",
   "op": "=",
@@ -3894,7 +5137,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 21743,
+  "line": 21820,
   "function": "renderUnavailable",
   "target": "if (main) main",
   "op": "=",
@@ -3905,7 +5148,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 21770,
+  "line": 21847,
   "function": "loadExposureAssets",
   "target": "if (main) main",
   "op": "=",
@@ -3916,7 +5159,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 21771,
+  "line": 21848,
   "function": "loadExposureAssets",
   "target": "if (sum) sum",
   "op": "=",
@@ -3927,7 +5170,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 21779,
+  "line": 21856,
   "function": "loadExposureAssets",
   "target": "if (main) main",
   "op": "=",
@@ -3938,7 +5181,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 21782,
+  "line": 21859,
   "function": "loadExposureAssets",
   "target": "if (main) main",
   "op": "=",
@@ -3949,7 +5192,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 21786,
+  "line": 21863,
   "function": "loadExposureAssets",
   "target": "if (sum) sum",
   "op": "=",
@@ -3960,7 +5203,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 21851,
+  "line": 21928,
   "function": "openExposureDetail",
   "target": "body",
   "op": "=",
@@ -3971,7 +5214,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 21856,
+  "line": 21933,
   "function": "openExposureDetail",
   "target": "body",
   "op": "=",
@@ -3982,7 +5225,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 21909,
+  "line": 21986,
   "function": "openExposureDetail",
   "target": "body",
   "op": "=",
@@ -3993,7 +5236,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 21912,
+  "line": 21989,
   "function": "openExposureDetail",
   "target": "body",
   "op": "=",
@@ -4004,7 +5247,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 21932,
+  "line": 22010,
   "function": "loadFactoryHealth",
   "target": "if (t) t",
   "op": "=",
@@ -4015,7 +5258,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 21998,
+  "line": 22076,
   "function": "renderFactoryHealthKpis",
   "target": "el",
   "op": "=",
@@ -4026,7 +5269,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 22010,
+  "line": 22088,
   "function": "renderFactoryHealthTiles",
   "target": "el",
   "op": "=",
@@ -4037,7 +5280,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 22080,
+  "line": 22158,
   "function": "idx",
   "target": "document.getElementById('fh-thead')",
   "op": "=",
@@ -4048,7 +5291,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 22086,
+  "line": 22164,
   "function": "idx",
   "target": "tbody",
   "op": "=",
@@ -4059,7 +5302,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 22094,
+  "line": 22172,
   "function": "idx",
   "target": "menu",
   "op": "=",
@@ -4070,7 +5313,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 22105,
+  "line": 22183,
   "function": "idx",
   "target": "pager",
   "op": "=",
@@ -4081,7 +5324,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 22112,
+  "line": 22190,
   "function": "idx",
   "target": "if (!list.length) emp",
   "op": "=",
@@ -4092,7 +5335,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 22125,
+  "line": 22203,
   "function": "renderFactoryHealthIngestion",
   "target": "el",
   "op": "=",
@@ -4103,7 +5346,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 22128,
+  "line": 22206,
   "function": "renderFactoryHealthIngestion",
   "target": "el",
   "op": "=",
@@ -4114,7 +5357,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 22194,
+  "line": 22272,
   "function": "renderFactoryHealthFunnel",
   "target": "el",
   "op": "=",
@@ -4125,7 +5368,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 22247,
+  "line": 22325,
   "function": "loadFactoryVelocity",
   "target": "el",
   "op": "=",
@@ -4136,7 +5379,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 22280,
+  "line": 22358,
   "function": "renderFactoryVelocity",
   "target": "el",
   "op": "=",
@@ -4147,7 +5390,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 22284,
+  "line": 22362,
   "function": "renderFactoryVelocity",
   "target": "el",
   "op": "=",
@@ -4158,7 +5401,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 22299,
+  "line": 22377,
   "function": "renderFactoryVelocity",
   "target": "el",
   "op": "=",
@@ -4169,7 +5412,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 22311,
+  "line": 22389,
   "function": "renderFactoryHealthTrends",
   "target": "if (a) a",
   "op": "=",
@@ -4180,7 +5423,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 22312,
+  "line": 22390,
   "function": "renderFactoryHealthTrends",
   "target": "if (b) b",
   "op": "=",
@@ -4191,7 +5434,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 22324,
+  "line": 22402,
   "function": "set",
   "target": "body",
   "op": "=",
@@ -4202,7 +5445,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 22344,
+  "line": 22422,
   "function": "renderSparkline",
   "target": "el",
   "op": "=",
@@ -4213,7 +5456,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 22358,
+  "line": 22436,
   "function": "renderSparkline",
   "target": "el",
   "op": "=",
@@ -4224,7 +5467,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 22703,
+  "line": 22784,
   "function": "loadSLAReport",
   "target": "emptyEl",
   "op": "=",
@@ -4235,7 +5478,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 22708,
+  "line": 22789,
   "function": "loadSLAReport",
   "target": "if (SLA_EMPTY_HTML !== null) emptyEl",
   "op": "=",
@@ -4246,7 +5489,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 22744,
+  "line": 22825,
   "function": "renderFindingsFailure",
   "target": "if (tiles) tiles",
   "op": "=",
@@ -4257,7 +5500,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 22745,
+  "line": 22826,
   "function": "renderFindingsFailure",
   "target": "if (ins) ins",
   "op": "=",
@@ -4268,7 +5511,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 22747,
+  "line": 22828,
   "function": "renderFindingsFailure",
   "target": "if (tb) tb",
   "op": "=",
@@ -4279,7 +5522,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 22752,
+  "line": 22833,
   "function": "renderFindingsTiles",
   "target": "document.getElementById('findings-tiles')",
   "op": "=",
@@ -4290,7 +5533,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 22770,
+  "line": 22851,
   "function": "renderFindingsInsights",
   "target": "el",
   "op": "=",
@@ -4301,7 +5544,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 22789,
+  "line": 22870,
   "function": "none",
   "target": "el",
   "op": "=",
@@ -4312,7 +5555,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 22802,
+  "line": 22883,
   "function": "renderFindingsTabs",
   "target": "bar1",
   "op": "=",
@@ -4323,7 +5566,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 22809,
+  "line": 22890,
   "function": "renderFindingsTabs",
   "target": "bar2",
   "op": "=",
@@ -4334,7 +5577,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 22848,
+  "line": 22929,
   "function": "renderFindingsRows",
   "target": "tb",
   "op": "=",
@@ -4345,7 +5588,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 22851,
+  "line": 22932,
   "function": "renderFindingsRows",
   "target": "tb",
   "op": "=",
@@ -4356,7 +5599,7 @@
   "data_source_tags": "agent"
  },
  {
-  "line": 22911,
+  "line": 22992,
   "function": "openFinding",
   "target": "document.getElementById('results-export')",
   "op": "=",
@@ -4367,7 +5610,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 22948,
+  "line": 23029,
   "function": "openFinding",
   "target": "document.getElementById('results-body')",
   "op": "=",
@@ -4378,7 +5621,29 @@
   "data_source_tags": "agent,threat_intel,user_created_name"
  },
  {
-  "line": 23036,
+  "line": 23066,
+  "function": "setFindingStatus",
+  "target": "'Accept this risk?', function() { _postFindingStatus(id, status); }, { sub: 'Thi",
+  "op": "call:openConfirmDiffModal",
+  "rhs": "'<p class=\"tiny\">Marking this finding as risk accepted records that the exposure is known and will not be fixed for now. It stays on record and can be reopened.</p>'",
+  "rhs_sha": "dce3b4e08e04",
+  "rhs_len": 165,
+  "category": "static",
+  "data_source_tags": ""
+ },
+ {
+  "line": 23093,
+  "function": "_confirmTicketPush",
+  "target": "count === 1 ? 'Create an ITSM ticket' : 'Create ' + count + ' ITSM tickets', fun",
+  "op": "call:openConfirmDiffModal",
+  "rhs": "body",
+  "rhs_sha": "230d8358dc8e",
+  "rhs_len": 4,
+  "category": "indirect_variable",
+  "data_source_tags": ""
+ },
+ {
+  "line": 23117,
   "function": "remUnavailable",
   "target": "if (tiles) tiles",
   "op": "=",
@@ -4389,7 +5654,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 23038,
+  "line": 23119,
   "function": "remUnavailable",
   "target": "if (list) list",
   "op": "=",
@@ -4400,7 +5665,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 23043,
+  "line": 23124,
   "function": "renderRemTiles",
   "target": "document.getElementById('rem-tiles')",
   "op": "=",
@@ -4411,7 +5676,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 23063,
+  "line": 23144,
   "function": "renderRemToolbar",
   "target": "el",
   "op": "=",
@@ -4422,7 +5687,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 23068,
+  "line": 23149,
   "function": "renderRemToolbar",
   "target": "el",
   "op": "=",
@@ -4433,7 +5698,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 23073,
+  "line": 23154,
   "function": "renderRemToolbar",
   "target": "el",
   "op": "=",
@@ -4444,7 +5709,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 23093,
+  "line": 23174,
   "function": "renderEndpointList",
   "target": "el",
   "op": "=",
@@ -4455,7 +5720,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 23094,
+  "line": 23175,
   "function": "renderEndpointList",
   "target": "el",
   "op": "=",
@@ -4466,7 +5731,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 23179,
+  "line": 23260,
   "function": "renderRemList",
   "target": "el",
   "op": "=",
@@ -4477,7 +5742,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 23183,
+  "line": 23264,
   "function": "renderRemList",
   "target": "el",
   "op": "=",
@@ -4488,7 +5753,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 23185,
+  "line": 23266,
   "function": "renderRemList",
   "target": "el",
   "op": "=",
@@ -4499,7 +5764,7 @@
   "data_source_tags": "user_created_name"
  },
  {
-  "line": 23206,
+  "line": 23287,
   "function": "openRemediation",
   "target": "document.getElementById('results-export')",
   "op": "=",
@@ -4510,7 +5775,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 23220,
+  "line": 23301,
   "function": "openRemediation",
   "target": "document.getElementById('results-body')",
   "op": "=",
@@ -4521,7 +5786,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 23339,
+  "line": 23420,
   "function": "loadFindingTickets",
   "target": "container",
   "op": "=",
@@ -4532,7 +5797,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 23342,
+  "line": 23423,
   "function": "loadFindingTickets",
   "target": "container",
   "op": "=",
@@ -4543,7 +5808,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 23351,
+  "line": 23432,
   "function": "loadFindingTickets",
   "target": "if (container) container",
   "op": "=",
@@ -4554,7 +5819,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 24063,
+  "line": 24148,
   "function": "fallbackDrawer",
   "target": "document.getElementById('results-export')",
   "op": "=",
@@ -4565,7 +5830,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 24064,
+  "line": 24149,
   "function": "fallbackDrawer",
   "target": "document.getElementById('results-summary')",
   "op": "=",
@@ -4576,7 +5841,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 24065,
+  "line": 24150,
   "function": "fallbackDrawer",
   "target": "document.getElementById('results-body')",
   "op": "=",
@@ -4587,7 +5852,7 @@
   "data_source_tags": "user_created_name"
  },
  {
-  "line": 24091,
+  "line": 24176,
   "function": "openCmdk",
   "target": "wrap",
   "op": "=",
@@ -4598,7 +5863,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 24125,
+  "line": 24210,
   "function": "paintChips",
   "target": "chipsEl",
   "op": "=",
@@ -4609,7 +5874,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 24159,
+  "line": 24244,
   "function": "repaint",
   "target": "list",
   "op": "=",
@@ -4620,7 +5885,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 24422,
+  "line": 24510,
   "function": "initiativesUnavailable",
   "target": "if (body) body",
   "op": "=",
@@ -4631,7 +5896,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 24480,
+  "line": 24568,
   "function": "renderInitiativesFilters",
   "target": "el",
   "op": "=",
@@ -4642,7 +5907,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 24525,
+  "line": 24613,
   "function": "renderInitiativesList",
   "target": "body",
   "op": "=",
@@ -4653,7 +5918,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 24529,
+  "line": 24617,
   "function": "renderInitiativesList",
   "target": "emp",
   "op": "=",
@@ -4664,7 +5929,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 24536,
+  "line": 24624,
   "function": "renderInitiativesList",
   "target": "emp",
   "op": "=",
@@ -4675,7 +5940,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 24537,
+  "line": 24625,
   "function": "renderInitiativesList",
   "target": "body",
   "op": "=",
@@ -4686,7 +5951,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 24577,
+  "line": 24665,
   "function": "renderInitiativeDrawer",
   "target": "document.getElementById('init-drawer-body')",
   "op": "=",
@@ -4697,7 +5962,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 24597,
+  "line": 24685,
   "function": "renderInitiativeDrawer",
   "target": "document.getElementById('init-drawer-foot')",
   "op": "=",
@@ -4708,7 +5973,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 24605,
+  "line": 24693,
   "function": "initiativeDetachJob",
   "target": "if (el) el",
   "op": "=",
@@ -4719,7 +5984,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 24626,
+  "line": 24714,
   "function": "initiativeShowDrawerError",
   "target": "if (el) el",
   "op": "=",
@@ -4730,7 +5995,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 24633,
+  "line": 24721,
   "function": "initiativeCloseAction",
   "target": "if (el) el",
   "op": "=",
@@ -4741,7 +6006,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 24665,
+  "line": 24753,
   "function": "openInitiativeCreateDrawer",
   "target": "document.getElementById('init-create-error')",
   "op": "=",
@@ -4752,7 +6017,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 24678,
+  "line": 24766,
   "function": "submitInitiativeCreate",
   "target": "errEl",
   "op": "=",
@@ -4763,7 +6028,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 24681,
+  "line": 24769,
   "function": "submitInitiativeCreate",
   "target": "errEl",
   "op": "=",
@@ -4774,7 +6039,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 24684,
+  "line": 24772,
   "function": "submitInitiativeCreate",
   "target": "errEl",
   "op": "=",
@@ -4785,7 +6050,7 @@
   "data_source_tags": "api_response"
  },
  {
-  "line": 24689,
+  "line": 24777,
   "function": "submitInitiativeCreate",
   "target": "errEl",
   "op": "=",
@@ -4796,7 +6061,7 @@
   "data_source_tags": "error_message"
  },
  {
-  "line": 24720,
+  "line": 24808,
   "function": "openInitiativeAttachDrawer",
   "target": "document.getElementById('init-attach-error')",
   "op": "=",
@@ -4807,7 +6072,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 24721,
+  "line": 24809,
   "function": "openInitiativeAttachDrawer",
   "target": "document.getElementById('init-attach-list')",
   "op": "=",
@@ -4818,7 +6083,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 24724,
+  "line": 24812,
   "function": "openInitiativeAttachDrawer",
   "target": "document.getElementById('init-attach-list')",
   "op": "=",
@@ -4829,7 +6094,7 @@
   "data_source_tags": "api_response"
  },
  {
-  "line": 24727,
+  "line": 24815,
   "function": "openInitiativeAttachDrawer",
   "target": "document.getElementById('init-attach-list')",
   "op": "=",
@@ -4840,7 +6105,7 @@
   "data_source_tags": "error_message"
  },
  {
-  "line": 24742,
+  "line": 24830,
   "function": "initiativeRenderAttachList",
   "target": "list",
   "op": "=",
@@ -4851,7 +6116,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 24745,
+  "line": 24833,
   "function": "initiativeRenderAttachList",
   "target": "list",
   "op": "=",
@@ -4862,7 +6127,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 24759,
+  "line": 24847,
   "function": "submitInitiativeAttach",
   "target": "errEl",
   "op": "=",
@@ -4873,7 +6138,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 24762,
+  "line": 24850,
   "function": "submitInitiativeAttach",
   "target": "errEl",
   "op": "=",
@@ -4884,7 +6149,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 24766,
+  "line": 24854,
   "function": "submitInitiativeAttach",
   "target": "errEl",
   "op": "=",
@@ -4895,7 +6160,7 @@
   "data_source_tags": "api_response"
  },
  {
-  "line": 24770,
+  "line": 24858,
   "function": "submitInitiativeAttach",
   "target": "errEl",
   "op": "=",
@@ -4906,7 +6171,7 @@
   "data_source_tags": "error_message"
  },
  {
-  "line": 24930,
+  "line": 25020,
   "function": "paintGrid",
   "target": "if (bar) bar",
   "op": "=",
@@ -4917,7 +6182,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 24931,
+  "line": 25021,
   "function": "paintGrid",
   "target": "el",
   "op": "=",
@@ -4928,7 +6193,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 24935,
+  "line": 25025,
   "function": "paintGrid",
   "target": "bar",
   "op": "=",
@@ -4939,7 +6204,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 24939,
+  "line": 25029,
   "function": "paintGrid",
   "target": "if (chips) chips",
   "op": "=",
@@ -4950,7 +6215,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 24941,
+  "line": 25031,
   "function": "paintGrid",
   "target": "el",
   "op": "=",
@@ -4961,7 +6226,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 24953,
+  "line": 25043,
   "function": "paintIntegrationsView",
   "target": "if (bar) bar",
   "op": "=",
@@ -4972,7 +6237,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 24955,
+  "line": 25045,
   "function": "paintIntegrationsView",
   "target": "if (g) g",
   "op": "=",
@@ -4983,7 +6248,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 24999,
+  "line": 25089,
   "function": "paintTaxii",
   "target": "if (b) b",
   "op": "=",
@@ -4994,7 +6259,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 25045,
+  "line": 25136,
   "function": "paint",
   "target": "if (el) el",
   "op": "=",
@@ -5005,7 +6270,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 25184,
+  "line": 25276,
   "function": "renderConnectorSettings",
   "target": "document.getElementById('cf-settings')",
   "op": "=",
@@ -5016,7 +6281,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 25235,
+  "line": 25327,
   "function": "fetchConnectorProjects",
   "target": "sel",
   "op": "=",
@@ -5027,7 +6292,29 @@
   "data_source_tags": "user_created_name"
  },
  {
-  "line": 25568,
+  "line": 25415,
+  "function": "saveConnectorForm",
+  "target": "'Confirm Connector Config Change', function() { doSaveConnectorForm(url, method,",
+  "op": "call:openConfirmDiffModal",
+  "rhs": "rows",
+  "rhs_sha": "bc51e9e65d79",
+  "rhs_len": 4,
+  "category": "indirect_variable",
+  "data_source_tags": ""
+ },
+ {
+  "line": 25469,
+  "function": "confirmDelete",
+  "target": "title, run, { sub: 'This cannot be undone.', confirmLabel: 'Delete connector', d",
+  "op": "call:openConfirmDiffModal",
+  "rhs": "'<p class=\"int-sure\">Delete <b>' + x(name) + '</b>? ' + x(note) + '</p>'",
+  "rhs_sha": "a8fad82492a5",
+  "rhs_len": 72,
+  "category": "escaped",
+  "data_source_tags": ""
+ },
+ {
+  "line": 25660,
   "function": "openRespondModal",
   "target": "sel",
   "op": "=",
@@ -5038,7 +6325,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 25570,
+  "line": 25662,
   "function": "openRespondModal",
   "target": "sel",
   "op": "=",
@@ -5049,7 +6336,18 @@
   "data_source_tags": "user_created_name"
  },
  {
-  "line": 25872,
+  "line": 25739,
+  "function": "submitRespondAction",
+  "target": "label, function() { runRespondAction(action, hostname, parameters, connectorId, ",
+  "op": "call:openConfirmDiffModal",
+  "rhs": "'<div class=\"int-sure\"><div><span class=\"muted\">Host</span> <b>' + x(hostname) + '</b></div><div><span class=\"muted\">Reason</span> ' + x(reason) + '</div></div>'",
+  "rhs_sha": "0b0081ceb645",
+  "rhs_len": 161,
+  "category": "escaped",
+  "data_source_tags": "agent"
+ },
+ {
+  "line": 25967,
   "function": "renderRunIOCToolbar",
   "target": "el",
   "op": "=",
@@ -5060,7 +6358,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 25915,
+  "line": 26010,
   "function": "renderRunIOCList",
   "target": "el",
   "op": "=",
@@ -5071,7 +6369,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 25920,
+  "line": 26015,
   "function": "renderRunIOCList",
   "target": "el",
   "op": "=",
@@ -5082,7 +6380,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 25990,
+  "line": 26085,
   "function": "loadIOCRegistry",
   "target": "if (el) el",
   "op": "=",
@@ -5093,7 +6391,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 26004,
+  "line": 26099,
   "function": "loadIOCRegistry",
   "target": "tbody",
   "op": "=",
@@ -5104,7 +6402,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 26025,
+  "line": 26120,
   "function": "loadIOCRegistry",
   "target": "tbody",
   "op": "=",
@@ -5115,7 +6413,7 @@
   "data_source_tags": "error_message"
  },
  {
-  "line": 26027,
+  "line": 26122,
   "function": "loadIOCRegistry",
   "target": "if (el) el",
   "op": "=",
@@ -5126,7 +6424,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 26063,
+  "line": 26158,
   "function": "renderIOCAnalyticsTiles",
   "target": "el",
   "op": "=",
@@ -5137,7 +6435,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 26071,
+  "line": 26166,
   "function": "renderIOCInsights",
   "target": "side",
   "op": "=",
@@ -5148,7 +6446,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 26071,
+  "line": 26166,
   "function": "renderIOCInsights",
   "target": "el",
   "op": "=",
@@ -5159,7 +6457,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 26083,
+  "line": 26178,
   "function": "renderIOCInsights",
   "target": "side",
   "op": "=",
@@ -5170,7 +6468,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 26084,
+  "line": 26179,
   "function": "renderIOCInsights",
   "target": "el",
   "op": "=",
@@ -5181,7 +6479,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 26105,
+  "line": 26200,
   "function": "renderIOCRegistryTable",
   "target": "tbody",
   "op": "=",
@@ -5192,7 +6490,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 26111,
+  "line": 26206,
   "function": "renderIOCRegistryTable",
   "target": "tbody",
   "op": "=",
@@ -5203,7 +6501,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 26197,
+  "line": 26292,
   "function": "fmt",
   "target": "body",
   "op": "=",
@@ -5214,7 +6512,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 26223,
+  "line": 26318,
   "function": "fmt",
   "target": "el",
   "op": "=",
@@ -5225,7 +6523,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 26226,
+  "line": 26321,
   "function": "fmt",
   "target": "if (el) el",
   "op": "=",
@@ -5236,7 +6534,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 26464,
+  "line": 26561,
   "function": "renderK8sClusters",
   "target": "host",
   "op": "=",
@@ -5247,7 +6545,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 26480,
+  "line": 26577,
   "function": "renderK8sClusters",
   "target": "sel",
   "op": "=",
@@ -5258,7 +6556,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 26497,
+  "line": 26594,
   "function": "renderK8sSummary",
   "target": "el",
   "op": "=",
@@ -5269,7 +6567,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 26505,
+  "line": 26602,
   "function": "renderK8sSummary",
   "target": "el",
   "op": "=",
@@ -5280,7 +6578,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 26548,
+  "line": 26645,
   "function": "setHost",
   "target": "if (host) host",
   "op": "=",
@@ -5291,7 +6589,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 26568,
+  "line": 26665,
   "function": "loadK8sClusterChoices",
   "target": "sel",
   "op": "=",
@@ -5302,7 +6600,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 26572,
+  "line": 26669,
   "function": "loadK8sClusterChoices",
   "target": "sel",
   "op": "=",
@@ -5313,7 +6611,62 @@
   "data_source_tags": ""
  },
  {
-  "line": 26690,
+  "line": 26676,
+  "function": "loadK8sRuns",
+  "target": "",
+  "op": "call:setHost",
+  "rhs": "'<div class=\"empty\">Loading\u2026</div>'",
+  "rhs_sha": "c466c139b3ba",
+  "rhs_len": 35,
+  "category": "static",
+  "data_source_tags": ""
+ },
+ {
+  "line": 26686,
+  "function": "loadK8sRuns",
+  "target": "",
+  "op": "call:setHost",
+  "rhs": "'<div class=\"empty\">Kubernetes scenarios are unavailable: ' + x(err.message || 'request failed') + '</div>'",
+  "rhs_sha": "4e04594d8480",
+  "rhs_len": 107,
+  "category": "escaped",
+  "data_source_tags": "error_message"
+ },
+ {
+  "line": 26703,
+  "function": "paintRuns",
+  "target": "",
+  "op": "call:setHost",
+  "rhs": "'<div class=\"empty\">No runs yet. Plan one above. Nothing is written to a cluster until it is approved and executed.</div>'",
+  "rhs_sha": "069155727d90",
+  "rhs_len": 122,
+  "category": "static",
+  "data_source_tags": ""
+ },
+ {
+  "line": 26708,
+  "function": "paintRuns",
+  "target": "",
+  "op": "call:setHost",
+  "rhs": "g1safe('search', 'No runs match these filters', 'Clear the search, cluster or state filter.') +\n      '<div class=\"k8s-empty-act\"><button type=\"button\" class=\"btn btn-outline btn-sm\"' + x('click', 'k8sClearFilters') + '>Clear all filters</button></div>'",
+  "rhs_sha": "f4674a06104c",
+  "rhs_len": 253,
+  "category": "escaped",
+  "data_source_tags": ""
+ },
+ {
+  "line": 26725,
+  "function": "paintRuns",
+  "target": "",
+  "op": "call:setHost",
+  "rhs": "'<table><thead><tr>' +\n    '<th>Scenario</th><th>Cluster</th><th>Namespace</th><th>Requested by</th><th>State</th><th>Plan and outcome</th><th></th>' +\n    '</tr></thead><tbody>' + rows + '</tbody></table>'",
+  "rhs_sha": "d5c3533a00c9",
+  "rhs_len": 206,
+  "category": "unescaped_html",
+  "data_source_tags": ""
+ },
+ {
+  "line": 26787,
   "function": "paintDrawer",
   "target": "head",
   "op": "=",
@@ -5324,7 +6677,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 26692,
+  "line": 26789,
   "function": "paintDrawer",
   "target": "document.getElementById('k8s-drawer-body')",
   "op": "=",
@@ -5335,7 +6688,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 26693,
+  "line": 26790,
   "function": "paintDrawer",
   "target": "document.getElementById('k8s-drawer-foot')",
   "op": "=",
@@ -5346,7 +6699,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 26837,
+  "line": 26934,
   "function": "keep",
   "target": "meta",
   "op": "=",
@@ -5357,7 +6710,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 26846,
+  "line": 26943,
   "function": "keep",
   "target": "kpis",
   "op": "=",
@@ -5368,7 +6721,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 26853,
+  "line": 26950,
   "function": "keep",
   "target": "body",
   "op": "=",
@@ -5379,7 +6732,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 26918,
+  "line": 27015,
   "function": "runK8sAnalysis",
   "target": "if (body) body",
   "op": "=",
@@ -5390,7 +6743,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 26920,
+  "line": 27017,
   "function": "runK8sAnalysis",
   "target": "if (kpis) kpis",
   "op": "=",
@@ -5401,7 +6754,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 27143,
+  "line": 27242,
   "function": "renderStatus",
   "target": "document.getElementById('run-live-status')",
   "op": "=",
@@ -5412,7 +6765,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 27151,
+  "line": 27250,
   "function": "renderFooter",
   "target": "document.getElementById('run-live-footer')",
   "op": "=",
@@ -5423,7 +6776,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 27160,
+  "line": 27259,
   "function": "renderLog",
   "target": "el",
   "op": "=",
@@ -5434,7 +6787,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 27162,
+  "line": 27261,
   "function": "renderLog",
   "target": "el",
   "op": "=",
@@ -5445,7 +6798,7 @@
   "data_source_tags": "telemetry_log"
  },
  {
-  "line": 27182,
+  "line": 27281,
   "function": "render",
   "target": "document.getElementById('run-live-progress')",
   "op": "=",
@@ -5456,7 +6809,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 27198,
+  "line": 27297,
   "function": "render",
   "target": "ul",
   "op": "=",
@@ -5467,7 +6820,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 27265,
+  "line": 27364,
   "function": "render",
   "target": "ul",
   "op": "=",
@@ -5478,7 +6831,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 27391,
+  "line": 27490,
   "function": "openSweepDrilldown",
   "target": "document.getElementById('sweep-drilldown-actions')",
   "op": "=",
@@ -5489,7 +6842,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 27392,
+  "line": 27491,
   "function": "openSweepDrilldown",
   "target": "document.getElementById('sweep-drilldown-list')",
   "op": "=",
@@ -5500,7 +6853,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 27399,
+  "line": 27498,
   "function": "openSweepDrilldown",
   "target": "document.getElementById('sweep-drilldown-actions')",
   "op": "=",
@@ -5511,7 +6864,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 27402,
+  "line": 27501,
   "function": "openSweepDrilldown",
   "target": "document.getElementById('sweep-drilldown-list')",
   "op": "=",
@@ -5522,7 +6875,7 @@
   "data_source_tags": "user_created_name"
  },
  {
-  "line": 27610,
+  "line": 27711,
   "function": "initNavExtras",
   "target": "b",
   "op": "=",
@@ -5533,7 +6886,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 27666,
+  "line": 27768,
   "function": "loadOpenAEVConfig",
   "target": "configPanel",
   "op": "=",
@@ -5544,7 +6897,7 @@
   "data_source_tags": "openaev"
  },
  {
-  "line": 27668,
+  "line": 27770,
   "function": "loadOpenAEVConfig",
   "target": "configPanel",
   "op": "=",
@@ -5555,7 +6908,7 @@
   "data_source_tags": "openaev"
  },
  {
-  "line": 27683,
+  "line": 27785,
   "function": "loadOpenAEVConfig",
   "target": "configPanel",
   "op": "=",
@@ -5566,7 +6919,29 @@
   "data_source_tags": ""
  },
  {
-  "line": 27821,
+  "line": 27830,
+  "function": "removeOpenAEVConfig",
+  "target": "'Remove OpenAEV Config', function() { exCall('/api/openaev/config', { method: 'D",
+  "op": "call:openConfirmDiffModal",
+  "rhs": "rows",
+  "rhs_sha": "bc51e9e65d79",
+  "rhs_len": 4,
+  "category": "indirect_variable",
+  "data_source_tags": ""
+ },
+ {
+  "line": 27897,
+  "function": "saveOpenAEVConfig",
+  "target": "'Confirm OpenAEV Config Change', function() { doSaveOpenAEVConfig(payload); }",
+  "op": "call:openConfirmDiffModal",
+  "rhs": "rows",
+  "rhs_sha": "bc51e9e65d79",
+  "rhs_len": 4,
+  "category": "indirect_variable",
+  "data_source_tags": ""
+ },
+ {
+  "line": 27923,
   "function": "openOpenAEVDetail",
   "target": "document.getElementById('openaev-detail-body')",
   "op": "=",
@@ -5577,7 +6952,18 @@
   "data_source_tags": ""
  },
  {
-  "line": 27927,
+  "line": 27972,
+  "function": "launchExercisePrompt",
+  "target": "'Launch \"' + (p.name || 'exercise') + '\"?'",
+  "op": "call:openConfirmDiffModal",
+  "rhs": "'Launch \"' + (p.name || 'exercise') + '\"?', launchFormHtml(p), function() {\n      var values = {};\n      document.querySelectorAll('#confirm-diff-body .exd-var').forEach(function(inp) { values[inp.getAttribute('data-var')] = inp.value; });\n      exCall('/api/exercises/executions', {\n        method: 'POST', headers: { 'Content-Type': 'application/json' },\n        body: JSON.stringify({ plan_id: pla",
+  "rhs_sha": "18a5390b0d7a",
+  "rhs_len": 1061,
+  "category": "unclear",
+  "data_source_tags": "error_message,user_created_name"
+ },
+ {
+  "line": 28029,
   "function": "openExerciseDetail",
   "target": "document.getElementById('exercise-detail-body')",
   "op": "=",
@@ -5588,7 +6974,18 @@
   "data_source_tags": ""
  },
  {
-  "line": 28026,
+  "line": 28049,
+  "function": "abortExecution",
+  "target": "'Abort this exercise?', function() { exCall('/api/exercises/executions/' + encod",
+  "op": "call:openConfirmDiffModal",
+  "rhs": "'<p class=\"exd-desc\">Steps that have not run yet will be skipped. Anything already sent or executed is not undone.</p>'",
+  "rhs_sha": "5e81796193a1",
+  "rhs_len": 119,
+  "category": "static",
+  "data_source_tags": ""
+ },
+ {
+  "line": 28128,
   "function": "loadAPHistory",
   "target": "tb",
   "op": "=",
@@ -5599,7 +6996,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 28029,
+  "line": 28131,
   "function": "loadAPHistory",
   "target": "tb",
   "op": "=",
@@ -5610,7 +7007,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 28032,
+  "line": 28134,
   "function": "loadAPHistory",
   "target": "tb",
   "op": "=",
@@ -5621,7 +7018,7 @@
   "data_source_tags": "agent"
  },
  {
-  "line": 28048,
+  "line": 28150,
   "function": "loadAPHistory",
   "target": "tb",
   "op": "=",
@@ -5632,7 +7029,7 @@
   "data_source_tags": "error_message"
  },
  {
-  "line": 28056,
+  "line": 28158,
   "function": "renderAttackPath",
   "target": "body",
   "op": "=",
@@ -5643,7 +7040,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 28425,
+  "line": 28530,
   "function": "openPageHelp",
   "target": "wrap",
   "op": "=",
@@ -5654,7 +7051,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 29257,
+  "line": 29368,
   "function": "renderRecControls",
   "target": "el",
   "op": "=",
@@ -5665,7 +7062,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 29278,
+  "line": 29389,
   "function": "renderRecLoading",
   "target": "if (el) el",
   "op": "=",
@@ -5676,7 +7073,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 29279,
+  "line": 29390,
   "function": "renderRecLoading",
   "target": "if (sg) sg",
   "op": "=",
@@ -5687,7 +7084,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 29280,
+  "line": 29391,
   "function": "renderRecLoading",
   "target": "if (sm) sm",
   "op": "=",
@@ -5698,7 +7095,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 29286,
+  "line": 29397,
   "function": "renderRecError",
   "target": "if (el) el",
   "op": "=",
@@ -5709,7 +7106,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 29287,
+  "line": 29398,
   "function": "renderRecError",
   "target": "if (sg) sg",
   "op": "=",
@@ -5720,7 +7117,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 29288,
+  "line": 29399,
   "function": "renderRecError",
   "target": "if (sm) sm",
   "op": "=",
@@ -5731,7 +7128,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 29317,
+  "line": 29428,
   "function": "paintTierBar",
   "target": "el",
   "op": "=",
@@ -5742,7 +7139,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 29377,
+  "line": 29488,
   "function": "idx",
   "target": "document.getElementById('rec-thead')",
   "op": "=",
@@ -5753,7 +7150,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 29383,
+  "line": 29494,
   "function": "idx",
   "target": "tbody",
   "op": "=",
@@ -5764,7 +7161,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 29391,
+  "line": 29502,
   "function": "idx",
   "target": "menu",
   "op": "=",
@@ -5775,7 +7172,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 29402,
+  "line": 29513,
   "function": "idx",
   "target": "pager",
   "op": "=",
@@ -5786,7 +7183,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 29409,
+  "line": 29520,
   "function": "idx",
   "target": "if (!list.length) emp",
   "op": "=",
@@ -5797,7 +7194,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 29428,
+  "line": 29539,
   "function": "showRecommendations",
   "target": "el",
   "op": "=",
@@ -5808,7 +7205,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 29430,
+  "line": 29541,
   "function": "showRecommendations",
   "target": "el",
   "op": "=",
@@ -5819,7 +7216,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 29437,
+  "line": 29548,
   "function": "showRecommendations",
   "target": "if (sg) sg",
   "op": "=",
@@ -5830,7 +7227,7 @@
   "data_source_tags": "api_response"
  },
  {
-  "line": 29439,
+  "line": 29550,
   "function": "showRecommendations",
   "target": "if (sum) sum",
   "op": "=",
@@ -5841,7 +7238,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 29646,
+  "line": 29760,
   "function": "openReportGen",
   "target": "document.getElementById('rep-agent')",
   "op": "=",
@@ -5852,7 +7249,7 @@
   "data_source_tags": "agent"
  },
  {
-  "line": 29664,
+  "line": 29778,
   "function": "fillReportForm",
   "target": "document.getElementById('rep-format-cards')",
   "op": "=",
@@ -5863,7 +7260,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 29671,
+  "line": 29785,
   "function": "fillReportForm",
   "target": "document.getElementById('rep-fw')",
   "op": "=",
@@ -5874,7 +7271,7 @@
   "data_source_tags": "user_created_name"
  },
  {
-  "line": 29960,
+  "line": 30074,
   "function": "runsUnavailable",
   "target": "if (el) el",
   "op": "=",
@@ -5885,7 +7282,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 29962,
+  "line": 30076,
   "function": "runsUnavailable",
   "target": "if (tbody) tbody",
   "op": "=",
@@ -5896,7 +7293,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 29991,
+  "line": 30105,
   "function": "loadRuns",
   "target": "tbody",
   "op": "=",
@@ -5907,7 +7304,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 30008,
+  "line": 30122,
   "function": "byStartedAtDesc",
   "target": "tbody",
   "op": "=",
@@ -5918,7 +7315,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 30044,
+  "line": 30158,
   "function": "byStartedAtDesc",
   "target": "tbody",
   "op": "=",
@@ -5929,7 +7326,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 30056,
+  "line": 30170,
   "function": "openModal",
   "target": "scSel",
   "op": "=",
@@ -5940,7 +7337,7 @@
   "data_source_tags": "scenario,user_created_name"
  },
  {
-  "line": 30067,
+  "line": 30181,
   "function": "openModal",
   "target": "document.getElementById('modal-agent')",
   "op": "=",
@@ -5951,7 +7348,7 @@
   "data_source_tags": "agent"
  },
  {
-  "line": 30134,
+  "line": 30248,
   "function": "renderRunMode",
   "target": "btn",
   "op": "=",
@@ -5962,7 +7359,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 30174,
+  "line": 30288,
   "function": "renderRunMode",
   "target": "warn",
   "op": "=",
@@ -5973,7 +7370,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 30178,
+  "line": 30292,
   "function": "renderRunMode",
   "target": "btn",
   "op": "=",
@@ -5984,7 +7381,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 30192,
+  "line": 30306,
   "function": "renderRunMode",
   "target": "warn",
   "op": "=",
@@ -5995,7 +7392,7 @@
   "data_source_tags": "agent"
  },
  {
-  "line": 30194,
+  "line": 30308,
   "function": "renderRunMode",
   "target": "btn",
   "op": "=",
@@ -6006,7 +7403,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 30206,
+  "line": 30320,
   "function": "renderRunMode",
   "target": "warn",
   "op": "=",
@@ -6017,7 +7414,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 30207,
+  "line": 30321,
   "function": "renderRunMode",
   "target": "btn",
   "op": "=",
@@ -6028,7 +7425,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 30213,
+  "line": 30327,
   "function": "renderRunMode",
   "target": "warn",
   "op": "=",
@@ -6039,7 +7436,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 30214,
+  "line": 30328,
   "function": "renderRunMode",
   "target": "btn",
   "op": "=",
@@ -6050,7 +7447,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 30221,
+  "line": 30335,
   "function": "renderRunMode",
   "target": "warn",
   "op": "=",
@@ -6061,7 +7458,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 30225,
+  "line": 30339,
   "function": "renderRunMode",
   "target": "btn",
   "op": "=",
@@ -6072,7 +7469,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 30276,
+  "line": 30390,
   "function": "renderAdditionalAgents",
   "target": "list",
   "op": "=",
@@ -6083,7 +7480,18 @@
   "data_source_tags": "agent"
  },
  {
-  "line": 30529,
+  "line": 30446,
+  "function": "renderGroupTargetList",
+  "target": "'modal-group-list', '_groupSel', renderGroupTargetSummary, 'runGroupChange'",
+  "op": "call:renderGroupCheckboxList",
+  "rhs": "'sub2'",
+  "rhs_sha": "5f9df490a01b",
+  "rhs_len": 6,
+  "category": "static",
+  "data_source_tags": ""
+ },
+ {
+  "line": 30643,
   "function": "row",
   "target": "document.getElementById('wz-review')",
   "op": "=",
@@ -6094,7 +7502,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 30695,
+  "line": 30809,
   "function": "openPickerWith",
   "target": "tacticSel",
   "op": "=",
@@ -6105,7 +7513,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 30852,
+  "line": 30966,
   "function": "renderPickerList",
   "target": "document.getElementById('picker-list')",
   "op": "=",
@@ -6116,7 +7524,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 30957,
+  "line": 31071,
   "function": "renderModalSelection",
   "target": "link",
   "op": "=",
@@ -6127,7 +7535,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 30976,
+  "line": 31090,
   "function": "renderModalSelection",
   "target": "link",
   "op": "=",
@@ -6138,7 +7546,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 30990,
+  "line": 31104,
   "function": "renderModalSelection",
   "target": "note",
   "op": "=",
@@ -6149,7 +7557,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 31006,
+  "line": 31120,
   "function": "renderModalSelection",
   "target": "note",
   "op": "=",
@@ -6160,7 +7568,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 31036,
+  "line": 31150,
   "function": "renderModalSelection",
   "target": "note",
   "op": "=",
@@ -6171,7 +7579,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 31039,
+  "line": 31153,
   "function": "renderModalSelection",
   "target": "note",
   "op": "=",
@@ -6182,7 +7590,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 31107,
+  "line": 31221,
   "function": "doOpen",
   "target": "tacticSel",
   "op": "=",
@@ -6193,7 +7601,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 31160,
+  "line": 31274,
   "function": "fillBuilder",
   "target": "steps",
   "op": "=",
@@ -6204,7 +7612,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 31331,
+  "line": 31445,
   "function": "techRenderSelected",
   "target": "box",
   "op": "=",
@@ -6215,7 +7623,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 31341,
+  "line": 31455,
   "function": "techRenderSelected",
   "target": "box",
   "op": "=",
@@ -6226,7 +7634,7 @@
   "data_source_tags": "user_created_name"
  },
  {
-  "line": 31381,
+  "line": 31495,
   "function": "techOnInput",
   "target": "panel",
   "op": "=",
@@ -6237,7 +7645,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 31391,
+  "line": 31505,
   "function": "techRenderResults",
   "target": "panel",
   "op": "=",
@@ -6248,7 +7656,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 31395,
+  "line": 31509,
   "function": "techRenderResults",
   "target": "panel",
   "op": "=",
@@ -6259,7 +7667,7 @@
   "data_source_tags": "user_created_name"
  },
  {
-  "line": 31412,
+  "line": 31526,
   "function": "techSelectRow",
   "target": "panel",
   "op": "=",
@@ -6270,7 +7678,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 31436,
+  "line": 31550,
   "function": "techOnKeydown",
   "target": "panel",
   "op": "=",
@@ -6281,7 +7689,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 31447,
+  "line": 31561,
   "function": "techOnBlur",
   "target": "panel",
   "op": "=",
@@ -6292,7 +7700,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 31467,
+  "line": 31581,
   "function": "addStep",
   "target": "div",
   "op": "=",
@@ -6303,7 +7711,7 @@
   "data_source_tags": "user_created_name"
  },
  {
-  "line": 31764,
+  "line": 31878,
   "function": "viewRunResults",
   "target": "document.getElementById('results-summary')",
   "op": "=",
@@ -6314,7 +7722,7 @@
   "data_source_tags": "agent"
  },
  {
-  "line": 31769,
+  "line": 31883,
   "function": "viewRunResults",
   "target": "document.getElementById('results-summary')",
   "op": "=",
@@ -6325,7 +7733,7 @@
   "data_source_tags": "agent"
  },
  {
-  "line": 31821,
+  "line": 31935,
   "function": "viewRunResults",
   "target": "document.getElementById('results-export')",
   "op": "=",
@@ -6336,7 +7744,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 31827,
+  "line": 31941,
   "function": "viewRunResults",
   "target": "document.getElementById('results-title')",
   "op": "=",
@@ -6347,7 +7755,7 @@
   "data_source_tags": "user_created_name"
  },
  {
-  "line": 31849,
+  "line": 31963,
   "function": "viewRunResults",
   "target": "document.getElementById('results-header-actions')",
   "op": "=",
@@ -6358,7 +7766,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 31899,
+  "line": 32013,
   "function": "kpiGaugeCard",
   "target": "document.getElementById('run-kpi-strip')",
   "op": "=",
@@ -6369,7 +7777,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 32254,
+  "line": 32368,
   "function": "soonPanel",
   "target": "document.getElementById('run-tab-content')",
   "op": "=",
@@ -6380,7 +7788,7 @@
   "data_source_tags": "threat_intel"
  },
  {
-  "line": 32291,
+  "line": 32405,
   "function": "soonPanel",
   "target": "document.getElementById('run-tabbar')",
   "op": "=",
@@ -6391,7 +7799,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 32305,
+  "line": 32419,
   "function": "soonPanel",
   "target": "reportsEl",
   "op": "=",
@@ -6402,7 +7810,7 @@
   "data_source_tags": "agent"
  },
  {
-  "line": 32315,
+  "line": 32429,
   "function": "soonPanel",
   "target": "reportsEl",
   "op": "=",
@@ -6413,7 +7821,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 32327,
+  "line": 32441,
   "function": "soonPanel",
   "target": "extraEl",
   "op": "=",
@@ -6424,7 +7832,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 32331,
+  "line": 32445,
   "function": "soonPanel",
   "target": "extraEl",
   "op": "=",
@@ -6435,7 +7843,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 32333,
+  "line": 32447,
   "function": "soonPanel",
   "target": "if (findingsEl) findingsEl",
   "op": "=",
@@ -6446,7 +7854,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 32335,
+  "line": 32449,
   "function": "soonPanel",
   "target": "if (recEl) recEl",
   "op": "=",
@@ -6457,7 +7865,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 32348,
+  "line": 32462,
   "function": "soonPanel",
   "target": "extraEl",
   "op": "=",
@@ -6468,7 +7876,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 32350,
+  "line": 32464,
   "function": "soonPanel",
   "target": "if (findingsEl) findingsEl",
   "op": "=",
@@ -6479,7 +7887,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 32352,
+  "line": 32466,
   "function": "soonPanel",
   "target": "if (recEl) recEl",
   "op": "=",
@@ -6490,7 +7898,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 32358,
+  "line": 32472,
   "function": "soonPanel",
   "target": "if (el) el",
   "op": "=",
@@ -6501,7 +7909,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 32361,
+  "line": 32475,
   "function": "soonPanel",
   "target": "if (el) el",
   "op": "=",
@@ -6512,7 +7920,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 32367,
+  "line": 32481,
   "function": "soonPanel",
   "target": "if (el) el",
   "op": "=",
@@ -6523,7 +7931,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 32370,
+  "line": 32484,
   "function": "soonPanel",
   "target": "if (el) el",
   "op": "=",
@@ -6534,7 +7942,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 32388,
+  "line": 32502,
   "function": "soonPanel",
   "target": "if (el) el",
   "op": "=",
@@ -6545,7 +7953,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 32396,
+  "line": 32510,
   "function": "soonPanel",
   "target": "if (findingsElEarly) findingsElEarly",
   "op": "=",
@@ -6556,7 +7964,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 32398,
+  "line": 32512,
   "function": "soonPanel",
   "target": "if (recElEarly) recElEarly",
   "op": "=",
@@ -6567,7 +7975,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 32400,
+  "line": 32514,
   "function": "soonPanel",
   "target": "if (iocElEarly) iocElEarly",
   "op": "=",
@@ -6578,7 +7986,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 32501,
+  "line": 32615,
   "function": "renderDetectionValidationTab",
   "target": "el",
   "op": "=",
@@ -6589,7 +7997,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 32555,
+  "line": 32669,
   "function": "loadSIEMCorrelationPanel",
   "target": "el",
   "op": "=",
@@ -6600,7 +8008,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 32648,
+  "line": 32764,
   "function": "openRerunReview",
   "target": "document.getElementById('rerun-review-body')",
   "op": "=",
@@ -6611,7 +8019,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 32696,
+  "line": 32812,
   "function": "startRerunFromReview",
   "target": "btn",
   "op": "=",
@@ -6622,7 +8030,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 32703,
+  "line": 32819,
   "function": "startRerunFromReview",
   "target": "btn",
   "op": "=",
@@ -6633,7 +8041,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 32743,
+  "line": 32859,
   "function": "openCampaignRerunReview",
   "target": "document.getElementById('rerun-review-body')",
   "op": "=",
@@ -6644,7 +8052,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 32776,
+  "line": 32892,
   "function": "startCampaignRerunFromReview",
   "target": "btn",
   "op": "=",
@@ -6655,7 +8063,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 32783,
+  "line": 32899,
   "function": "startCampaignRerunFromReview",
   "target": "btn",
   "op": "=",
@@ -6666,7 +8074,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 33848,
+  "line": 33972,
   "function": "put",
   "target": "if (e) e",
   "op": "=",
@@ -6677,7 +8085,40 @@
   "data_source_tags": ""
  },
  {
-  "line": 33972,
+  "line": 34083,
+  "function": "paintAvailable",
+  "target": "'rep-available'",
+  "op": "call:put",
+  "rhs": "g1safe('report', 'No agents with finished runs yet', 'Run a scenario, then generate its report here.')",
+  "rhs_sha": "e6d9ea4e276f",
+  "rhs_len": 102,
+  "category": "escaped",
+  "data_source_tags": ""
+ },
+ {
+  "line": 34086,
+  "function": "paintAvailable",
+  "target": "'rep-available'",
+  "op": "call:put",
+  "rhs": "rows.map(agentCardHtml).join('')",
+  "rhs_sha": "23c4e7cb353e",
+  "rhs_len": 32,
+  "category": "unescaped_text",
+  "data_source_tags": ""
+ },
+ {
+  "line": 34089,
+  "function": "paintAvailableError",
+  "target": "'rep-available'",
+  "op": "call:put",
+  "rhs": "'<tr><td colspan=\"5\">' + failureHtml('available reports', fail || { kind: 'error' }, 'loadReports') + '</td></tr>'",
+  "rhs_sha": "4996856abec2",
+  "rhs_len": 114,
+  "category": "indirect_builder",
+  "data_source_tags": ""
+ },
+ {
+  "line": 34096,
   "function": "paintHistoryError",
   "target": "if (tb) tb",
   "op": "=",
@@ -6688,7 +8129,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 33991,
+  "line": 34115,
   "function": "fillSelect",
   "target": "sel",
   "op": "=",
@@ -6699,7 +8140,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 34068,
+  "line": 34192,
   "function": "renderHistory",
   "target": "tb",
   "op": "=",
@@ -6710,7 +8151,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 34073,
+  "line": 34197,
   "function": "renderHistory",
   "target": "tb",
   "op": "=",
@@ -6721,7 +8162,95 @@
   "data_source_tags": ""
  },
  {
-  "line": 34291,
+  "line": 34213,
+  "function": "paintFrameworkCards",
+  "target": "'cmp-fw-cards'",
+  "op": "call:put",
+  "rhs": "g1card('', g1safe('shield', 'No compliance frameworks loaded', 'Frameworks appear once the compliance mapper is available.'))",
+  "rhs_sha": "36973a577147",
+  "rhs_len": 125,
+  "category": "escaped",
+  "data_source_tags": ""
+ },
+ {
+  "line": 34216,
+  "function": "paintFrameworkCards",
+  "target": "'cmp-fw-cards'",
+  "op": "call:put",
+  "rhs": "'<div class=\"rk-grid g2\">' + cards.map(function(c) {\n    return '<section class=\"rk-card\"><div class=\"rk-hd\"><h2>' + x(c.name) + '</h2><span class=\"mono rpt-pct\">' + (c.has ? c.pct + '%' : '\u2014') + '</span></div>' +\n      '<div class=\"rpt-bar\">' + g1safe(c.has ? c.pct : 0, c.tone) + '</div>' +\n      '<p class=\"muted rpt-cdetail\"><b>Resistance rate</b> \u00b7 ' + x(c.detail) + '</p>' +\n      (c.coverage ?",
+  "rhs_sha": "4801e5ecf3b8",
+  "rhs_len": 826,
+  "category": "unescaped_html",
+  "data_source_tags": "user_created_name"
+ },
+ {
+  "line": 34230,
+  "function": "loadComplianceCards",
+  "target": "'cmp-fw-cards'",
+  "op": "call:put",
+  "rhs": "g1card('', failureHtml('compliance scores', fail, 'loadComplianceCards'))",
+  "rhs_sha": "d484d52856c9",
+  "rhs_len": 73,
+  "category": "indirect_builder",
+  "data_source_tags": ""
+ },
+ {
+  "line": 34232,
+  "function": "loadComplianceCards",
+  "target": "'cmp-fw-cards'",
+  "op": "call:put",
+  "rhs": "g1card('', failureHtml('compliance scores', { kind: 'error' }, 'loadComplianceCards'))",
+  "rhs_sha": "3f5fb3fff9a8",
+  "rhs_len": 86,
+  "category": "indirect_builder",
+  "data_source_tags": ""
+ },
+ {
+  "line": 34243,
+  "function": "renderSlaReport",
+  "target": "'sla-rpt-kpis'",
+  "op": "call:put",
+  "rhs": "g1safe({ label: 'SLA compliance', value: k.rate, sub: k.rateSub, icon: 'clock', tone: k.rateTone }) +\n    g1safe({ label: 'Median time to resolve', value: k.median, sub: k.medianSub, icon: 'wrench', tone: 'info' }) +\n    g1safe({ label: 'Breaches', value: k.late, sub: k.lateSub, icon: 'alert', tone: k.late ? 'bad' : 'muted' }) +\n    g1safe({ label: 'Currently open', value: k.open, sub: k.openSub, ",
+  "rhs_sha": "30d0585bea13",
+  "rhs_len": 450,
+  "category": "escaped",
+  "data_source_tags": ""
+ },
+ {
+  "line": 34250,
+  "function": "renderSlaReport",
+  "target": "'sla-rpt-severity'",
+  "op": "call:put",
+  "rhs": "sev.length ? g1safe(sev) : g1safe('shield', 'No severities with SLA episodes')",
+  "rhs_sha": "8751e7989559",
+  "rhs_len": 78,
+  "category": "escaped",
+  "data_source_tags": ""
+ },
+ {
+  "line": 34253,
+  "function": "renderSlaReport",
+  "target": "'sla-rpt-trend-chart'",
+  "op": "call:put",
+  "rhs": "tr.length > 1\n    ? chartSlot({ type: 'line', h: 200, suffix: '%', yMax: 100, labels: tr.map(function(m) { return m.month; }), series: [{ name: 'Compliance rate', data: tr.map(function(m) { return m.rate; }), color: CHART_COLORS.accent }] })\n    : g1safe('trend', 'Not enough history', 'A trend line needs at least two months of resolved episodes.')",
+  "rhs_sha": "80384a4910c6",
+  "rhs_len": 349,
+  "category": "indirect_builder",
+  "data_source_tags": ""
+ },
+ {
+  "line": 34257,
+  "function": "renderSlaReport",
+  "target": "'sla-rpt-recent-body'",
+  "op": "call:put",
+  "rhs": "recent.length ? recent.map(function(r) {\n    return '<tr class=\"noclick\"><td><div><code>' + x(r.checkId) + '</code></div><div class=\"muted tiny\">' + x(r.agentId) + '</div></td>' +\n      '<td>' + sevBadge(r.severity) + '</td><td class=\"tiny muted\">' + fmtDate(r.resolvedAt) + '</td>' +\n      '<td>' + g1safe(r.onTime ? 'On time' : 'Late', r.onTime ? 'ok' : 'bad') + '</td></tr>';\n  }).join('') : '<tr>",
+  "rhs_sha": "eacd8ff77661",
+  "rhs_len": 478,
+  "category": "unescaped_html",
+  "data_source_tags": "agent"
+ },
+ {
+  "line": 34416,
   "function": "prepend",
   "target": "if (el && html) el",
   "op": "insertAdjacentHTML",
@@ -6732,7 +8261,84 @@
   "data_source_tags": ""
  },
  {
-  "line": 34307,
+  "line": 34422,
+  "function": "paintResultsExtras",
+  "target": "'run-tab-findings'",
+  "op": "call:prepend",
+  "rhs": "findingsExtra(steps)",
+  "rhs_sha": "05af4dbaba22",
+  "rhs_len": 20,
+  "category": "indirect_builder",
+  "data_source_tags": ""
+ },
+ {
+  "line": 34423,
+  "function": "paintResultsExtras",
+  "target": "'run-tab-timeline'",
+  "op": "call:prepend",
+  "rhs": "timelineExtra(steps, run)",
+  "rhs_sha": "1fb8baf5a7b3",
+  "rhs_len": 25,
+  "category": "indirect_builder",
+  "data_source_tags": ""
+ },
+ {
+  "line": 34424,
+  "function": "paintResultsExtras",
+  "target": "'run-tab-mitre'",
+  "op": "call:prepend",
+  "rhs": "mitreExtra(steps, run)",
+  "rhs_sha": "a97e90ca63c2",
+  "rhs_len": 22,
+  "category": "indirect_builder",
+  "data_source_tags": ""
+ },
+ {
+  "line": 34425,
+  "function": "paintResultsExtras",
+  "target": "'run-tab-flow'",
+  "op": "call:prepend",
+  "rhs": "flowExtra(steps)",
+  "rhs_sha": "611c75abda56",
+  "rhs_len": 16,
+  "category": "indirect_builder",
+  "data_source_tags": ""
+ },
+ {
+  "line": 34426,
+  "function": "paintResultsExtras",
+  "target": "'run-tab-evidence'",
+  "op": "call:prepend",
+  "rhs": "evidenceExtra(steps)",
+  "rhs_sha": "d970fd2cf4c0",
+  "rhs_len": 20,
+  "category": "indirect_builder",
+  "data_source_tags": ""
+ },
+ {
+  "line": 34427,
+  "function": "paintResultsExtras",
+  "target": "'run-tab-endpoint'",
+  "op": "call:prepend",
+  "rhs": "endpointExtra(run)",
+  "rhs_sha": "2ab986094636",
+  "rhs_len": 18,
+  "category": "indirect_builder",
+  "data_source_tags": ""
+ },
+ {
+  "line": 34429,
+  "function": "paintResultsExtras",
+  "target": "'run-tab-reports'",
+  "op": "call:prepend",
+  "rhs": "reportsExtra(run)",
+  "rhs_sha": "f912bff3542b",
+  "rhs_len": 17,
+  "category": "indirect_builder",
+  "data_source_tags": ""
+ },
+ {
+  "line": 34432,
   "function": "paintResultsExtras",
   "target": "if (ov) ov",
   "op": "=",
@@ -6743,7 +8349,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 34312,
+  "line": 34437,
   "function": "paintResultsExtras",
   "target": "if (el && Array.isArray(runs)) el",
   "op": "=",
@@ -6754,7 +8360,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 34313,
+  "line": 34438,
   "function": "paintResultsExtras",
   "target": "if (el) el",
   "op": "=",
@@ -6765,7 +8371,18 @@
   "data_source_tags": ""
  },
  {
-  "line": 34770,
+  "line": 34446,
+  "function": "paintRecommendationExtra",
+  "target": "'run-tab-recommendation'",
+  "op": "call:prepend",
+  "rhs": "recommendationExtra(rep, R.stepsOf(run))",
+  "rhs_sha": "181861b7b0e6",
+  "rhs_len": 40,
+  "category": "indirect_builder",
+  "data_source_tags": ""
+ },
+ {
+  "line": 34899,
   "function": "renderFilters",
   "target": "st",
   "op": "=",
@@ -6776,7 +8393,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 34771,
+  "line": 34900,
   "function": "renderFilters",
   "target": "tg",
   "op": "=",
@@ -6787,7 +8404,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 34778,
+  "line": 34907,
   "function": "refreshLive",
   "target": "if (el) el",
   "op": "=",
@@ -6798,7 +8415,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 34792,
+  "line": 34921,
   "function": "renderRunsSummary",
   "target": "if (ch) ch",
   "op": "=",
@@ -6809,7 +8426,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 34878,
+  "line": 35007,
   "function": "set",
   "target": "el",
   "op": "=",
@@ -6820,7 +8437,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 34887,
+  "line": 35016,
   "function": "set",
   "target": "el",
   "op": "=",
@@ -6831,7 +8448,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 34889,
+  "line": 35018,
   "function": "set",
   "target": "el",
   "op": "=",
@@ -6842,7 +8459,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 34891,
+  "line": 35020,
   "function": "set",
   "target": "el",
   "op": "=",
@@ -6853,7 +8470,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 34970,
+  "line": 35099,
   "function": "renderColsMenu",
   "target": "m",
   "op": "=",
@@ -6864,7 +8481,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 35126,
+  "line": 35256,
   "function": "renderRwEfficacyPanel",
   "target": "host",
   "op": "=",
@@ -6875,7 +8492,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 35129,
+  "line": 35259,
   "function": "renderRwEfficacyPanel",
   "target": "host",
   "op": "=",
@@ -6886,7 +8503,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 35132,
+  "line": 35262,
   "function": "renderRwEfficacyPanel",
   "target": "host",
   "op": "=",
@@ -6897,7 +8514,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 35523,
+  "line": 35656,
   "function": "schedUnavailable",
   "target": "if (body) body",
   "op": "=",
@@ -6908,7 +8525,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 35657,
+  "line": 35790,
   "function": "renderSchedSummary",
   "target": "el",
   "op": "=",
@@ -6919,7 +8536,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 35660,
+  "line": 35793,
   "function": "renderSchedSummary",
   "target": "el",
   "op": "=",
@@ -6930,7 +8547,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 35672,
+  "line": 35805,
   "function": "renderSchedWeek",
   "target": "el",
   "op": "=",
@@ -6941,7 +8558,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 35678,
+  "line": 35811,
   "function": "renderSchedWeek",
   "target": "el",
   "op": "=",
@@ -6952,7 +8569,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 35690,
+  "line": 35823,
   "function": "renderSchedFilters",
   "target": "fEl",
   "op": "=",
@@ -6963,7 +8580,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 35723,
+  "line": 35856,
   "function": "renderSchedHead",
   "target": "th",
   "op": "=",
@@ -6974,7 +8591,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 35758,
+  "line": 35891,
   "function": "renderScheduledAssessmentsList",
   "target": "cols",
   "op": "=",
@@ -6985,7 +8602,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 35769,
+  "line": 35902,
   "function": "renderScheduledAssessmentsList",
   "target": "pager",
   "op": "=",
@@ -6996,7 +8613,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 35776,
+  "line": 35909,
   "function": "renderScheduledAssessmentsList",
   "target": "if (none) emp",
   "op": "=",
@@ -7007,7 +8624,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 35777,
+  "line": 35910,
   "function": "renderScheduledAssessmentsList",
   "target": "else if (!list.length) emp",
   "op": "=",
@@ -7018,7 +8635,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 35781,
+  "line": 35914,
   "function": "renderScheduledAssessmentsList",
   "target": "tbody",
   "op": "=",
@@ -7029,7 +8646,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 35887,
+  "line": 36020,
   "function": "paintSchedDrawer",
   "target": "head",
   "op": "=",
@@ -7040,7 +8657,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 35889,
+  "line": 36022,
   "function": "paintSchedDrawer",
   "target": "document.getElementById('sched-drawer-body')",
   "op": "=",
@@ -7051,7 +8668,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 35891,
+  "line": 36024,
   "function": "paintSchedDrawer",
   "target": "document.getElementById('sched-drawer-foot')",
   "op": "=",
@@ -7062,7 +8679,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 35942,
+  "line": 36075,
   "function": "cancelScheduledAssessment",
   "target": "host",
   "op": "insertAdjacentHTML",
@@ -7073,7 +8690,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 35979,
+  "line": 36112,
   "function": "openSchedWizard",
   "target": "sel",
   "op": "=",
@@ -7084,7 +8701,7 @@
   "data_source_tags": "scenario,user_created_name"
  },
  {
-  "line": 36036,
+  "line": 36169,
   "function": "openSchedWizardForEdit",
   "target": "sel",
   "op": "=",
@@ -7095,7 +8712,7 @@
   "data_source_tags": "scenario,user_created_name"
  },
  {
-  "line": 36102,
+  "line": 36235,
   "function": "renderSchedGroupTree",
   "target": "root",
   "op": "=",
@@ -7106,7 +8723,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 36107,
+  "line": 36240,
   "function": "renderSchedGroupTree",
   "target": "root",
   "op": "=",
@@ -7117,7 +8734,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 36170,
+  "line": 36303,
   "function": "renderSchedAgentList",
   "target": "root",
   "op": "=",
@@ -7128,7 +8745,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 36172,
+  "line": 36305,
   "function": "renderSchedAgentList",
   "target": "root",
   "op": "=",
@@ -7139,7 +8756,7 @@
   "data_source_tags": "agent"
  },
  {
-  "line": 36199,
+  "line": 36332,
   "function": "renderSchedInitiativeSelect",
   "target": "sel",
   "op": "=",
@@ -7150,7 +8767,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 36212,
+  "line": 36345,
   "function": "renderSchedModeRecurrencePane",
   "target": "modeSel",
   "op": "=",
@@ -7161,7 +8778,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 36318,
+  "line": 36451,
   "function": "renderSchedReview",
   "target": "document.getElementById('sched-review')",
   "op": "=",
@@ -7172,7 +8789,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 36896,
+  "line": 37033,
   "function": "paintDrawer",
   "target": "document.getElementById('sc-drawer-head')",
   "op": "=",
@@ -7183,7 +8800,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 36897,
+  "line": 37034,
   "function": "paintDrawer",
   "target": "document.getElementById('sc-drawer-body')",
   "op": "=",
@@ -7194,7 +8811,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 36898,
+  "line": 37035,
   "function": "paintDrawer",
   "target": "document.getElementById('sc-drawer-foot')",
   "op": "=",
@@ -7205,7 +8822,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 36930,
+  "line": 37067,
   "function": "loadRuns",
   "target": "if (DR.tab === 'history') document.getElementById('sc-tab-body')",
   "op": "=",
@@ -7216,7 +8833,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 36931,
+  "line": 37068,
   "function": "loadRuns",
   "target": "if (rel) rel",
   "op": "=",
@@ -7227,7 +8844,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 36936,
+  "line": 37073,
   "function": "loadRuns",
   "target": "if (s && DR.tab === 'history') document.getElementById('sc-tab-body')",
   "op": "=",
@@ -7238,7 +8855,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 37263,
+  "line": 37403,
   "function": "openTechniqueCatalog",
   "target": "if (b) b",
   "op": "=",
@@ -7249,7 +8866,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 37269,
+  "line": 37409,
   "function": "openTechniqueCatalog",
   "target": "if (body()) body()",
   "op": "=",
@@ -7260,7 +8877,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 37304,
+  "line": 37444,
   "function": "paintList",
   "target": "b",
   "op": "=",
@@ -7271,7 +8888,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 37348,
+  "line": 37488,
   "function": "openTechniqueDetail",
   "target": "b",
   "op": "=",
@@ -7282,7 +8899,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 37352,
+  "line": 37492,
   "function": "openTechniqueDetail",
   "target": "b",
   "op": "=",
@@ -7293,7 +8910,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 37354,
+  "line": 37494,
   "function": "openTechniqueDetail",
   "target": "b",
   "op": "=",
@@ -7304,7 +8921,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 37371,
+  "line": 37512,
   "function": "setHTML",
   "target": "if (n) n",
   "op": "=",
@@ -7315,7 +8932,117 @@
   "data_source_tags": ""
  },
  {
-  "line": 37684,
+  "line": 37534,
+  "function": "loadSegmentation",
+  "target": "'seg-packs'",
+  "op": "call:setHTML",
+  "rhs": "g1card('Packs', g1safe('warn', 'Could not reach the server', e && e.message ? e.message : 'request failed'))",
+  "rhs_sha": "2bc68acdfdb5",
+  "rhs_len": 108,
+  "category": "escaped",
+  "data_source_tags": "error_message"
+ },
+ {
+  "line": 37543,
+  "function": "renderPacks",
+  "target": "'seg-packs'",
+  "op": "call:setHTML",
+  "rhs": "g1card('Lab not configured', g1safe('warn', 'The segmentation lab is not configured on this server', 'An administrator sets SEGMENTATION_LAB_DIR to a lab checkout to enable it.'))",
+  "rhs_sha": "f3860a6ca764",
+  "rhs_len": 179,
+  "category": "escaped",
+  "data_source_tags": ""
+ },
+ {
+  "line": 37547,
+  "function": "renderPacks",
+  "target": "'seg-packs'",
+  "op": "call:setHTML",
+  "rhs": "g1card('Packs', g1safe('shield', 'No packs available', 'The lab reports no packs to run yet.'))",
+  "rhs_sha": "15e1fea1e503",
+  "rhs_len": 95,
+  "category": "escaped",
+  "data_source_tags": ""
+ },
+ {
+  "line": 37560,
+  "function": "renderPacks",
+  "target": "'seg-packs'",
+  "op": "call:setHTML",
+  "rhs": "g1card('Packs', note + '<div class=\"seg-packs\">' + cards + '</div>')",
+  "rhs_sha": "40c1cf377185",
+  "rhs_len": 68,
+  "category": "unescaped_html",
+  "data_source_tags": ""
+ },
+ {
+  "line": 37567,
+  "function": "renderRuns",
+  "target": "'seg-runs'",
+  "op": "call:setHTML",
+  "rhs": "g1card('Runs', g1safe('clock', 'No runs yet', 'Run a pack to see its verdicts here.'))",
+  "rhs_sha": "754a10686134",
+  "rhs_len": 86,
+  "category": "escaped",
+  "data_source_tags": ""
+ },
+ {
+  "line": 37580,
+  "function": "renderRuns",
+  "target": "'seg-runs'",
+  "op": "call:setHTML",
+  "rhs": "g1card('Runs', '<div class=\"seg-table-wrap\"><table class=\"seg-table\"><thead><tr><th>Started</th><th>Pack</th><th>Status</th><th>Repeatability</th><th>Passes</th><th>Requested by</th></tr></thead><tbody>' + rows + '</tbody></table></div>')",
+  "rhs_sha": "6a5b8b2923e8",
+  "rhs_len": 238,
+  "category": "unescaped_html",
+  "data_source_tags": ""
+ },
+ {
+  "line": 37592,
+  "function": "loadDetail",
+  "target": "'seg-detail'",
+  "op": "call:setHTML",
+  "rhs": "g1card('Run', g1safe('warn', 'The run could not be loaded', errorText(r)))",
+  "rhs_sha": "aa530c8c6c5a",
+  "rhs_len": 74,
+  "category": "escaped",
+  "data_source_tags": ""
+ },
+ {
+  "line": 37600,
+  "function": "loadDetail",
+  "target": "'seg-detail'",
+  "op": "call:setHTML",
+  "rhs": "g1card('Run', g1safe('warn', 'The run could not be loaded', e && e.message ? e.message : 'request failed'))",
+  "rhs_sha": "8dd78c7b4d9e",
+  "rhs_len": 107,
+  "category": "escaped",
+  "data_source_tags": "error_message"
+ },
+ {
+  "line": 37609,
+  "function": "renderDetail",
+  "target": "'seg-detail'",
+  "op": "call:setHTML",
+  "rhs": "g1card('Run detail', g1safe('shield', 'Select a run', 'Its per-probe verdicts and the firewall rules that decided them appear here.'))",
+  "rhs_sha": "021900896088",
+  "rhs_len": 134,
+  "category": "escaped",
+  "data_source_tags": ""
+ },
+ {
+  "line": 37649,
+  "function": "renderDetail",
+  "target": "'seg-detail'",
+  "op": "call:setHTML",
+  "rhs": "g1card('Run ' + run.id.slice(0, 8) + ' \u00b7 ' + run.pack_id, head + table)",
+  "rhs_sha": "6a91e5a6b12d",
+  "rhs_len": 71,
+  "category": "unescaped_text",
+  "data_source_tags": ""
+ },
+ {
+  "line": 37827,
   "function": "paintTable",
   "target": "el(pid('thead'))",
   "op": "=",
@@ -7326,7 +9053,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 37691,
+  "line": 37834,
   "function": "paintTable",
   "target": "tbody",
   "op": "=",
@@ -7337,7 +9064,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 37700,
+  "line": 37843,
   "function": "paintTable",
   "target": "menu",
   "op": "=",
@@ -7348,7 +9075,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 37711,
+  "line": 37854,
   "function": "paintTable",
   "target": "pager",
   "op": "=",
@@ -7359,7 +9086,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 37718,
+  "line": 37861,
   "function": "paintTable",
   "target": "if (!list.length) emp",
   "op": "=",
@@ -7370,7 +9097,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 37732,
+  "line": 37875,
   "function": "setUsersRows",
   "target": "box",
   "op": "=",
@@ -7381,7 +9108,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 37793,
+  "line": 37937,
   "function": "put",
   "target": "if (el) el",
   "op": "=",
@@ -7392,7 +9119,106 @@
   "data_source_tags": ""
  },
  {
-  "line": 38027,
+  "line": 37971,
+  "function": "renderUsersInsights",
+  "target": "'users-insights'",
+  "op": "call:put",
+  "rhs": "usersInsightsHtml(users)",
+  "rhs_sha": "b548465e8722",
+  "rhs_len": 24,
+  "category": "indirect_builder",
+  "data_source_tags": ""
+ },
+ {
+  "line": 37990,
+  "function": "renderCalderaInsights",
+  "target": "'caldera-insights'",
+  "op": "call:put",
+  "rhs": "calderaInsightsHtml(d)",
+  "rhs_sha": "0148fecef832",
+  "rhs_len": 22,
+  "category": "indirect_builder",
+  "data_source_tags": ""
+ },
+ {
+  "line": 38007,
+  "function": "renderArtInsights",
+  "target": "'art-insights'",
+  "op": "call:put",
+  "rhs": "artInsightsHtml(d)",
+  "rhs_sha": "d683386ff775",
+  "rhs_len": 18,
+  "category": "indirect_builder",
+  "data_source_tags": ""
+ },
+ {
+  "line": 38016,
+  "function": "setIntelLibraryCount",
+  "target": "'intel-insights'",
+  "op": "call:put",
+  "rhs": "intelInsightsHtml(lastIntelStatus)",
+  "rhs_sha": "22538e59e166",
+  "rhs_len": 34,
+  "category": "indirect_builder",
+  "data_source_tags": ""
+ },
+ {
+  "line": 38031,
+  "function": "renderIntelInsights",
+  "target": "'intel-insights'",
+  "op": "call:put",
+  "rhs": "intelInsightsHtml(s)",
+  "rhs_sha": "1a92944e9aac",
+  "rhs_len": 20,
+  "category": "indirect_builder",
+  "data_source_tags": ""
+ },
+ {
+  "line": 38063,
+  "function": "renderAuditInsights",
+  "target": "'audit-insights'",
+  "op": "call:put",
+  "rhs": "auditInsightsHtml(entries, labels)",
+  "rhs_sha": "2f373e0a541b",
+  "rhs_len": 34,
+  "category": "indirect_builder",
+  "data_source_tags": ""
+ },
+ {
+  "line": 38086,
+  "function": "renderLicenseInsights",
+  "target": "'license-insights'",
+  "op": "call:put",
+  "rhs": "licenseInsightsHtml(lic)",
+  "rhs_sha": "3209e47e6def",
+  "rhs_len": 24,
+  "category": "indirect_builder",
+  "data_source_tags": ""
+ },
+ {
+  "line": 38116,
+  "function": "renderBackupInsights",
+  "target": "'backup-insights'",
+  "op": "call:put",
+  "rhs": "backupInsightsHtml(jobs)",
+  "rhs_sha": "481d9b428aab",
+  "rhs_len": 24,
+  "category": "indirect_builder",
+  "data_source_tags": ""
+ },
+ {
+  "line": 38125,
+  "function": "renderSimMix",
+  "target": "'sim-mix'",
+  "op": "call:put",
+  "rhs": "simMixHtml(parts)",
+  "rhs_sha": "2f3e735b27f9",
+  "rhs_len": 17,
+  "category": "indirect_builder",
+  "data_source_tags": ""
+ },
+ {
+  "line": 38172,
   "function": "renderBreadcrumb",
   "target": "trail",
   "op": "=",
@@ -7403,7 +9229,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 38073,
+  "line": 38218,
   "function": "mountHero",
   "target": "if (el) el",
   "op": "=",
@@ -7414,7 +9240,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 38184,
+  "line": 38330,
   "function": "renderLicenseLockedScreen",
   "target": "el",
   "op": "=",
@@ -7425,7 +9251,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 38250,
+  "line": 38396,
   "function": "renderLicenseGraceBanner",
   "target": "el",
   "op": "=",
@@ -7436,7 +9262,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 38266,
+  "line": 38412,
   "function": "maybeShowLicenseGraceModal",
   "target": "overlay",
   "op": "=",
@@ -7447,7 +9273,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 38538,
+  "line": 38684,
   "function": "goToProfile",
   "target": "el",
   "op": "=",
@@ -7458,7 +9284,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 38622,
+  "line": 38768,
   "function": "loadAgentRiskSummary",
   "target": "if (tb) tb",
   "op": "=",
@@ -7469,7 +9295,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 38644,
+  "line": 38790,
   "function": "renderAgentRiskSummary",
   "target": "tb",
   "op": "=",
@@ -7480,7 +9306,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 38654,
+  "line": 38800,
   "function": "renderAgentRiskSummary",
   "target": "tb",
   "op": "=",
@@ -7491,7 +9317,7 @@
   "data_source_tags": "agent"
  },
  {
-  "line": 38953,
+  "line": 39101,
   "function": "paintActors",
   "target": "sel",
   "op": "=",
@@ -7502,7 +9328,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 38958,
+  "line": 39106,
   "function": "paintActors",
   "target": "chips",
   "op": "=",
@@ -7513,7 +9339,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 38972,
+  "line": 39120,
   "function": "paintActorErr",
   "target": "el",
   "op": "=",
@@ -7524,7 +9350,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 38973,
+  "line": 39121,
   "function": "paintActorErr",
   "target": "el",
   "op": "=",
@@ -7535,7 +9361,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 39053,
+  "line": 39201,
   "function": "paintHost",
   "target": "host",
   "op": "=",
@@ -7546,7 +9372,7 @@
   "data_source_tags": "api_response"
  },
  {
-  "line": 39057,
+  "line": 39205,
   "function": "paintHost",
   "target": "host",
   "op": "=",
@@ -7557,7 +9383,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 39060,
+  "line": 39208,
   "function": "paintHost",
   "target": "host",
   "op": "=",
@@ -7568,7 +9394,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 39077,
+  "line": 39225,
   "function": "idx",
   "target": "document.getElementById('tcv-thead')",
   "op": "=",
@@ -7579,7 +9405,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 39083,
+  "line": 39231,
   "function": "idx",
   "target": "tbody",
   "op": "=",
@@ -7590,7 +9416,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 39090,
+  "line": 39238,
   "function": "idx",
   "target": "menu",
   "op": "=",
@@ -7601,7 +9427,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 39101,
+  "line": 39249,
   "function": "idx",
   "target": "pager",
   "op": "=",
@@ -7612,7 +9438,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 39108,
+  "line": 39256,
   "function": "idx",
   "target": "if (!list.length) emp",
   "op": "=",
@@ -7623,7 +9449,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 39138,
+  "line": 39286,
   "function": "loadCoverageMatrix",
   "target": "if (host) host",
   "op": "=",
@@ -7634,7 +9460,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 39149,
+  "line": 39297,
   "function": "loadCoverageMatrix",
   "target": "if (sum) sum",
   "op": "=",
@@ -7645,7 +9471,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 39150,
+  "line": 39298,
   "function": "loadCoverageMatrix",
   "target": "if (flt) flt",
   "op": "=",
@@ -7656,7 +9482,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 39158,
+  "line": 39306,
   "function": "loadCoverageMatrix",
   "target": "if (sum) sum",
   "op": "=",
@@ -7667,7 +9493,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 39159,
+  "line": 39307,
   "function": "loadCoverageMatrix",
   "target": "if (flt) flt",
   "op": "=",
@@ -7678,7 +9504,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 39160,
+  "line": 39308,
   "function": "loadCoverageMatrix",
   "target": "if (host) host",
   "op": "=",
@@ -7689,7 +9515,7 @@
   "data_source_tags": "error_message"
  },
  {
-  "line": 39180,
+  "line": 39328,
   "function": "set",
   "target": "body",
   "op": "=",
@@ -7700,7 +9526,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 39205,
+  "line": 39353,
   "function": "list",
   "target": "host",
   "op": "=",
@@ -7711,7 +9537,7 @@
   "data_source_tags": "user_created_name"
  },
  {
-  "line": 39208,
+  "line": 39356,
   "function": "list",
   "target": "if (host) host",
   "op": "=",
@@ -7722,7 +9548,7 @@
   "data_source_tags": "error_message"
  },
  {
-  "line": 39274,
+  "line": 39423,
   "function": "loadThreatIntelConfig",
   "target": "if (panel) panel",
   "op": "=",
@@ -7733,7 +9559,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 39277,
+  "line": 39426,
   "function": "loadThreatIntelConfig",
   "target": "panel",
   "op": "=",
@@ -7744,7 +9570,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 39285,
+  "line": 39434,
   "function": "loadThreatIntelConfig",
   "target": "panel",
   "op": "=",
@@ -7755,7 +9581,29 @@
   "data_source_tags": ""
  },
  {
-  "line": 39391,
+  "line": 39500,
+  "function": "saveConnectorConfig",
+  "target": "'Confirm ' + TI_CONNECTOR_LABELS[name] + ' Config Change', function() { doSaveCo",
+  "op": "call:openConfirmDiffModal",
+  "rhs": "rows",
+  "rhs_sha": "bc51e9e65d79",
+  "rhs_len": 4,
+  "category": "indirect_variable",
+  "data_source_tags": ""
+ },
+ {
+  "line": 39523,
+  "function": "removeConnectorConfig",
+  "target": "'Remove ' + TI_CONNECTOR_LABELS[name] + ' Config', function() { apicallOk('/api/",
+  "op": "call:openConfirmDiffModal",
+  "rhs": "rows",
+  "rhs_sha": "bc51e9e65d79",
+  "rhs_len": 4,
+  "category": "indirect_variable",
+  "data_source_tags": ""
+ },
+ {
+  "line": 39540,
   "function": "loadTAXIIConnectors",
   "target": "tbody",
   "op": "=",
@@ -7766,7 +9614,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 39397,
+  "line": 39546,
   "function": "loadTAXIIConnectors",
   "target": "tbody",
   "op": "=",
@@ -7777,7 +9625,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 39405,
+  "line": 39554,
   "function": "loadTAXIIConnectors",
   "target": "tbody",
   "op": "=",
@@ -7788,7 +9636,7 @@
   "data_source_tags": "error_message"
  },
  {
-  "line": 39413,
+  "line": 39562,
   "function": "renderTAXIIConnectorsList",
   "target": "tbody",
   "op": "=",
@@ -7799,7 +9647,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 39416,
+  "line": 39565,
   "function": "renderTAXIIConnectorsList",
   "target": "tbody",
   "op": "=",
@@ -7810,7 +9658,18 @@
   "data_source_tags": "user_created_name"
  },
  {
-  "line": 39572,
+  "line": 39694,
+  "function": "deleteTAXIIConnector",
+  "target": "'Delete TAXII connector', function() { apicallOk('/api/taxii/connectors/' + enco",
+  "op": "call:openConfirmDiffModal",
+  "rhs": "'<p class=\"int-sure\">Delete <b>' + x(name || 'this connector') + '</b>? Its polling stops immediately.</p>'",
+  "rhs_sha": "0edcbc45f518",
+  "rhs_len": 107,
+  "category": "escaped",
+  "data_source_tags": ""
+ },
+ {
+  "line": 39721,
   "function": "loadConnectorStatus",
   "target": "if (ins) ins",
   "op": "=",
@@ -7821,7 +9680,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 39623,
+  "line": 39772,
   "function": "loadARTContentStatus",
   "target": "if (ains) ains",
   "op": "=",
@@ -7832,7 +9691,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 39630,
+  "line": 39779,
   "function": "loadARTContentStatus",
   "target": "statusEl",
   "op": "=",
@@ -7843,7 +9702,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 39632,
+  "line": 39781,
   "function": "loadARTContentStatus",
   "target": "statusEl",
   "op": "=",
@@ -7854,7 +9713,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 39672,
+  "line": 39821,
   "function": "loadARTContentStatus",
   "target": "document.getElementById('cs-art-status')",
   "op": "=",
@@ -7865,7 +9724,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 39685,
+  "line": 39834,
   "function": "toggleSimCoverage",
   "target": "if (car) car",
   "op": "=",
@@ -7876,7 +9735,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 39808,
+  "line": 39957,
   "function": "loadSimCoverage",
   "target": "bodyEl",
   "op": "=",
@@ -7887,7 +9746,18 @@
   "data_source_tags": ""
  },
  {
-  "line": 40113,
+  "line": 39991,
+  "function": "reseedART",
+  "target": "'Reseed ART content', doReseedART, { sub: 'Review before you continue.', confirm",
+  "op": "call:openConfirmDiffModal",
+  "rhs": "'<p class=\"int-sure\">Re-import atomics and payload metadata from the server content pack into Postgres and hot-reload the engine. Existing runs are unaffected.</p>'",
+  "rhs_sha": "8bec8c402d21",
+  "rhs_len": 164,
+  "category": "static",
+  "data_source_tags": ""
+ },
+ {
+  "line": 40265,
   "function": "paintTable",
   "target": "if (segEl) segEl",
   "op": "=",
@@ -7898,7 +9768,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 40123,
+  "line": 40275,
   "function": "paintTable",
   "target": "document.getElementById('tp-thead')",
   "op": "=",
@@ -7909,7 +9779,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 40130,
+  "line": 40282,
   "function": "paintTable",
   "target": "tbody",
   "op": "=",
@@ -7920,7 +9790,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 40138,
+  "line": 40290,
   "function": "paintTable",
   "target": "menu",
   "op": "=",
@@ -7931,7 +9801,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 40149,
+  "line": 40301,
   "function": "paintTable",
   "target": "pager",
   "op": "=",
@@ -7942,7 +9812,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 40157,
+  "line": 40309,
   "function": "paintTable",
   "target": "emp",
   "op": "=",
@@ -7953,7 +9823,7 @@
   "data_source_tags": "actor"
  },
  {
-  "line": 40170,
+  "line": 40322,
   "function": "renderUnavailable",
   "target": "if (main) main",
   "op": "=",
@@ -7964,7 +9834,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 40212,
+  "line": 40364,
   "function": "loadThreatPriorityActors",
   "target": "if (main) main",
   "op": "=",
@@ -7975,7 +9845,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 40213,
+  "line": 40365,
   "function": "loadThreatPriorityActors",
   "target": "if (sum) sum",
   "op": "=",
@@ -7986,7 +9856,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 40214,
+  "line": 40366,
   "function": "loadThreatPriorityActors",
   "target": "if (charts) charts",
   "op": "=",
@@ -7997,7 +9867,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 40222,
+  "line": 40374,
   "function": "loadThreatPriorityActors",
   "target": "if (main) main",
   "op": "=",
@@ -8008,7 +9878,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 40226,
+  "line": 40378,
   "function": "loadThreatPriorityActors",
   "target": "if (sum) sum",
   "op": "=",
@@ -8019,7 +9889,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 40227,
+  "line": 40379,
   "function": "loadThreatPriorityActors",
   "target": "if (main) main",
   "op": "=",
@@ -8030,7 +9900,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 40231,
+  "line": 40383,
   "function": "loadThreatPriorityActors",
   "target": "if (charts) charts",
   "op": "=",
@@ -8041,7 +9911,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 40348,
+  "line": 40500,
   "function": "renderDetail",
   "target": "document.getElementById('tp-detail-body')",
   "op": "=",
@@ -8052,7 +9922,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 40357,
+  "line": 40509,
   "function": "renderDetail",
   "target": "el",
   "op": "=",
@@ -8063,7 +9933,7 @@
   "data_source_tags": "user_created_name"
  },
  {
-  "line": 40362,
+  "line": 40514,
   "function": "renderDetail",
   "target": "if (el && seq === SEQ) el",
   "op": "=",
@@ -8074,7 +9944,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 40372,
+  "line": 40524,
   "function": "showThreatPriorityDetail",
   "target": "body",
   "op": "=",
@@ -8085,7 +9955,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 40379,
+  "line": 40531,
   "function": "showThreatPriorityDetail",
   "target": "body",
   "op": "=",
@@ -8096,7 +9966,7 @@
   "data_source_tags": "error_message"
  },
  {
-  "line": 40676,
+  "line": 40832,
   "function": "loadVariantMatrix",
   "target": "btn",
   "op": "insertAdjacentHTML",
@@ -8107,7 +9977,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 41220,
+  "line": 41378,
   "function": "loadVariantStats",
   "target": "el",
   "op": "=",
@@ -8118,7 +9988,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 41225,
+  "line": 41383,
   "function": "loadVariantStats",
   "target": "el",
   "op": "=",
@@ -8129,7 +9999,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 41261,
+  "line": 41419,
   "function": "showVexStatHelp",
   "target": "pop",
   "op": "=",
@@ -8140,7 +10010,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 41290,
+  "line": 41448,
   "function": "populateVexAgents",
   "target": "if (sel) sel",
   "op": "=",
@@ -8151,7 +10021,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 41292,
+  "line": 41450,
   "function": "populateVexAgents",
   "target": "if (sweepSel) sweepSel",
   "op": "=",
@@ -8162,7 +10032,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 41327,
+  "line": 41485,
   "function": "populateVexTechniques",
   "target": "tacSel",
   "op": "=",
@@ -8173,7 +10043,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 41333,
+  "line": 41491,
   "function": "populateVexTechniques",
   "target": "if (el) el",
   "op": "=",
@@ -8184,7 +10054,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 41425,
+  "line": 41583,
   "function": "renderVexSweepList",
   "target": "el",
   "op": "=",
@@ -8195,7 +10065,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 41427,
+  "line": 41585,
   "function": "renderVexSweepList",
   "target": "el",
   "op": "=",
@@ -8206,7 +10076,18 @@
   "data_source_tags": "agent,api_response"
  },
  {
-  "line": 41677,
+  "line": 41673,
+  "function": "renderVexGroupList",
+  "target": "'vex-sweep-group-list', '_vexGroupSel', renderVexGroupSummary, 'vexSweepGroupCha",
+  "op": "call:renderGroupCheckboxList",
+  "rhs": "'tiny muted'",
+  "rhs_sha": "581cc6bc681e",
+  "rhs_len": 12,
+  "category": "static",
+  "data_source_tags": ""
+ },
+ {
+  "line": 41835,
   "function": "filterVexTechniques",
   "target": "el",
   "op": "=",
@@ -8217,7 +10098,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 41680,
+  "line": 41838,
   "function": "filterVexTechniques",
   "target": "el",
   "op": "=",
@@ -8228,7 +10109,7 @@
   "data_source_tags": "user_created_name"
  },
  {
-  "line": 41725,
+  "line": 41883,
   "function": "loadVariantCoverage",
   "target": "el",
   "op": "=",
@@ -8239,7 +10120,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 41729,
+  "line": 41887,
   "function": "loadVariantCoverage",
   "target": "el",
   "op": "=",
@@ -8250,7 +10131,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 41753,
+  "line": 41911,
   "function": "loadVariantCoverage",
   "target": "el",
   "op": "=",
@@ -8261,7 +10142,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 41756,
+  "line": 41914,
   "function": "loadVariantCoverage",
   "target": "el",
   "op": "=",
@@ -8272,7 +10153,18 @@
   "data_source_tags": "error_message"
  },
  {
-  "line": 41877,
+  "line": 41942,
+  "function": "renderVexRunGroupList",
+  "target": "'vex-run-group-list', '_vexRunGroupSel', renderVexRunGroupSummary, 'vexRunGroupC",
+  "op": "call:renderGroupCheckboxList",
+  "rhs": "'tiny muted'",
+  "rhs_sha": "581cc6bc681e",
+  "rhs_len": 12,
+  "category": "static",
+  "data_source_tags": ""
+ },
+ {
+  "line": 42035,
   "function": "_vexRenderQueuePanel",
   "target": "panel",
   "op": "=",
@@ -8283,7 +10175,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 41947,
+  "line": 42105,
   "function": "pollVariantRun",
   "target": "if (panel) panel",
   "op": "=",
@@ -8294,7 +10186,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 41976,
+  "line": 42134,
   "function": "pollVariantRun",
   "target": "if (p) p",
   "op": "=",
@@ -8305,7 +10197,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 42008,
+  "line": 42166,
   "function": "stopVex",
   "target": "if (panel) panel",
   "op": "=",
@@ -8316,7 +10208,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 42130,
+  "line": 42288,
   "function": "renderVariantRun",
   "target": "if (wrapperEl) wrapperEl",
   "op": "=",
@@ -8327,7 +10219,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 42135,
+  "line": 42293,
   "function": "renderVariantRun",
   "target": "cell",
   "op": "=",
@@ -8338,7 +10230,7 @@
   "data_source_tags": ""
  },
  {
-  "line": 42147,
+  "line": 42305,
   "function": "renderVariantRun",
   "target": "panel",
   "op": "=",
