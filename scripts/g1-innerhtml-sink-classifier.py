@@ -48,6 +48,7 @@ Output: security/g1/G1_INNERHTML_SINK_INVENTORY.csv (+ .json), and a category
 count summary printed to stdout.
 """
 import csv
+import hashlib
 import json
 import re
 from collections import Counter
@@ -893,6 +894,9 @@ def find_sinks():
             "target": lhs,
             "op": op,
             "rhs": rhs[:400],
+            # Identity of the WHOLE expression (whitespace collapsed, as g1-merge-classification.normalize does).
+            # "rhs" above is a display prefix and must not be what a sink is identified by.
+            "rhs_sha": hashlib.sha256(re.sub(r"\s+", " ", rhs).strip().encode("utf-8")).hexdigest()[:12],
             "rhs_len": len(rhs),
             "category": category,
             "data_source_tags": tags,
@@ -906,7 +910,7 @@ def main():
     records = find_sinks()
 
     with OUT_CSV.open("w", newline="", encoding="utf-8") as f:
-        w = csv.DictWriter(f, fieldnames=["line", "function", "target", "op", "category", "data_source_tags", "rhs_len", "rhs"])
+        w = csv.DictWriter(f, fieldnames=["line", "function", "target", "op", "category", "data_source_tags", "rhs_len", "rhs", "rhs_sha"])
         w.writeheader()
         for r in records:
             w.writerow(r)

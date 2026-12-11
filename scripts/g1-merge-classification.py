@@ -93,8 +93,9 @@ def normalize(rhs):
     return re.sub(r"\s+", " ", rhs).strip()
 
 
-def sink_id_for(function, target, op, rhs):
-    h = hashlib.sha256(normalize(rhs).encode("utf-8")).hexdigest()[:12]
+def sink_id_for(function, target, op, rhs, full_sha=None):
+    """full_sha is the classifier's hash of the whole expression; rhs alone may be only its stored prefix."""
+    h = full_sha or hashlib.sha256(normalize(rhs).encode("utf-8")).hexdigest()[:12]
     return f"{function}:{target}:{op}:{h}", h
 
 
@@ -130,7 +131,7 @@ def merge(inv_csv_path=INV_CSV, trace_csv_path=TRACE_CSV):
                 final_cat = baseline_cat
                 notes = ""
 
-            sid, rhs_hash = sink_id_for(function, target, op, rhs)
+            sid, rhs_hash = sink_id_for(function, target, op, rhs, row.get("rhs_sha"))
 
             if final_cat in UNRESOLVED_CATEGORIES:
                 manual = MANUAL_RESOLUTIONS.get((function, target, op, rhs_hash))
