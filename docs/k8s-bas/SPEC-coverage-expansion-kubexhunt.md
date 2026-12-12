@@ -110,9 +110,16 @@ and S10). Evidence and the outcome model follow SPEC-first-wave.md sections 4 an
   (`POST /api/k8s-scenarios/network-checks/run`). S11 to S15 need no handler change: `RunK8sSafeCheck` already looks
   up any ID in `SafeChecks` (`POST /api/k8s-scenarios/safe-checks/run`).
 
-## 4. A pre-existing gap this does not fix
+## 4. Console wiring (closed)
 
-None of S5 through S17 — the whole Safe-check, admission-check and network-reachability-check surface, not only the
-seven added here — is wired into the console (`orchestrator/web/src/features/k8s-scenarios.js`). They are reachable
-over the API today and nowhere else. This predates this wave and is wider than it; it is recorded here rather than
-fixed, pending a decision on scope.
+S5 through S17 — the whole Safe-check, admission-check and network-reachability-check surface, not only the seven
+added here — was reachable only over the API, with no console UI. This predated this wave and was wider than it.
+
+It is now wired into the Kubernetes Scenarios page (`orchestrator/web/src/features/k8s-scenarios.js`,
+`k8s-model.js`), as a "Safe, admission and network checks" card: a check picker (grouped by kind), a cluster picker
+narrowed to lab-class clusters for network checks only, the subject/namespace/target/service fields each check
+actually uses, and an inline, session-only results list. The client-side catalogue in `k8s-model.js` mirrors
+`SafeChecks`, `AdmissionChecks` and `PortReachabilityChecks` (plus S9/S10) by hand, since there is still no
+server-side catalogue-listing endpoint — a new check added to any Go catalogue needs a matching entry in
+`K8S_CHECKS` to appear in the console. Results are not persisted server-side for these checks (see the run-history gap noted above), so the console does
+not show a history across reloads.
