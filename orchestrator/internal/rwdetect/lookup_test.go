@@ -301,3 +301,23 @@ func TestConnectorLookup_ReasonDistinguishesMissingStepMetadataFromAmbiguousTime
 		t.Fatalf("reason %q must name the duplicate executions", reason)
 	}
 }
+
+func TestConnectorLookup_MediumConfidenceIsUnattributed(t *testing.T) {
+	conn := &fakeConnector{result: detectverify.VerifyResult{
+		Verdict:       detectverify.VerdictDetected,
+		Confidence:    detectverify.ConfidenceMedium,
+		MatchedAlerts: []detectverify.MatchedAlert{{AlertID: "a1"}},
+	}}
+	l := newTestLookup(conn, fakeContextSource{ctx: validContext()})
+
+	_, verified, reason, err := l.LookupDetection(context.Background(), lookupKey())
+	if !errors.Is(err, rwevidence.ErrDetectionUnattributed) {
+		t.Fatalf("err = %v, want ErrDetectionUnattributed", err)
+	}
+	if verified {
+		t.Fatal("a medium match must not verify detection")
+	}
+	if !strings.Contains(reason, "host=HOST01") || !strings.Contains(reason, "not tagged with the technique") {
+		t.Fatalf("reason = %q, want the query context and why it does not count", reason)
+	}
+}

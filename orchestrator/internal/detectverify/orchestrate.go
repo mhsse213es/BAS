@@ -3,6 +3,7 @@ package detectverify
 import (
 	"context"
 	"encoding/json"
+	"fmt"
 	"log"
 	"strings"
 	"time"
@@ -128,6 +129,12 @@ func VerifyRun(ctx context.Context, p VerifyRunParams) VerifyRunSummary {
 			if result.Verdict == VerdictDetected {
 				in.Result = verification.ResultDetected
 				in.WorkflowState = verification.StateApproved
+				// A medium match may be unrelated activity on the host: only an analyst can approve it.
+				if result.Confidence == ConfidenceMedium {
+					in.WorkflowState = verification.StateNeedsReview
+					in.Note = strings.TrimSpace(fmt.Sprintf("Review before approving: the matched alert is not tagged with %s, "+
+						"so it may be unrelated activity on this host. %s", step.TechniqueID, result.InvestigationURL))
+				}
 				if len(result.MatchedAlerts) > 0 {
 					in.AlertID = result.MatchedAlerts[0].AlertID
 				}

@@ -2,6 +2,7 @@ package detectverify
 
 import (
 	"context"
+	"strings"
 	"testing"
 	"time"
 
@@ -171,5 +172,33 @@ func TestVerifyRun_ConnectorError_NoAttestationWritten(t *testing.T) {
 	}
 	if len(store.attested) != 0 {
 		t.Fatalf("attested = %d, want 0 — a connector error must never fabricate a verdict", len(store.attested))
+	}
+}
+
+// A medium match is an alert on the host in the window that is not tagged with the technique: it may be unrelated
+// activity, so it must wait for an analyst instead of counting as a detection.
+func TestVerifyRun_MediumConfidenceMatch_AttestsNeedsReview(t *testing.T) {
+	conn := &fakeConnector{result: VerifyResult{
+		Verdict: VerdictDetected, Confidence: ConfidenceMedium,
+		MatchedAlerts:    []MatchedAlert{{AlertID: "a1"}},
+		InvestigationURL: "https://siem.example/alert/a1",
+	}}
+	store := &fakeStore{}
+	VerifyRun(context.Background(), baseParams(apiExpectation(), conn, store, models.ResultFail))
+
+	if len(store.attested) != 1 {
+		t.Fatalf("attested = %d, want 1", len(store.attested))
+	}
+	got := store.attested[0]
+	if got.Result != verification.ResultDetected || got.WorkflowState != verification.StateNeedsReview {
+		t.Fatalf("attestation = %+v, want Result=Detected WorkflowState=NeedsReview", got)
+	}
+	if got.AlertID != "a1" || len(store.evidence) != 1 {
+		t.Fatalf("AlertID = %q, evidence = %d, want the matched alert kept for the reviewer", got.AlertID, len(store.evidence))
+	}
+	for _, want := range []string{"not tagged with", got.TechniqueID, "https://siem.example/alert/a1"} {
+		if !strings.Contains(got.Note, want) {
+			t.Errorf("Note = %q, want it to contain %q", got.Note, want)
+		}
 	}
 }

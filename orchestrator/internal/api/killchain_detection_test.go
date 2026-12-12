@@ -2,10 +2,12 @@ package api
 
 import (
 	"errors"
+	"reflect"
 	"testing"
 
 	"github.com/audspect/bas/internal/detectverify"
 	"github.com/audspect/bas/internal/killchain"
+	"github.com/audspect/bas/internal/verification"
 )
 
 func TestObservationFromVerify_DetectedCarriesFirstAlert(t *testing.T) {
@@ -42,5 +44,17 @@ func TestObservationFromVerify_UnknownVerdictIsAnError(t *testing.T) {
 	o := observationFromVerify("sentinel", detectverify.VerifyResult{Verdict: "Maybe"}, nil)
 	if o.Verdict != killchain.ObservationError {
 		t.Fatalf("verdict = %s, want error", o.Verdict)
+	}
+}
+
+// A detection that no analyst has approved (a medium-confidence alert match, or a rejected one) is not a detection.
+func TestDetectionFromRecords_UnapprovedDetectedIsNotCounted(t *testing.T) {
+	for _, state := range []string{verification.StatePending, verification.StateNeedsReview, verification.StateRejected} {
+		got := detectionFromRecords(map[string]verification.Record{
+			"e1": {Provider: "sentinel", AlertID: "a1", Result: verification.ResultDetected, WorkflowState: state},
+		})
+		if want := detectionFromRecords(nil); !reflect.DeepEqual(got, want) {
+			t.Errorf("%s: got %+v, want the same as no attestations %+v", state, got, want)
+		}
 	}
 }

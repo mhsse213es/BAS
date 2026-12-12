@@ -2,6 +2,7 @@ package rwevidence
 
 import (
 	"context"
+	"errors"
 	"strings"
 
 	"github.com/audspect/bas/internal/controlval"
@@ -87,6 +88,10 @@ type DetectionLookup interface {
 	LookupDetection(ctx context.Context, key AttemptKey) (tested bool, verified bool, reason string, err error)
 }
 
+// ErrDetectionUnattributed is returned, with a reason, by a DetectionLookup that found alerts it cannot tie to the
+// attempt. The detection result is then insufficient evidence: neither detected nor missed.
+var ErrDetectionUnattributed = errors.New("rwevidence: matched alerts cannot be tied to the attempt")
+
 // FakeDetectionLookup is keyed exactly like FakeRecoveryObserver: an
 // uncaptured key means "never evaluated", not a guessed verdict.
 type FakeDetectionLookup struct {
@@ -99,7 +104,7 @@ type FakeDetectionLookup struct {
 func (f *FakeDetectionLookup) LookupDetection(_ context.Context, key AttemptKey) (bool, bool, string, error) {
 	k := recoveryKey(key) // same RunID/TechniqueID/Action identity, reused rather than reinvented
 	if err, ok := f.Err[k]; ok {
-		return false, false, "", err
+		return false, false, f.Reason[k], err
 	}
 	return f.Tested[k], f.Verified[k], f.Reason[k], nil
 }
@@ -236,6 +241,10 @@ func evaluateApplicableCapability(cap Capability, tech Technique, key AttemptKey
 		return ContainmentResultFor(tech, result, err, "")
 	case CapabilityDetection:
 		tested, verified, reason, err := deps.Detection.LookupDetection(ctx, key)
+		if errors.Is(err, ErrDetectionUnattributed) {
+			return CapabilityResult{Capability: CapabilityDetection, TechniqueID: tech.MitreID, Verdict: controlval.VerdictSkipped,
+				SkipReason: controlval.SkipInsufficientEvidence, Reason: reason}
+		}
 		if err != nil {
 			return CapabilityResult{Capability: CapabilityDetection, TechniqueID: tech.MitreID, Verdict: controlval.VerdictError, Reason: "detection lookup failed: " + err.Error()}
 		}

@@ -60,5 +60,10 @@ func DetectionLookupResultFor(result detectverify.VerifyResult) (tested bool, ve
 	if len(result.MatchedAlerts) == 1 {
 		plural = ""
 	}
-	return tested, verified, fmt.Sprintf("%d alert%s matched, confidence=%s", len(result.MatchedAlerts), plural, result.Confidence)
+	reason = fmt.Sprintf("%d alert%s matched, confidence=%s", len(result.MatchedAlerts), plural, result.Confidence)
+	// A medium match is not tagged with the technique, so it may be unrelated activity on the host.
+	if result.Confidence == detectverify.ConfidenceMedium {
+		return tested, false, reason + ", not tagged with the technique so it may be unrelated activity"
+	}
+	return tested, verified, reason
 }
