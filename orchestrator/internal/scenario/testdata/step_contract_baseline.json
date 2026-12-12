@@ -49,6 +49,16 @@
     "detection": 0,
     "telemetry": 0
   },
+  "ai-app-security-lab-weak-control.yaml": {
+    "cleanup": 0,
+    "detection": 0,
+    "telemetry": 0
+  },
+  "ai-app-security-lab.yaml": {
+    "cleanup": 0,
+    "detection": 0,
+    "telemetry": 0
+  },
   "akira-double-extortion-assessment.yaml": {
     "cleanup": 0,
     "detection": 0,

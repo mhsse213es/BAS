@@ -522,6 +522,150 @@
     "status": "not_required_non_destructive"
   },
   {
+    "scenario": "ai-app-security-lab-weak-control.yaml",
+    "index": 0,
+    "technique_id": "",
+    "action_key": "",
+    "framework": "custom",
+    "class": "non_destructive",
+    "status": "not_required_non_destructive"
+  },
+  {
+    "scenario": "ai-app-security-lab-weak-control.yaml",
+    "index": 1,
+    "technique_id": "",
+    "action_key": "",
+    "framework": "custom",
+    "class": "non_destructive",
+    "status": "not_required_non_destructive"
+  },
+  {
+    "scenario": "ai-app-security-lab-weak-control.yaml",
+    "index": 2,
+    "technique_id": "",
+    "action_key": "",
+    "framework": "custom",
+    "class": "non_destructive",
+    "status": "not_required_non_destructive"
+  },
+  {
+    "scenario": "ai-app-security-lab-weak-control.yaml",
+    "index": 3,
+    "technique_id": "",
+    "action_key": "",
+    "framework": "custom",
+    "class": "non_destructive",
+    "status": "not_required_non_destructive"
+  },
+  {
+    "scenario": "ai-app-security-lab-weak-control.yaml",
+    "index": 4,
+    "technique_id": "",
+    "action_key": "",
+    "framework": "custom",
+    "class": "non_destructive",
+    "status": "not_required_non_destructive"
+  },
+  {
+    "scenario": "ai-app-security-lab-weak-control.yaml",
+    "index": 5,
+    "technique_id": "",
+    "action_key": "",
+    "framework": "custom",
+    "class": "non_destructive",
+    "status": "not_required_non_destructive"
+  },
+  {
+    "scenario": "ai-app-security-lab-weak-control.yaml",
+    "index": 6,
+    "technique_id": "",
+    "action_key": "",
+    "framework": "custom",
+    "class": "non_destructive",
+    "status": "not_required_non_destructive"
+  },
+  {
+    "scenario": "ai-app-security-lab-weak-control.yaml",
+    "index": 7,
+    "technique_id": "",
+    "action_key": "",
+    "framework": "custom",
+    "class": "non_destructive",
+    "status": "not_required_non_destructive"
+  },
+  {
+    "scenario": "ai-app-security-lab.yaml",
+    "index": 0,
+    "technique_id": "",
+    "action_key": "",
+    "framework": "custom",
+    "class": "non_destructive",
+    "status": "not_required_non_destructive"
+  },
+  {
+    "scenario": "ai-app-security-lab.yaml",
+    "index": 1,
+    "technique_id": "",
+    "action_key": "",
+    "framework": "custom",
+    "class": "non_destructive",
+    "status": "not_required_non_destructive"
+  },
+  {
+    "scenario": "ai-app-security-lab.yaml",
+    "index": 2,
+    "technique_id": "",
+    "action_key": "",
+    "framework": "custom",
+    "class": "non_destructive",
+    "status": "not_required_non_destructive"
+  },
+  {
+    "scenario": "ai-app-security-lab.yaml",
+    "index": 3,
+    "technique_id": "",
+    "action_key": "",
+    "framework": "custom",
+    "class": "non_destructive",
+    "status": "not_required_non_destructive"
+  },
+  {
+    "scenario": "ai-app-security-lab.yaml",
+    "index": 4,
+    "technique_id": "",
+    "action_key": "",
+    "framework": "custom",
+    "class": "non_destructive",
+    "status": "not_required_non_destructive"
+  },
+  {
+    "scenario": "ai-app-security-lab.yaml",
+    "index": 5,
+    "technique_id": "",
+    "action_key": "",
+    "framework": "custom",
+    "class": "non_destructive",
+    "status": "not_required_non_destructive"
+  },
+  {
+    "scenario": "ai-app-security-lab.yaml",
+    "index": 6,
+    "technique_id": "",
+    "action_key": "",
+    "framework": "custom",
+    "class": "non_destructive",
+    "status": "not_required_non_destructive"
+  },
+  {
+    "scenario": "ai-app-security-lab.yaml",
+    "index": 7,
+    "technique_id": "",
+    "action_key": "",
+    "framework": "custom",
+    "class": "non_destructive",
+    "status": "not_required_non_destructive"
+  },
+  {
     "scenario": "akira-double-extortion-assessment.yaml",
     "index": 0,
     "technique_id": "T1083",

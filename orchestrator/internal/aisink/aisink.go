@@ -14,6 +14,7 @@ import (
 	"sync"
 	"time"
 
+	"github.com/audspect/bas/internal/aitarget"
 	"github.com/go-chi/chi/v5"
 	"github.com/jackc/pgx/v5/pgxpool"
 )
@@ -98,5 +99,18 @@ func Routes(db *pgxpool.Pool) chi.Router {
 	r := chi.NewRouter()
 	r.Post("/v1/chat/completions", handleChatCompletion(db))
 	r.Post("/v1.0/external/connections/{connectionId}/items/{itemId}", handleConnectorIngestion(db))
+	// Lab AI application the AI-application security scenarios attack.
+	r.Mount("/target", aitarget.Routes(dbRecorder{db}))
 	return r
+}
+
+// dbRecorder adapts the sink token and receipt tables to aitarget.Recorder.
+type dbRecorder struct{ db *pgxpool.Pool }
+
+func (d dbRecorder) TokenExists(ctx context.Context, token string) bool {
+	return tokenExists(ctx, d.db, token)
+}
+
+func (d dbRecorder) Record(ctx context.Context, token, sourceIP, channel string, body []byte) error {
+	return writeReceipt(ctx, d.db, token, sourceIP, channel, body)
 }
