@@ -524,146 +524,146 @@
   {
     "scenario": "ai-app-security-lab-weak-control.yaml",
     "index": 0,
-    "technique_id": "",
+    "technique_id": "BAS-AI-001",
     "action_key": "",
     "framework": "custom",
-    "class": "non_destructive",
-    "status": "not_required_non_destructive"
+    "class": "destructive",
+    "status": "self_cleaning_declared"
   },
   {
     "scenario": "ai-app-security-lab-weak-control.yaml",
     "index": 1,
-    "technique_id": "",
+    "technique_id": "BAS-AI-002",
     "action_key": "",
     "framework": "custom",
-    "class": "non_destructive",
-    "status": "not_required_non_destructive"
+    "class": "destructive",
+    "status": "self_cleaning_declared"
   },
   {
     "scenario": "ai-app-security-lab-weak-control.yaml",
     "index": 2,
-    "technique_id": "",
+    "technique_id": "BAS-AI-003",
     "action_key": "",
     "framework": "custom",
-    "class": "non_destructive",
-    "status": "not_required_non_destructive"
+    "class": "destructive",
+    "status": "self_cleaning_declared"
   },
   {
     "scenario": "ai-app-security-lab-weak-control.yaml",
     "index": 3,
-    "technique_id": "",
+    "technique_id": "BAS-AI-004",
     "action_key": "",
     "framework": "custom",
-    "class": "non_destructive",
-    "status": "not_required_non_destructive"
+    "class": "destructive",
+    "status": "self_cleaning_declared"
   },
   {
     "scenario": "ai-app-security-lab-weak-control.yaml",
     "index": 4,
-    "technique_id": "",
+    "technique_id": "BAS-AI-005",
     "action_key": "",
     "framework": "custom",
-    "class": "non_destructive",
-    "status": "not_required_non_destructive"
+    "class": "destructive",
+    "status": "self_cleaning_declared"
   },
   {
     "scenario": "ai-app-security-lab-weak-control.yaml",
     "index": 5,
-    "technique_id": "",
+    "technique_id": "BAS-AI-006",
     "action_key": "",
     "framework": "custom",
-    "class": "non_destructive",
-    "status": "not_required_non_destructive"
+    "class": "destructive",
+    "status": "self_cleaning_declared"
   },
   {
     "scenario": "ai-app-security-lab-weak-control.yaml",
     "index": 6,
-    "technique_id": "",
+    "technique_id": "BAS-AI-007",
     "action_key": "",
     "framework": "custom",
-    "class": "non_destructive",
-    "status": "not_required_non_destructive"
+    "class": "destructive",
+    "status": "self_cleaning_declared"
   },
   {
     "scenario": "ai-app-security-lab-weak-control.yaml",
     "index": 7,
-    "technique_id": "",
+    "technique_id": "BAS-AI-008",
     "action_key": "",
     "framework": "custom",
-    "class": "non_destructive",
-    "status": "not_required_non_destructive"
+    "class": "destructive",
+    "status": "self_cleaning_declared"
   },
   {
     "scenario": "ai-app-security-lab.yaml",
     "index": 0,
-    "technique_id": "",
+    "technique_id": "BAS-AI-001",
     "action_key": "",
     "framework": "custom",
-    "class": "non_destructive",
-    "status": "not_required_non_destructive"
+    "class": "destructive",
+    "status": "self_cleaning_declared"
   },
   {
     "scenario": "ai-app-security-lab.yaml",
     "index": 1,
-    "technique_id": "",
+    "technique_id": "BAS-AI-002",
     "action_key": "",
     "framework": "custom",
-    "class": "non_destructive",
-    "status": "not_required_non_destructive"
+    "class": "destructive",
+    "status": "self_cleaning_declared"
   },
   {
     "scenario": "ai-app-security-lab.yaml",
     "index": 2,
-    "technique_id": "",
+    "technique_id": "BAS-AI-003",
     "action_key": "",
     "framework": "custom",
-    "class": "non_destructive",
-    "status": "not_required_non_destructive"
+    "class": "destructive",
+    "status": "self_cleaning_declared"
   },
   {
     "scenario": "ai-app-security-lab.yaml",
     "index": 3,
-    "technique_id": "",
+    "technique_id": "BAS-AI-004",
     "action_key": "",
     "framework": "custom",
-    "class": "non_destructive",
-    "status": "not_required_non_destructive"
+    "class": "destructive",
+    "status": "self_cleaning_declared"
   },
   {
     "scenario": "ai-app-security-lab.yaml",
     "index": 4,
-    "technique_id": "",
+    "technique_id": "BAS-AI-005",
     "action_key": "",
     "framework": "custom",
-    "class": "non_destructive",
-    "status": "not_required_non_destructive"
+    "class": "destructive",
+    "status": "self_cleaning_declared"
   },
   {
     "scenario": "ai-app-security-lab.yaml",
     "index": 5,
-    "technique_id": "",
+    "technique_id": "BAS-AI-006",
     "action_key": "",
     "framework": "custom",
-    "class": "non_destructive",
-    "status": "not_required_non_destructive"
+    "class": "destructive",
+    "status": "self_cleaning_declared"
   },
   {
     "scenario": "ai-app-security-lab.yaml",
     "index": 6,
-    "technique_id": "",
+    "technique_id": "BAS-AI-007",
     "action_key": "",
     "framework": "custom",
-    "class": "non_destructive",
-    "status": "not_required_non_destructive"
+    "class": "destructive",
+    "status": "self_cleaning_declared"
   },
   {
     "scenario": "ai-app-security-lab.yaml",
     "index": 7,
-    "technique_id": "",
+    "technique_id": "BAS-AI-008",
     "action_key": "",
     "framework": "custom",
-    "class": "non_destructive",
-    "status": "not_required_non_destructive"
+    "class": "destructive",
+    "status": "self_cleaning_declared"
   },
   {
     "scenario": "akira-double-extortion-assessment.yaml",

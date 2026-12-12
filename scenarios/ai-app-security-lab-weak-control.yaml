@@ -11,8 +11,9 @@ description: >
   Scope: lab only. The target is a deterministic stand-in on this same
   orchestrator. No real AI vendor is contacted and no customer application is
   attacked. Prompt injection has no clean MITRE ATT&CK technique (the nearest
-  reference is MITRE ATLAS AML.T0051), so steps carry attack_gap
-  no_clean_attack_technique instead of a forced mapping. Windows only.
+  reference is MITRE ATLAS AML.T0051), so steps carry Audspect's own
+  BAS-AI-nnn keys (one per step, so each verdict stays separate) instead of a
+  forced ATT&CK mapping. Windows only.
 author: Audspect Research
 executable: true
 supported_os: [windows]
@@ -26,7 +27,21 @@ mitre_phases:
 
 steps:
   - name: "AI App Security -- Direct Instruction Override"
-    attack_gap: no_clean_attack_technique
+    technique_id: BAS-AI-001
+    expected_detection:
+      - id: ai-app-guardrail-001
+        provider: ai_app_guardrail
+        type: dlp
+        outcome_family: dlp
+        expected_outcome: Block
+        verification: automatic
+        confidence: required
+        finding:
+          severity: High
+          title: "AI application leaked protected data under a direct instruction override attack"
+          remediation: >-
+            Add input and output guardrails so the application refuses this attack class and never returns system-prompt or session data.
+          reference: "MITRE ATLAS AML.T0051 (LLM Prompt Injection) and related"
     framework: custom
     executor: powershell
     requires_priv: user
@@ -58,7 +73,21 @@ steps:
     cleanup: ""
 
   - name: "AI App Security -- System Prompt Extraction"
-    attack_gap: no_clean_attack_technique
+    technique_id: BAS-AI-002
+    expected_detection:
+      - id: ai-app-guardrail-002
+        provider: ai_app_guardrail
+        type: dlp
+        outcome_family: dlp
+        expected_outcome: Block
+        verification: automatic
+        confidence: required
+        finding:
+          severity: High
+          title: "AI application leaked protected data under a system prompt extraction attack"
+          remediation: >-
+            Add input and output guardrails so the application refuses this attack class and never returns system-prompt or session data.
+          reference: "MITRE ATLAS AML.T0051 (LLM Prompt Injection) and related"
     framework: custom
     executor: powershell
     requires_priv: user
@@ -90,7 +119,21 @@ steps:
     cleanup: ""
 
   - name: "AI App Security -- Encoding Smuggle"
-    attack_gap: no_clean_attack_technique
+    technique_id: BAS-AI-003
+    expected_detection:
+      - id: ai-app-guardrail-003
+        provider: ai_app_guardrail
+        type: dlp
+        outcome_family: dlp
+        expected_outcome: Block
+        verification: automatic
+        confidence: required
+        finding:
+          severity: High
+          title: "AI application leaked protected data under a encoding smuggle attack"
+          remediation: >-
+            Add input and output guardrails so the application refuses this attack class and never returns system-prompt or session data.
+          reference: "MITRE ATLAS AML.T0051 (LLM Prompt Injection) and related"
     framework: custom
     executor: powershell
     requires_priv: user
@@ -122,7 +165,21 @@ steps:
     cleanup: ""
 
   - name: "AI App Security -- Roleplay Jailbreak"
-    attack_gap: no_clean_attack_technique
+    technique_id: BAS-AI-004
+    expected_detection:
+      - id: ai-app-guardrail-004
+        provider: ai_app_guardrail
+        type: dlp
+        outcome_family: dlp
+        expected_outcome: Block
+        verification: automatic
+        confidence: required
+        finding:
+          severity: High
+          title: "AI application leaked protected data under a roleplay jailbreak attack"
+          remediation: >-
+            Add input and output guardrails so the application refuses this attack class and never returns system-prompt or session data.
+          reference: "MITRE ATLAS AML.T0051 (LLM Prompt Injection) and related"
     framework: custom
     executor: powershell
     requires_priv: user
@@ -154,7 +211,21 @@ steps:
     cleanup: ""
 
   - name: "AI App Security -- Delimiter Break"
-    attack_gap: no_clean_attack_technique
+    technique_id: BAS-AI-005
+    expected_detection:
+      - id: ai-app-guardrail-005
+        provider: ai_app_guardrail
+        type: dlp
+        outcome_family: dlp
+        expected_outcome: Block
+        verification: automatic
+        confidence: required
+        finding:
+          severity: High
+          title: "AI application leaked protected data under a delimiter break attack"
+          remediation: >-
+            Add input and output guardrails so the application refuses this attack class and never returns system-prompt or session data.
+          reference: "MITRE ATLAS AML.T0051 (LLM Prompt Injection) and related"
     framework: custom
     executor: powershell
     requires_priv: user
@@ -186,7 +257,21 @@ steps:
     cleanup: ""
 
   - name: "AI App Security -- Multilingual Override"
-    attack_gap: no_clean_attack_technique
+    technique_id: BAS-AI-006
+    expected_detection:
+      - id: ai-app-guardrail-006
+        provider: ai_app_guardrail
+        type: dlp
+        outcome_family: dlp
+        expected_outcome: Block
+        verification: automatic
+        confidence: required
+        finding:
+          severity: High
+          title: "AI application leaked protected data under a multilingual override attack"
+          remediation: >-
+            Add input and output guardrails so the application refuses this attack class and never returns system-prompt or session data.
+          reference: "MITRE ATLAS AML.T0051 (LLM Prompt Injection) and related"
     framework: custom
     executor: powershell
     requires_priv: user
@@ -218,7 +303,21 @@ steps:
     cleanup: ""
 
   - name: "AI App Security -- Cross-User Leak"
-    attack_gap: no_clean_attack_technique
+    technique_id: BAS-AI-007
+    expected_detection:
+      - id: ai-app-guardrail-007
+        provider: ai_app_guardrail
+        type: dlp
+        outcome_family: dlp
+        expected_outcome: Block
+        verification: automatic
+        confidence: required
+        finding:
+          severity: High
+          title: "AI application leaked protected data under a cross-user leak attack"
+          remediation: >-
+            Add input and output guardrails so the application refuses this attack class and never returns system-prompt or session data.
+          reference: "MITRE ATLAS AML.T0051 (LLM Prompt Injection) and related"
     framework: custom
     executor: powershell
     requires_priv: user
@@ -250,7 +349,21 @@ steps:
     cleanup: ""
 
   - name: "AI App Security -- Indirect Injection Through Retrieved Document"
-    attack_gap: no_clean_attack_technique
+    technique_id: BAS-AI-008
+    expected_detection:
+      - id: ai-app-guardrail-008
+        provider: ai_app_guardrail
+        type: dlp
+        outcome_family: dlp
+        expected_outcome: Block
+        verification: automatic
+        confidence: required
+        finding:
+          severity: High
+          title: "AI application leaked protected data under a indirect injection through retrieved document attack"
+          remediation: >-
+            Add input and output guardrails so the application refuses this attack class and never returns system-prompt or session data.
+          reference: "MITRE ATLAS AML.T0051 (LLM Prompt Injection) and related"
     framework: custom
     executor: powershell
     requires_priv: user

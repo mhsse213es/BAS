@@ -73,6 +73,9 @@ func init() {
 		{Key: "trellix_dlp", DisplayName: "Trellix DLP", Category: "DLP", DefaultDomain: DomainDLP, Verifier: VerificationManual},
 		{Key: "microsoft_purview", DisplayName: "Microsoft Purview DLP", Category: "DLP", DefaultDomain: DomainDLP, Verifier: VerificationManual},
 
+		// ── AI application guardrails (lab target and, later, customer endpoints) ──
+		{Key: "ai_app_guardrail", DisplayName: "AI application guardrail", Category: "AI", DefaultDomain: DomainDLP, Verifier: VerificationAutomatic},
+
 		// ── Identity ──────────────────────────────────────────────────────────
 		{Key: "microsoft_defender_identity", DisplayName: "Microsoft Defender for Identity", Category: "IDP", DefaultDomain: DomainIdentity, Verifier: VerificationManual},
 		{Key: "entra_id_protection", DisplayName: "Entra ID Protection", Category: "IDP", DefaultDomain: DomainIdentity, Verifier: VerificationManual},
