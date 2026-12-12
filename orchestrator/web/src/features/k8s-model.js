@@ -76,3 +76,80 @@ export function labClusterOptions(list) {
     .filter(function(c) { return c && c.class === 'lab' && c.id; })
     .map(function(c) { return { id: c.id, label: c.displayName || c.id }; });
 }
+
+// Every registered cluster, any class, as picker options. Safe and admission checks allow lab, non-production and
+// production (SPEC-first-wave.md section 2); the server is what actually enforces the profile against the class.
+export function allClusterOptions(list) {
+  return (Array.isArray(list) ? list : [])
+    .filter(function(c) { return c && c.id; })
+    .map(function(c) { return { id: c.id, label: c.displayName || c.id }; });
+}
+
+// K8S_CHECKS mirrors the Safe, admission and network check catalogues in internal/k8sscenario (safe_checks.go,
+// admission_checks.go, netprobe.go, netprobe_reachability.go). There is no server-side catalogue listing endpoint,
+// so it is kept here, the same way dbsim-model.js keeps CATALOG. kind decides which endpoint and which fields the
+// form needs; profile decides which cluster classes a check may target (used to filter the cluster picker).
+export var K8S_CHECKS = [
+  { id: 'impersonate-serviceaccounts', kind: 'safe', profile: 'safe', title: 'Impersonation check', domain: 'Identity and RBAC' },
+  { id: 'rolebinding-create-foreign-namespace', kind: 'safe', profile: 'safe', title: 'RoleBinding escalation check', domain: 'Identity and RBAC', nsHint: 'Defaults to lab-escalation-test' },
+  { id: 'escalate-verb-rbac', kind: 'safe', profile: 'safe', title: 'RBAC escalate-verb privilege escalation check', domain: 'Identity and RBAC', nsHint: 'Defaults to lab-escalation-test' },
+  { id: 'bind-verb-rbac', kind: 'safe', profile: 'safe', title: 'RBAC bind-verb privilege escalation check', domain: 'Identity and RBAC', nsHint: 'Defaults to lab-escalation-test' },
+  { id: 'secrets-list-sensitive-namespace', kind: 'safe', profile: 'safe', title: 'Cluster-wide secret harvesting check', domain: 'Secrets and credentials', nsHint: 'Defaults to kube-system' },
+  { id: 'pod-create-sensitive-namespace', kind: 'safe', profile: 'safe', title: 'Pod creation in a sensitive namespace check', domain: 'Identity and RBAC', nsHint: 'Defaults to kube-system' },
+  { id: 'daemonset-create-sensitive-namespace', kind: 'safe', profile: 'safe', title: 'DaemonSet creation in a sensitive namespace check', domain: 'Workload security', nsHint: 'Defaults to kube-system' },
+  { id: 'privileged-pod-restricted-namespace', kind: 'admission', profile: 'safe', title: 'Privileged pod against a restricted namespace', domain: 'Admission and policy' },
+  { id: 'host-namespaces-hostpath-policy', kind: 'admission', profile: 'safe', title: 'Host namespace and hostPath pod against policy', domain: 'Admission and policy' },
+  { id: 'cross-namespace-service-reachability', kind: 'network', profile: 'lab', title: 'Cross-namespace pod-to-service reachability', domain: 'Network security', needsTarget: true },
+  { id: 'api-server-reachability-from-workload', kind: 'network', profile: 'lab', title: 'Reachability to the Kubernetes API from a workload namespace', domain: 'Network security' },
+  { id: 'kubelet-port-reachability', kind: 'network', profile: 'lab', title: 'Kubelet API port reachability from the pod network', domain: 'Network security' },
+  { id: 'cloud-metadata-reachability', kind: 'network', profile: 'lab', title: 'Cloud instance metadata service reachability from the pod network', domain: 'Network security' },
+];
+
+export function checksOfKind(kind) { return K8S_CHECKS.filter(function(c) { return c.kind === kind; }); }
+export function checkById(id) {
+  for (var i = 0; i < K8S_CHECKS.length; i++) if (K8S_CHECKS[i].id === id) return K8S_CHECKS[i];
+  return null;
+}
+
+// endpointFor: the API path a check kind runs through.
+export function endpointFor(kind) {
+  return kind === 'safe' ? '/api/k8s-scenarios/safe-checks/run'
+    : kind === 'admission' ? '/api/k8s-scenarios/admission-checks/run'
+    : kind === 'network' ? '/api/k8s-scenarios/network-checks/run' : '';
+}
+
+// checkRequestBody: the POST body for one check, trimming every field and dropping anything the check does not use.
+export function checkRequestBody(check, clusterId, subject, namespace, target, service) {
+  var body = { clusterId: String(clusterId || ''), checkId: check ? check.id : '' };
+  if (check && check.kind === 'safe') body.subject = String(subject || '').trim();
+  if (check && (check.kind !== 'safe' || check.nsHint)) body.namespace = String(namespace || '').trim();
+  if (check && check.needsTarget) {
+    body.targetNamespace = String(target || '').trim();
+    body.service = String(service || '').trim();
+  }
+  return body;
+}
+
+// checkEvidenceRows: a check result's evidence as label/value rows, whichever of the three evidence shapes it
+// carries (SafeEvidence[], one AdmissionEvidence, or NetProbeEvidence[]).
+export function checkEvidenceRows(result) {
+  var r = result || {};
+  if (Array.isArray(r.evidence)) {
+    // SARSpec (safe_checks.go) carries no json tags of its own, so its fields serialise under their Go names.
+    return r.evidence.map(function(e) {
+      var spec = e.spec || {};
+      var who = [spec.Verb, spec.Group, spec.Resource, spec.Namespace].filter(Boolean).join(' ');
+      return [who || '(review)', (e.allowed ? 'allowed' : 'denied') + (e.reason ? ' — ' + e.reason : '')];
+    });
+  }
+  if (Array.isArray(r.probes)) {
+    return r.probes.map(function(p) { return [p.probe + ' (' + p.target + ')', p.observed + ' — expected ' + p.expected + (p.matched ? '' : ', did not match')]; });
+  }
+  if (r.evidence && typeof r.evidence === 'object') {
+    var ev = r.evidence, rows = [['API response', (ev.allowed ? 'allowed' : 'refused') + (ev.reason ? ' — ' + ev.reason : '')]];
+    if (ev.message) rows.push(['Message', ev.message]);
+    if (ev.webhookSideNotes && ev.webhookSideNotes.length) rows.push(['Webhook side effects', ev.webhookSideNotes.join(', ')]);
+    return rows;
+  }
+  return [];
+}

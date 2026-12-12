@@ -1477,6 +1477,62 @@
           <div id="k8s-an-body"></div>
         </div>
 
+        <div class="card k8s-card">
+          <div class="card-title">Safe, admission and network checks</div>
+          <p class="k8s-note">Safe checks ask the API server what a subject may do (a SubjectAccessReview); nothing runs. Admission checks submit a server-side dry run; nothing persists. Network checks are lab-only: they create a short-lived probe pod and remove it. A result here is shown for this browser session only, not saved on the server.</p>
+          <div class="k8s-form">
+            <div class="form-group">
+              <label for="k8schk-check">Check</label>
+              <select id="k8schk-check" data-on-change="k8sChkCheckChanged">
+                <optgroup label="Safe checks (read-only)">
+                  <option value="impersonate-serviceaccounts">Impersonation check</option>
+                  <option value="rolebinding-create-foreign-namespace">RoleBinding escalation check</option>
+                  <option value="escalate-verb-rbac">RBAC escalate-verb privilege escalation check</option>
+                  <option value="bind-verb-rbac">RBAC bind-verb privilege escalation check</option>
+                  <option value="secrets-list-sensitive-namespace">Cluster-wide secret harvesting check</option>
+                  <option value="pod-create-sensitive-namespace">Pod creation in a sensitive namespace check</option>
+                  <option value="daemonset-create-sensitive-namespace">DaemonSet creation in a sensitive namespace check</option>
+                </optgroup>
+                <optgroup label="Admission checks (server-side dry run)">
+                  <option value="privileged-pod-restricted-namespace">Privileged pod against a restricted namespace</option>
+                  <option value="host-namespaces-hostpath-policy">Host namespace and hostPath pod against policy</option>
+                </optgroup>
+                <optgroup label="Network checks (lab cluster only)">
+                  <option value="cross-namespace-service-reachability">Cross-namespace pod-to-service reachability</option>
+                  <option value="api-server-reachability-from-workload">API server reachability from a workload namespace</option>
+                  <option value="kubelet-port-reachability">Kubelet API port reachability</option>
+                  <option value="cloud-metadata-reachability">Cloud instance metadata reachability</option>
+                </optgroup>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="k8schk-cluster">Cluster</label>
+              <select id="k8schk-cluster" aria-label="Registered cluster"><option value="">Loading clusters…</option></select>
+            </div>
+            <div class="form-group" id="k8schk-field-subject">
+              <label for="k8schk-subject">Probe subject</label>
+              <input id="k8schk-subject" placeholder="system:serviceaccount:bas-sandbox:default" autocomplete="off">
+            </div>
+            <div class="form-group" id="k8schk-field-namespace">
+              <label for="k8schk-namespace">Namespace</label>
+              <input id="k8schk-namespace" placeholder="bas-sandbox" autocomplete="off">
+              <span class="tiny muted" id="k8schk-ns-hint"></span>
+            </div>
+            <div class="form-group" id="k8schk-field-target">
+              <label for="k8schk-target">Target namespace</label>
+              <input id="k8schk-target" placeholder="np-db" autocomplete="off">
+            </div>
+            <div class="form-group" id="k8schk-field-service">
+              <label for="k8schk-service">Target service</label>
+              <input id="k8schk-service" placeholder="db" autocomplete="off">
+            </div>
+          </div>
+          <div class="k8s-actions">
+            <button class="btn btn-primary" id="k8schk-run-btn" data-on-click="runK8sCheck"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 5l12 7-12 7z"/></svg>Run check</button>
+          </div>
+          <div id="k8schk-history"></div>
+        </div>
+
         <div id="k8s-clusters-sec" hidden>
           <h4 class="sec-label"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="13" width="18" height="7" rx="2"/><path d="M7 7.5h.01M7 16.5h.01"/></svg> Clusters <span class="muted">&middot; click to filter</span></h4>
           <div id="k8s-clusters"></div>

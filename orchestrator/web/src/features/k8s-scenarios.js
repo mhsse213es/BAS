@@ -176,6 +176,8 @@ export function loadK8sClusterChoices() {
 export function loadK8sRuns() {
   syncActionFields();
   loadK8sClusterChoices();
+  syncK8sCheckFields();
+  loadK8sCheckClusters();
   setHost('<div class="empty">Loading…</div>');
   apicall('/api/k8s-scenarios/runs').then(function(body) {
     if (!Array.isArray(body)) throw new Error(body && body.error ? body.error : 'unexpected response');
@@ -376,6 +378,112 @@ document.addEventListener('click', function(e) {
 document.addEventListener('change', function(e) {
   if (e.target && e.target.id === 'k8s-action') syncActionFields();
 });
+
+// ── Safe, admission and network checks ──────────────────────────────────────
+// Each runs synchronously against the live cluster and is returned, not stored: the server keeps no run
+// history for these (unlike the four actions above), so results below live only in this tab for this session.
+
+var k8sCheckClusters = [];
+var k8sCheckHistory = [];
+var K8S_VERDICT_TONE = { PASS: 'ok', FAIL: 'bad', ERROR: 'warn', SKIPPED: 'muted' };
+
+function currentK8sCheck() {
+  var sel = document.getElementById('k8schk-check');
+  return M.checkById((sel && sel.value) || '');
+}
+
+// Narrows the cluster picker to lab-class clusters for a network check (the only profile that may run one);
+// safe and admission checks allow any registered class, left to the server to refuse if the class disagrees.
+function renderK8sCheckClusterOptions(check) {
+  var sel = document.getElementById('k8schk-cluster');
+  if (!sel) return;
+  var prev = sel.value;
+  var labOnly = !!(check && check.profile === 'lab');
+  var opts = labOnly ? M.labClusterOptions(k8sCheckClusters) : M.allClusterOptions(k8sCheckClusters);
+  sel.innerHTML = opts.length
+    ? opts.map(function(o) { return '<option value="' + x(o.id) + '">' + x(o.label) + '</option>'; }).join('')
+    : '<option value="">' + (labOnly ? 'No lab-class cluster is registered' : 'No cluster is registered') + '</option>';
+  if (opts.some(function(o) { return o.id === prev; })) sel.value = prev;
+}
+
+export function loadK8sCheckClusters() {
+  var sel = document.getElementById('k8schk-cluster');
+  if (!sel) return;
+  apicall('/api/k8s-scenarios/clusters').then(function(list) {
+    k8sCheckClusters = Array.isArray(list) ? list : [];
+    renderK8sCheckClusterOptions(currentK8sCheck());
+  }).catch(function() {
+    k8sCheckClusters = [];
+    sel.innerHTML = '<option value="">Could not load clusters</option>';
+  });
+}
+
+// Shows only the fields the chosen check uses, and re-narrows the cluster list to its profile.
+function syncK8sCheckFields() {
+  var check = currentK8sCheck();
+  var subjectF = document.getElementById('k8schk-field-subject');
+  var nsF = document.getElementById('k8schk-field-namespace');
+  var targetF = document.getElementById('k8schk-field-target');
+  var serviceF = document.getElementById('k8schk-field-service');
+  var hint = document.getElementById('k8schk-ns-hint');
+  if (subjectF) subjectF.classList.toggle('is-hidden', !check || check.kind !== 'safe');
+  if (nsF) nsF.classList.toggle('is-hidden', !check || (check.kind === 'safe' && !check.nsHint));
+  if (targetF) targetF.classList.toggle('is-hidden', !(check && check.needsTarget));
+  if (serviceF) serviceF.classList.toggle('is-hidden', !(check && check.needsTarget));
+  if (hint) hint.textContent = (check && check.nsHint) || '';
+  renderK8sCheckClusterOptions(check);
+}
+
+export function k8sChkCheckChanged() { syncK8sCheckFields(); }
+
+function pushK8sCheckHistory(check, result) {
+  k8sCheckHistory.unshift({ check: check, result: result });
+  if (k8sCheckHistory.length > 20) k8sCheckHistory.length = 20;
+  renderK8sCheckHistory();
+}
+
+function renderK8sCheckHistory() {
+  var host = document.getElementById('k8schk-history');
+  if (!host) return;
+  if (!k8sCheckHistory.length) { host.innerHTML = ''; return; }
+  host.innerHTML = '<h4 class="sc-h4">Results this session</h4>' + k8sCheckHistory.map(function(h) {
+    var r = h.result || {};
+    var rows = M.checkEvidenceRows(r);
+    return '<div class="rk-card">' +
+      '<div class="k8s-dr-top">' + pill(r.verdict || 'ERROR', K8S_VERDICT_TONE[r.verdict] || 'muted') +
+        '<span><b>' + x(r.title || h.check.title) + '</b> <span class="muted">' + x(r.outcome || '') + '</span></span></div>' +
+      (rows.length ? '<dl class="sc-kv">' + rows.map(function(p) { return '<dt>' + x(p[0]) + '</dt><dd>' + x(p[1]) + '</dd>'; }).join('') + '</dl>' : '') +
+      (r.remediation ? '<p class="k8s-note">' + x(r.remediation) + '</p>' : '') +
+      (r.error ? '<p class="tiny">' + x(r.error) + '</p>' : '') +
+      '</div>';
+  }).join('');
+}
+
+export function runK8sCheck() {
+  var check = currentK8sCheck();
+  if (!check) { showToast('Choose a check', 'error'); return; }
+  var clusterId = ((document.getElementById('k8schk-cluster') || {}).value || '').trim();
+  if (!clusterId) { showToast('Choose a registered cluster', 'error'); return; }
+  var subject = ((document.getElementById('k8schk-subject') || {}).value || '').trim();
+  var namespace = ((document.getElementById('k8schk-namespace') || {}).value || '').trim();
+  var target = ((document.getElementById('k8schk-target') || {}).value || '').trim();
+  var service = ((document.getElementById('k8schk-service') || {}).value || '').trim();
+  if (check.kind === 'safe' && !subject) { showToast('Enter the probe subject', 'error'); return; }
+  if (check.needsTarget && (!target || !service)) { showToast('Enter the target namespace and service', 'error'); return; }
+  var btn = document.getElementById('k8schk-run-btn');
+  if (btn) btn.disabled = true;
+  apicall(M.endpointFor(check.kind), {
+    method: 'POST',
+    body: JSON.stringify(M.checkRequestBody(check, clusterId, subject, namespace, target, service))
+  }).then(function(body) {
+    if (btn) btn.disabled = false;
+    if (body.error) throw new Error(body.error);
+    pushK8sCheckHistory(check, body.result);
+  }).catch(function(err) {
+    if (btn) btn.disabled = false;
+    showToast(err.message || 'Check refused', 'error');
+  });
+}
 
 // ── Read-only analysis ───────────────────────────────────────────────────────
 // Runs the server's discovery-and-analysis report. Every value is configured state; nothing here writes to the cluster.

@@ -50,7 +50,7 @@ import { cancelScheduledAssessment, cancelScheduledConfirm, cancelScheduledKeep,
 import { toggleNavPin } from './features/nav-extras.js';
 import { cloudPickScenario, cloudSubmitRun, cloudSubmitDiscovery, cloudRefreshRuns, cloudSetProvider, cloudFilterInput, loadCloudScenarios, cloudRunProviderChanged, cloudRunScenarioChanged, cloudDiscProviderChanged } from './features/cloud-scenarios.js';
 import { openPageHelp, closePageHelp, pageHelpGo } from './features/page-help.js';
-import { k8sSearch, k8sPickCluster, k8sSetCluster, k8sSetState, k8sClearFilters, k8sNewRun, k8sOpenRun, k8sRowKeydown, closeK8sDrawer, closeK8sDrawerOnBackdrop, k8sFilterClusterFromDrawer, k8sOpenCoverage } from './features/k8s-scenarios.js';
+import { k8sSearch, k8sPickCluster, k8sSetCluster, k8sSetState, k8sClearFilters, k8sNewRun, k8sOpenRun, k8sRowKeydown, closeK8sDrawer, closeK8sDrawerOnBackdrop, k8sFilterClusterFromDrawer, k8sOpenCoverage, k8sChkCheckChanged, runK8sCheck } from './features/k8s-scenarios.js';
 import { setAgentsViewRich as setAgentsView } from './features/agents-risk-view.js';
 import { intQuery, setIntKind, intCardOpen } from './features/int-view.js';
 import { agtQuery, clearAgtQuery, setAgtPer, agtPage, agtSortBy, toggleAgtCols, agtColToggle, agtSelectRow, agtSelectAll, clearAgtSelection, exportAgtCsv, exportAgtSelected } from './features/agt-view.js';
@@ -643,6 +643,8 @@ export const ACTIONS = {
   closeK8sDrawerOnBackdrop,
   k8sFilterClusterFromDrawer,
   k8sOpenCoverage,
+  k8sChkCheckChanged,
+  runK8sCheck,
   renderTmplOSCompat,
   renderUTL,
   reseedART,
