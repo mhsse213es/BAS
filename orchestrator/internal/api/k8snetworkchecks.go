@@ -45,7 +45,10 @@ func (h *Handler) RunK8sNetworkCheck(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	checkID := strings.TrimSpace(body.CheckID)
-	if checkID != "cross-namespace-service-reachability" && checkID != "api-server-reachability-from-workload" {
+	isS9 := checkID == "cross-namespace-service-reachability"
+	isS10 := checkID == "api-server-reachability-from-workload"
+	reachCheck, isReach := k8sscenario.PortReachabilityCheckByID(checkID)
+	if !isS9 && !isS10 && !isReach {
 		jsonError(w, "unknown network check", http.StatusBadRequest)
 		return
 	}
@@ -56,7 +59,7 @@ func (h *Handler) RunK8sNetworkCheck(w http.ResponseWriter, r *http.Request) {
 	}
 	target := strings.TrimSpace(body.TargetNamespace)
 	service := strings.TrimSpace(body.Service)
-	if checkID == "cross-namespace-service-reachability" {
+	if isS9 {
 		if target == "" {
 			target = "np-db"
 		}
@@ -108,12 +111,15 @@ func (h *Handler) RunK8sNetworkCheck(w http.ResponseWriter, r *http.Request) {
 	defer cancel()
 	now := time.Now()
 	var result k8sscenario.NetCheckResult
-	if checkID == "cross-namespace-service-reachability" {
+	switch {
+	case isS9:
 		result = k8sscenario.RunNetworkBoundary(ctx, client, tag, k8sscenario.NetworkBoundaryTarget{
 			ProbeNamespace: namespace, TargetNamespace: target, Service: service, AllowedPort: 5432, BlockedPort: 3306,
 		}, now)
-	} else {
+	case isS10:
 		result = k8sscenario.RunAPIReachability(ctx, client, tag, namespace, now)
+	default:
+		result = k8sscenario.RunPortReachability(ctx, client, tag, namespace, reachCheck, now)
 	}
 	result.Profile = "lab"
 	status := http.StatusOK

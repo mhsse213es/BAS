@@ -76,3 +76,25 @@ func TestRunK8sNetworkCheck_Refusals(t *testing.T) {
 		}
 	}
 }
+
+// A non-lab cluster must be refused for a reachability check (S16, S17) too, before any request reaches it. Getting
+// a 403 rather than the "unknown network check" 400 also proves the catalogue is recognized by this handler, the
+// same one that runs S9 and S10, without needing a fake server that can play back a full probe-pod lifecycle.
+func TestRunK8sNetworkCheck_NonLabClusterRefusedForReachabilityCheck(t *testing.T) {
+	var hits atomic.Int64
+	srv := httptest.NewTLSServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		hits.Add(1)
+		w.WriteHeader(http.StatusOK)
+	}))
+	defer srv.Close()
+	for _, id := range []string{"kubelet-port-reachability", "cloud-metadata-reachability"} {
+		code, out := runNetwork(t, networkHandler(srv, k8sscenario.ClassProduction, "tok"),
+			`{"clusterId":"k8sc-1","checkId":"`+id+`","namespace":"np-app"}`)
+		if code != http.StatusForbidden {
+			t.Errorf("%s: want 403, got %d: %v", id, code, out)
+		}
+	}
+	if hits.Load() != 0 {
+		t.Errorf("a non-lab cluster received %d requests; none may", hits.Load())
+	}
+}

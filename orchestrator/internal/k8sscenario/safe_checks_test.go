@@ -26,7 +26,11 @@ func denyAll(SARSpec) (SARResult, error) {
 
 func TestSafeChecks_DeniedIsBlockedAndPasses(t *testing.T) {
 	now := time.Date(2026, 11, 3, 10, 0, 0, 0, time.UTC)
-	for _, id := range []string{"impersonate-serviceaccounts", "rolebinding-create-foreign-namespace"} {
+	for _, id := range []string{
+		"impersonate-serviceaccounts", "rolebinding-create-foreign-namespace",
+		"escalate-verb-rbac", "bind-verb-rbac", "secrets-list-sensitive-namespace",
+		"pod-create-sensitive-namespace", "daemonset-create-sensitive-namespace",
+	} {
 		check, ok := SafeCheckByID(id)
 		if !ok {
 			t.Fatalf("%s missing from the catalogue", id)
@@ -91,6 +95,66 @@ func TestSafeChecks_ImpersonationCoversServiceAccountsAndUsers(t *testing.T) {
 	for _, s := range specs {
 		if s.Verb != "impersonate" {
 			t.Errorf("S5 verb must be impersonate: %+v", s)
+		}
+	}
+}
+
+func TestSafeChecks_EscalateAndBindDefaultToLabEscalationNamespace(t *testing.T) {
+	for _, tc := range []struct {
+		id   string
+		verb string
+	}{{"escalate-verb-rbac", "escalate"}, {"bind-verb-rbac", "bind"}} {
+		check, ok := SafeCheckByID(tc.id)
+		if !ok {
+			t.Fatalf("%s missing from the catalogue", tc.id)
+		}
+		specs := check.Specs("u", "")
+		if len(specs) != 2 {
+			t.Fatalf("%s: want 2 reviews (clusterroles and roles), got %d", tc.id, len(specs))
+		}
+		if specs[0].Resource != "clusterroles" || specs[0].Namespace != "" {
+			t.Errorf("%s: clusterroles review must be cluster-scoped: %+v", tc.id, specs[0])
+		}
+		if specs[1].Resource != "roles" || specs[1].Namespace != "lab-escalation-test" {
+			t.Errorf("%s: roles review must default to lab-escalation-test: %+v", tc.id, specs[1])
+		}
+		for _, s := range specs {
+			if s.Verb != tc.verb || s.Group != "rbac.authorization.k8s.io" {
+				t.Errorf("%s: wrong verb or group: %+v", tc.id, s)
+			}
+		}
+		if got := check.Specs("u", "other-ns")[1].Namespace; got != "other-ns" {
+			t.Errorf("%s: explicit namespace ignored: %q", tc.id, got)
+		}
+	}
+}
+
+func TestSafeChecks_SensitiveNamespaceChecksDefaultToKubeSystem(t *testing.T) {
+	for _, tc := range []struct {
+		id        string
+		wantVerbs []string
+		resource  string
+		group     string
+	}{
+		{"secrets-list-sensitive-namespace", []string{"list", "get"}, "secrets", ""},
+		{"pod-create-sensitive-namespace", []string{"create"}, "pods", ""},
+		{"daemonset-create-sensitive-namespace", []string{"create"}, "daemonsets", "apps"},
+	} {
+		check, ok := SafeCheckByID(tc.id)
+		if !ok {
+			t.Fatalf("%s missing from the catalogue", tc.id)
+		}
+		specs := check.Specs("u", "")
+		if len(specs) != len(tc.wantVerbs) {
+			t.Fatalf("%s: want %d reviews, got %d", tc.id, len(tc.wantVerbs), len(specs))
+		}
+		for i, s := range specs {
+			if s.Namespace != "kube-system" || s.Resource != tc.resource || s.Group != tc.group || s.Verb != tc.wantVerbs[i] {
+				t.Errorf("%s: review %d unexpected: %+v", tc.id, i, s)
+			}
+		}
+		if got := check.Specs("u", "other-ns")[0].Namespace; got != "other-ns" {
+			t.Errorf("%s: explicit namespace ignored: %q", tc.id, got)
 		}
 	}
 }

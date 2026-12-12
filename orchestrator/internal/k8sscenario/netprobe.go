@@ -73,13 +73,16 @@ var cleanupWait = 60 * time.Second
 // cleanupPoll is how often removal is checked. A variable so tests can shorten it.
 var cleanupPoll = 2 * time.Second
 
-// probeSpec is one probe pod: its name, labels, service-account token setting, and shell script.
+// probeSpec is one probe pod: its name, labels, service-account token setting, and shell script. env is optional
+// and, when set, is passed through to the container unchanged (for example a downward-API field reference); it
+// never carries a literal secret value.
 type probeSpec struct {
 	name      string
 	labels    map[string]string
 	automount bool
 	image     string
 	script    string
+	env       []map[string]any
 }
 
 func (p probeSpec) imageOrDefault() string {
@@ -94,16 +97,20 @@ func (p probeSpec) pod() map[string]any {
 	for k, v := range p.labels {
 		labels[k] = v
 	}
+	container := map[string]any{
+		"name": "probe", "image": p.imageOrDefault(),
+		"command": []any{"sh", "-c", p.script},
+	}
+	if len(p.env) > 0 {
+		container["env"] = p.env
+	}
 	return map[string]any{
 		"apiVersion": "v1", "kind": "Pod",
 		"metadata": map[string]any{"name": p.name, "labels": labels},
 		"spec": map[string]any{
 			"restartPolicy":                "Never",
 			"automountServiceAccountToken": p.automount,
-			"containers": []any{map[string]any{
-				"name": "probe", "image": p.imageOrDefault(),
-				"command": []any{"sh", "-c", p.script},
-			}},
+			"containers":                   []any{container},
 		},
 	}
 }

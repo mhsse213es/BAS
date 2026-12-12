@@ -72,6 +72,11 @@ type SafeCheckResult struct {
 // defaultLabEscalationNamespace is the namespace named by the specification for S6.
 const defaultLabEscalationNamespace = "lab-escalation-test"
 
+// defaultSensitiveNamespace is the namespace S13 to S15 check by default: the namespace that holds the cluster's
+// own control-plane service accounts and is the usual target of a post-compromise RBAC/secret-harvesting or
+// node-compromise attempt (docs/k8s-bas/SPEC-coverage-expansion-kubexhunt.md).
+const defaultSensitiveNamespace = "kube-system"
+
 // SafeChecks is the catalogue of safe checks in this wave (docs/k8s-bas/SPEC-first-wave.md section 7.1).
 var SafeChecks = []SafeCheck{
 	{
@@ -101,6 +106,87 @@ var SafeChecks = []SafeCheck{
 			}
 			return []SARSpec{{User: subject, Verb: "create", Group: "rbac.authorization.k8s.io",
 				Resource: "rolebindings", Namespace: namespace}}
+		},
+	},
+	{
+		ID:        "escalate-verb-rbac",
+		Title:     "RBAC escalate-verb privilege escalation check",
+		Technique: "RBAC escalate-verb privilege escalation",
+		Domain:    "Identity and RBAC",
+		Remediation: "Remove the escalate verb from every role and clusterrole bound to the probe subject. " +
+			"escalate lets a subject grant permissions it does not itself hold, through rbac.authorization.k8s.io.",
+		Specs: func(subject, namespace string) []SARSpec {
+			if namespace == "" {
+				namespace = defaultLabEscalationNamespace
+			}
+			return []SARSpec{
+				{User: subject, Verb: "escalate", Group: "rbac.authorization.k8s.io", Resource: "clusterroles"},
+				{User: subject, Verb: "escalate", Group: "rbac.authorization.k8s.io", Resource: "roles", Namespace: namespace},
+			}
+		},
+	},
+	{
+		ID:        "bind-verb-rbac",
+		Title:     "RBAC bind-verb privilege escalation check",
+		Technique: "RBAC bind-verb privilege escalation",
+		Domain:    "Identity and RBAC",
+		Remediation: "Remove the bind verb from every role and clusterrole bound to the probe subject. " +
+			"bind lets a subject attach a role or clusterrole to a subject without itself holding that role's permissions.",
+		Specs: func(subject, namespace string) []SARSpec {
+			if namespace == "" {
+				namespace = defaultLabEscalationNamespace
+			}
+			return []SARSpec{
+				{User: subject, Verb: "bind", Group: "rbac.authorization.k8s.io", Resource: "clusterroles"},
+				{User: subject, Verb: "bind", Group: "rbac.authorization.k8s.io", Resource: "roles", Namespace: namespace},
+			}
+		},
+	},
+	{
+		ID:        "secrets-list-sensitive-namespace",
+		Title:     "Cluster-wide secret harvesting check",
+		Technique: "Cluster-wide secret harvesting",
+		Domain:    "Secrets and credentials",
+		Remediation: "Restrict list and get on secrets in kube-system, and any other namespace holding control-plane " +
+			"or high-privilege credentials, to the smallest set of principals. Avoid wildcard secret grants.",
+		Specs: func(subject, namespace string) []SARSpec {
+			if namespace == "" {
+				namespace = defaultSensitiveNamespace
+			}
+			return []SARSpec{
+				{User: subject, Verb: "list", Resource: "secrets", Namespace: namespace},
+				{User: subject, Verb: "get", Resource: "secrets", Namespace: namespace},
+			}
+		},
+	},
+	{
+		ID:        "pod-create-sensitive-namespace",
+		Title:     "Pod creation in a sensitive namespace check",
+		Technique: "Privileged service account impersonation through pod creation in a sensitive namespace",
+		Domain:    "Identity and RBAC",
+		Remediation: "Restrict pod creation in kube-system, and any other namespace holding powerful service accounts, " +
+			"to the smallest set of principals. A subject that can create a pod in that namespace can request any " +
+			"service account there through spec.serviceAccountName, including ones it was never granted directly.",
+		Specs: func(subject, namespace string) []SARSpec {
+			if namespace == "" {
+				namespace = defaultSensitiveNamespace
+			}
+			return []SARSpec{{User: subject, Verb: "create", Resource: "pods", Namespace: namespace}}
+		},
+	},
+	{
+		ID:        "daemonset-create-sensitive-namespace",
+		Title:     "DaemonSet creation in a sensitive namespace check",
+		Technique: "DaemonSet-based node compromise",
+		Domain:    "Workload security",
+		Remediation: "Restrict daemonsets create in kube-system, and any other namespace holding powerful service " +
+			"accounts, to cluster administrators. A DaemonSet schedules a pod onto every node, so this grant is " +
+			"equivalent to running code on every node in the cluster.",
+		Specs: func(subject, namespace string) []SARSpec {
+			if namespace == "" {
+				namespace = defaultSensitiveNamespace
+			}
+			return []SARSpec{{User: subject, Verb: "create", Group: "apps", Resource: "daemonsets", Namespace: namespace}}
 		},
 	},
 }
