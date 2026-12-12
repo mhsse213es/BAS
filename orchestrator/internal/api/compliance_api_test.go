@@ -421,6 +421,7 @@ func TestComplianceShortName_Table(t *testing.T) {
 		{"ISO_27001_2022", "ISO 27001"},
 		{"NIST_CSF_2", "NIST CSF"},
 		{"PCI_DSS_V4", "PCI DSS v4"},
+		{"SWIFT_CSCF_2027", "SWIFT CSCF"},
 		{"UNKNOWN_FW", "UNKNOWN_FW"},
 	}
 	for _, c := range cases {
