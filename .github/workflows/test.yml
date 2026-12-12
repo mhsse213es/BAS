@@ -24,9 +24,8 @@ jobs:
 
       - name: G1 XSS sink regression guard
         working-directory: .
-        # Advisory until the fresh G1 baseline (every sink location reviewed through the waiver process) is
-        # established: the committed security/g1 artifacts are known to be stale, and a red step here would skip
-        # every later step of this job. Remove this line when the baseline lands.
+        # Still advisory: the classifier does not follow every way HTML reaches the page (for example a helper that edits
+        # or joins its inputs before writing them). A red step here would also skip every later step of this job.
         continue-on-error: true
         env:
           # PRs compare against their base; pushes against the previous tip of
@@ -176,7 +175,7 @@ jobs:
       - name: Assemble the G1 classifier view from web/src (the input the G1 scripts read)
         run: cd ../../scripts && python3 g1-assemble-classifier-view.py
       - name: G1 classifier, kit-helper and waiver tests (need the web build)
-        run: cd ../../scripts && python3 -m unittest test_g1_merge_classification test_g1_check_no_regression test_g1_assemble_classifier_view test_g1_kit_helpers test_g1_waivers test_g1_insert_adjacent test_g1_kit_safe_set -v
+        run: cd ../../scripts && python3 -m unittest test_g1_merge_classification test_g1_check_no_regression test_g1_assemble_classifier_view test_g1_kit_helpers test_g1_waivers test_g1_insert_adjacent test_g1_kit_safe_set test_g1_forwarders test_g1_sink_identity -v
       - name: Smoke harness (bundled build)
         env:
           SMOKE_ROOT: dist

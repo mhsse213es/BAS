@@ -29,6 +29,7 @@ EXPORT_KW = re.compile(r"^export (?=(?:async\s+)?function\b|var\b|let\b|const\b)
 # classifier does not know the name, so the view presents it as the escaper.
 # Calls only: on()'s own definition must keep its name, or the view gets a
 # second, impure `function x` and the canonical-escaper check fails.
+MODULE_MARK = "//g1-module: "
 ON_CALL = re.compile(r"(?<![\w$.])(?<!function )on\(")
 
 
@@ -103,7 +104,13 @@ def assemble(web_dir):
     if TAG not in html:
         raise ValueError(f"{web_dir / 'index.html'} has no {TAG}")
     files = sorted((web_dir / "src").rglob("*.js"), key=lambda p: p.relative_to(web_dir).as_posix())
-    js = "".join(_as_script(_lf(p.read_text(encoding="utf-8")), p.relative_to(web_dir / "src").as_posix()) for p in files)
+    parts = []
+    for p in files:
+        rel = p.relative_to(web_dir / "src").as_posix()
+        body = _as_script(_lf(p.read_text(encoding="utf-8")), rel)
+        # The marker lets the classifier tell apart same-named functions of different modules.
+        parts.append(MODULE_MARK + rel + "\n" + body + ("" if body.endswith("\n") else "\n"))
+    js = "".join(parts)
     if js and not js.endswith("\n"):
         js += "\n"
     return html.replace(TAG, "<script>\n" + js + "</script>", 1)
